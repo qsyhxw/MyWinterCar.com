@@ -241,7 +241,12 @@
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.25rem; }
+            .hero { padding: 1rem 1rem; }
+            .hero h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+            .hero p { font-size: 1rem; }
+            .container { padding: 1rem 1rem; }
+            section { margin-bottom: 1.25rem; }
+            .info-box { margin: 1rem 0; padding: 1rem; }
             .nav-links { display: none; }
         }
     </style>
@@ -352,7 +357,7 @@
         </section>
 
         <section id="suspension">
-            <h2>5. Suspension & Wheel Alignment</h2>
+            <h2>5. Suspension &amp; Wheel Alignment</h2>
             <p>A poorly aligned chassis will pull the car violently to one side and wear out tires prematurely.</p>
             
             <h3>Neutral Steering Alignment</h3>
@@ -362,7 +367,77 @@
                 <li>Scroll backwards exactly <strong>100 clicks</strong>.</li>
                 <li>Repeat for the other side. This results in perfect neutral alignment.</li>
             </ul>
-            <p>For rally builds using adjustable performance struts, players often prefer a slightly stiffer rear setup (Bump Max - 10 / Rebound Max - 4) to encourage oversteer on snowy tracks.</p>
+        </section>
+
+        <section id="rally-suspension">
+            <h2>6. Rally Suspension Tuning &amp; Weight Balance</h2>
+            <p>Winter rally stages are bumpy and low-grip. A stiff tarmac setup bounces off snow ruts and snaps into a spin, so keep the rear compliant while letting the front bite into corners.</p>
+            <div style="overflow-x:auto;">
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Recommended Winter Rally Baseline</th>
+                    <th>Adjustment Tip</th>
+                </tr>
+                <tr>
+                    <td>Custom Springs</td>
+                    <td>Front ~7" / 240 lb · Rear ~7.5" / 200 lb</td>
+                    <td>Go slightly softer if running a lighter build or bumpy forest stages.</td>
+                </tr>
+                <tr>
+                    <td>Front Struts (Bump / Rebound)</td>
+                    <td>Bump +3 · Rebound +11 to +12</td>
+                    <td>If the front feels twitchy on pure ice, dial front bump back toward 0.</td>
+                </tr>
+                <tr>
+                    <td>Rear Shocks (Bump / Rebound)</td>
+                    <td>Bump -5 · Rebound +15</td>
+                    <td>Softer rear bump absorbs acceleration squat and keeps rear tires planted.</td>
+                </tr>
+                <tr>
+                    <td>Trunk Ballast</td>
+                    <td>1 to 2 sandbags in the trunk</td>
+                    <td>Improves rear traction without making the tail swing wildly under braking (avoid 3+ bags).</td>
+                </tr>
+            </table>
+            </div>
+        </section>
+
+        <section id="rear-axle-ratios">
+            <h2>7. Rear Axle Ratios &amp; Limited Slip Differential (LSD)</h2>
+            <p>Your Corris Rivett rear axle code controls acceleration, top-end highway RPM, and traction on snow. Any axle code containing the second letter <strong>B</strong> includes a <strong>Limited Slip Differential (LSD)</strong>, which drives both rear wheels together and is strongly recommended for winter roads and ice racing.</p>
+            <div style="overflow-x:auto;">
+            <table>
+                <tr>
+                    <th>Axle Setup</th>
+                    <th>Best Use Case</th>
+                    <th>Trade-off</th>
+                </tr>
+                <tr>
+                    <td>Shorter Ratios (e.g., 4.44 E / 4.44 B)</td>
+                    <td>Rally sprints, ice track racing, quick acceleration</td>
+                    <td>Higher engine RPM on highways; burns more fuel during long commutes.</td>
+                </tr>
+                <tr>
+                    <td>Mid / Balanced Ratios (e.g., 3.70–4.11)</td>
+                    <td>Daily driving around Peräjärvi plus weekend events</td>
+                    <td>Balanced launch and cruising RPM without extreme top-speed sacrifice.</td>
+                </tr>
+                <tr>
+                    <td>Longer Ratios (lower numerical ratio)</td>
+                    <td>Long highway trips and relaxed cruising</td>
+                    <td>Slower off-the-line launch on snow and tight rally corners.</td>
+                </tr>
+                <tr>
+                    <td>LSD Variant ("B" Code)</td>
+                    <td>Ice racing, snowy hills, wet/slushy launches</td>
+                    <td>Must match your factory VIN code if you plan to pass <a href="/inspection-guide">Historical Inspection</a>.</td>
+                </tr>
+            </table>
+            </div>
+            <div class="info-box">
+                <strong>Inspection Reminder:</strong> Swapping to non-stock rear axles, aftermarket camshafts, or rally suspension parts is fine for racing, but a <a href="/inspection-guide">Historical Inspection</a> requires 100% VIN-accurate factory parts.
+            </div>
         </section>
     </div>
 
