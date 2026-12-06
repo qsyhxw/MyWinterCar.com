@@ -1,0 +1,33 @@
+{
+  "site": "mywintercar.com",
+  "label": "auto-sentinel",
+  "sources": [
+    {
+      "id": "mwc-steam-patch",
+      "name": "My Winter Car Steam 官方补丁与公告",
+      "type": "steam_news",
+      "appid": 4164420,
+      "count": 10,
+      "affected": [
+        "/patch-notes (补丁与版本说明)",
+        "/corris-rivett-guide (工具与组装流程)",
+        "/troubleshooting-guide (排错与启动)",
+        "/survival-guide (生存与寒冷机制)",
+        "/ (首页版本路由)"
+      ]
+    },
+    {
+      "id": "mwc-amistech-vin",
+      "name": "Amistech 官方 Corris Rivett VIN 码对照表",
+      "type": "page_hash",
+      "url": "https://www.amistech.com/mwc/vinplate.html",
+      "extract": "(?is)<body[^>]*>(.*?)</body>",
+      "min_chars": 1000,
+      "affected": [
+        "/vin-decoder-guide (VIN 码解码表)",
+        "/corris-rivett-gt (GT 套件与原厂选装)",
+        "/parts-list (原厂零件列表)"
+      ]
+    }
+  ]
+}
