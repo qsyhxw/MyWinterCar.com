@@ -56,7 +56,11 @@
         "wheel-alignment-guide.html",
         "wiki.html",
         "wiring-guide.html",
-        "privacy.html"
+        "privacy.html",
+        "gas-and-bank-card-guide.html",
+        "taxi-job-guide.html",
+        "inspection-guide.html",
+        "flea-market-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -91,7 +95,11 @@
         "release-date.html",
         "troubleshooting-guide.html",
         "wheel-alignment-guide.html",
-        "privacy.html"
+        "privacy.html",
+        "gas-and-bank-card-guide.html",
+        "taxi-job-guide.html",
+        "inspection-guide.html",
+        "flea-market-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -156,7 +164,11 @@
         "vin-decoder-guide.html",
         "wheel-alignment-guide.html",
         "wiki.html",
-        "wiring-guide.html"
+        "wiring-guide.html",
+        "gas-and-bank-card-guide.html",
+        "taxi-job-guide.html",
+        "inspection-guide.html",
+        "flea-market-guide.html"
       ],
       "exclude": [
         "about.html",
@@ -164,7 +176,7 @@
         "privacy.html",
         "404.html"
       ],
-      "authorization": "Retain existing publisher on content pages; trust/404 exclusion per 00 \u00a72.1 and integration protection.",
+      "authorization": "Retain existing publisher on content pages; trust/404 exclusion per 00 §2.1 and integration protection.",
       "checks": [
         {
           "tag": "script",
