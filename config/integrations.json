@@ -60,7 +60,10 @@
         "gas-and-bank-card-guide.html",
         "taxi-job-guide.html",
         "inspection-guide.html",
-        "flea-market-guide.html"
+        "flea-market-guide.html",
+        "tv-guide.html",
+        "save-game-guide.html",
+        "mobile-android-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -99,7 +102,10 @@
         "gas-and-bank-card-guide.html",
         "taxi-job-guide.html",
         "inspection-guide.html",
-        "flea-market-guide.html"
+        "flea-market-guide.html",
+        "tv-guide.html",
+        "save-game-guide.html",
+        "mobile-android-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -168,7 +174,10 @@
         "gas-and-bank-card-guide.html",
         "taxi-job-guide.html",
         "inspection-guide.html",
-        "flea-market-guide.html"
+        "flea-market-guide.html",
+        "tv-guide.html",
+        "save-game-guide.html",
+        "mobile-android-guide.html"
       ],
       "exclude": [
         "about.html",
