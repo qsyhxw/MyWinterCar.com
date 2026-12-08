@@ -13,7 +13,7 @@
     <meta name="description" content="Complete modding guide for My Winter Car. Install BepInEx mod loader, discover 180+ mods on Nexus including CheatBox and quality-of-life improvements. Updated for EA v.260102-01.">
     <meta name="keywords" content="My Winter Car mods, BepInEx, CheatBox, FL2S BOX, Nexus Mods, mod loader, save editor, MSC Editor, modding guide">
     <link rel="canonical" href="https://mywintercar.com/mods-guide">
-    
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0QRC4NKKP"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -84,9 +84,23 @@
         .comparison-table tr:last-child td { border-bottom: none; }
         footer { background: var(--bg-secondary); border-top: 2px solid var(--border-color); padding: 2rem; margin-top: 4rem; text-align: center; color: var(--text-secondary); }
         @media (max-width: 768px) { h1 { font-size: 2rem; } .hero { padding: 2rem 1rem; } .quick-nav { grid-template-columns: 1fr; } .header-content { flex-direction: column; text-align: center; } nav { flex-direction: column; gap: 1rem; } }
+
+        code, pre { overflow-wrap: anywhere; word-break: break-word; }
+        .table-scroll { overflow-x: auto; max-width: 100%; margin: 1rem 0; }
+        .table-scroll table { min-width: 520px; width: 100%; }
+        @media (max-width: 800px) {
+            body, html { overflow-x: hidden; }
+            .hero { padding: 1.5rem 1rem !important; }
+            .hero h1 { font-size: 1.75rem !important; }
+            .container { padding: 1rem !important; }
+            .content-section { padding: 1.1rem !important; }
+            .quick-nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.65rem !important; }
+            .quick-nav-item { padding: 0.75rem !important; }
+            .quick-nav-item p { display: none; }
+        }
     </style>
 </head>
-<body>
+<body data-format="other">
     <header>
         <div class="header-content">
             <a href="/" class="logo">
@@ -108,15 +122,15 @@
             <div class="hero-content">
                 <h1>🎮 Complete Modding Guide - My Winter Car</h1>
                 <p>Comprehensive guide to modding My Winter Car. Learn how to install BepInEx mod loader, discover 180+ community mods including cheat menus and quality-of-life improvements, and safely edit your save files.</p>
-                <span class="version-badge">📅 Updated: January 6, 2026 | Game Version: EA v.260102-01</span>
+                <span class="version-badge">📅 Updated: December 8, 2026 | Game Version: EA v.261008-01</span>
             </div>
         </div>
 
         <div class="warning-box">
-            <strong>⚠️ Early Access Modding Notice</strong>
+            <h2 style="font-size:1.15rem;border:0;margin:0 0 .5rem;padding:0;color:var(--accent-ice);">Modding Quick Status (December 2026)</h2>
             <p><strong>Current Status:</strong> My Winter Car launched into Early Access on December 29, 2025. Modding support is <strong>community-driven and unofficial</strong>. The game lacks official modding tools at launch.</p>
             <p style="margin-top: 0.75rem;"><strong>Important:</strong> Mods may break with game updates. Always backup your saves before installing mods. Use at your own risk - mod-related save corruption is not supported by the developer.</p>
-            <p style="margin-top: 0.75rem;"><strong>Future Plans:</strong> Full official modding tools are expected in Q2 2026 (unconfirmed community report). Current modding uses BepInEx framework.</p>
+            <p style="margin-top: 0.75rem;"><strong>Loader Status (December 2026):</strong> Most modern script and cheat mods on Nexus Mods now standardize on <strong>MSCLoader for My Winter Car</strong> (<code>My Winter Car\Mods\</code>), while <strong>BepInEx</strong> and <strong>MelonLoader</strong> remain used for specific legacy or translation plugins. Always back up your saves using our <a href="/save-game-guide">Save Game Guide</a> first.</p>
         </div>
 
         <div class="quick-nav">
@@ -161,7 +175,7 @@
             <h2>⚖️ Is Modding Allowed in My Winter Car?</h2>
 
             <div class="info-box">
-                <div class="info-title">📋 Official Stance (As of January 2026)</div>
+                <div class="info-title">📋 Official Stance (Updated December 2026)</div>
                 <p><strong>Status:</strong> No official modding support or explicit prohibition exists. The developer has not released public statements endorsing or forbidding mods.</p>
                 <p style="margin-top: 0.75rem;"><strong>Community Consensus:</strong> Modding is widely practiced and tolerated. No ban reports or developer actions against modders have been documented.</p>
                 <p style="margin-top: 0.75rem;"><strong>Similar to My Summer Car:</strong> The predecessor game had a thriving mod community using similar tools (MSCLoader), which was accepted by the developer.</p>
@@ -187,7 +201,7 @@
             </div>
 
             <h3>What Can Mods Do?</h3>
-            <table class="comparison-table">
+            <div class="table-scroll"><table class="comparison-table">
                 <thead>
                     <tr>
                         <th>Mod Type</th>
@@ -217,29 +231,71 @@
                         <td>⚠️ Varies - can fix bugs or enable cheating</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
         </section>
 
         <section id="mod-loaders" class="content-section">
-            <h2>🔧 Mod Loader Installation - BepInEx Setup</h2>
+            <h2>🔧 Mod Loader Installation - MSCLoader &amp; BepInEx Setup</h2>
 
-            <p>A <strong>mod loader</strong> is required software that allows My Winter Car to recognize and run community-made mods. For MWC, <strong>BepInEx 5</strong> is the primary and most widely supported mod loader.</p>
+            <p>A <strong>mod loader</strong> lets My Winter Car load community <code>.dll</code> plugins from <a href="https://www.nexusmods.com/mywintercar" target="_blank" rel="noopener noreferrer">Nexus Mods</a>. Check each mod's description page first to see which loader it targets:</p>
 
-            <h3>Why BepInEx?</h3>
-            <ul>
-                <li>✅ <strong>Most compatible:</strong> 180+ mods on Nexus require BepInEx</li>
-                <li>✅ <strong>Actively maintained:</strong> Stable version 5.4.23.4 released and tested</li>
-                <li>✅ <strong>Community standard:</strong> Recommended in all official tutorials</li>
-                <li>❌ <strong>MSCLoader does NOT work:</strong> The My Summer Car loader is incompatible with MWC (an updated version 1.4 is reportedly in development but not yet released)</li>
-            </ul>
+            <div class="table-scroll"><table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Mod Loader</th>
+                        <th>Primary Use (Dec 2026)</th>
+                        <th>Mods Folder</th>
+                        <th>Notable Mods</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>MSCLoader (MWC)</strong></td>
+                        <td><strong>Mainstream standard</strong> for modern gameplay &amp; cheat script mods</td>
+                        <td><code>My Winter Car\Mods\</code></td>
+                        <td>MWC CheatBox (kss306), CheatboxPlusPlus, Save AnyWhere (SAW)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BepInEx 5 (x64)</strong></td>
+                        <td>Legacy Unity plugins &amp; selected localization packs</td>
+                        <td><code>My Winter Car\BepInEx\plugins\</code></td>
+                        <td>Early QoL plugins, BepInEx translation packs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MelonLoader</strong></td>
+                        <td>Alternative loader required by specific standalone plugins</td>
+                        <td><code>My Winter Car\Mods\</code></td>
+                        <td>FL2S BOX, MelonLoader Russian translation builds</td>
+                    </tr>
+                </tbody>
+            </table></div>
 
-            <div class="danger-box">
-                <div class="danger-title">🚫 Critical: BepInEx vs MelonLoader Conflict</div>
-                <p><strong>You CANNOT run BepInEx and MelonLoader simultaneously.</strong> Installing both will cause conflicts and break mod functionality.</p>
-                <p style="margin-top: 0.75rem;"><strong>Recommendation:</strong> Use BepInEx only. Most MWC mods are designed for BepInEx, and MelonLoader has limited mod support as of January 2026.</p>
+            <figure style="margin:1.25rem 0;background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:.6rem;text-align:center;">
+                <img src="/assets/mwc/mods-folder-structure.webp" width="1112" height="626" alt="My Winter Car Steam Mods folder showing DLL plugin and Assets directory" style="display:block;margin:0 auto;max-width:100%;width:auto;height:auto;max-height:min(55vh,460px);object-fit:contain;border-radius:6px;">
+                <figcaption style="margin-top:.5rem;font-size:.88rem;color:var(--text-secondary);">Place downloaded MSCLoader mod .dll files and accompanying Assets folders directly inside Steam\steamapps\common\My Winter Car\Mods\.</figcaption>
+            </figure>
+
+            <h3>Option A: MSCLoader Installation (Recommended for Most Nexus Mods)</h3>
+            <div class="steps">
+                <ol>
+                    <li>Download the latest <strong>MSCLoader</strong> release from Nexus Mods or the official GitHub repository (<code>piotrulos/MSCModLoader</code>).</li>
+                    <li>Extract the zip to a temporary folder on your Desktop—do <strong>not</strong> extract the installer directly into the game directory.</li>
+                    <li>Run <code>MSCLInstaller.exe</code>, point it to your <code>My Winter Car</code> Steam folder, select <strong>Install MSCLoader</strong>, and choose the <strong>Game Folder</strong> as your Mods directory.</li>
+                    <li>Drop downloaded <code>.dll</code> mods and their <code>Assets</code> folders into <code>My Winter Car\Mods\</code> and launch the game via Steam.</li>
+                </ol>
             </div>
 
-            <h3>BepInEx Installation Guide</h3>
+            <div id="russian-translation-mods" class="info-box" style="margin:1.5rem 0;">
+                <div class="info-title">🌐 Russian &amp; Language Translation Mods (Русификатор)</div>
+                <p>My Winter Car does not ship with an official Russian interface. Two community translation packs are actively hosted on the Nexus Mods My Winter Car hub: <strong>MWC Translate RUSSIAN</strong> (by Andrerz, covering game text plus optional texture pack loader support for signs/items) and <strong>My Winter Car Russian language</strong> (by Mars / KK22222222222kk, offered in BepInEx and MelonLoader builds with adaptive or literary styles). Always verify the mod's required loader and latest game patch version before installing, and back up your <a href="/save-game-guide">save folder</a> first.</p>
+            </div>
+
+            <div class="danger-box">
+                <div class="danger-title">🚫 Do Not Mix Conflicting Loaders</div>
+                <p><strong>Avoid running BepInEx and MelonLoader simultaneously</strong> in the same game directory—they hook Unity startup in conflicting ways. If a specific plugin requires BepInEx 5 instead of MSCLoader, follow the BepInEx setup below.</p>
+            </div>
+
+            <h3>Option B: BepInEx 5 Installation Guide (For BepInEx-Specific Plugins)</h3>
 
             <div class="steps">
                 <p><strong>Step 1: Download BepInEx</strong></p>
@@ -333,7 +389,7 @@
                     <li>In <strong>Launch Options</strong>, paste: <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code></li>
                     <li>Follow normal BepInEx installation steps</li>
                 </ol>
-                <p style="margin-top: 0.75rem;">See <a href="https://docs.bepinex.dev/articles/advanced/proton_wine.html" target="_blank" rel="noopener noreferrer">BepInEx Proton Documentation</a> for details.</p>
+                <p style="margin-top: 0.75rem;">See BepInEx Proton Documentation for details.</p>
             </div>
         </section>
 
@@ -350,7 +406,7 @@
 
             <div class="mod-card cheat">
                 <div class="mod-title">MWC CheatBox</div>
-                <div class="mod-author">By kss306 | <a href="https://www.nexusmods.com/mywintercar/mods/" target="_blank" rel="noopener noreferrer">Nexus Mods</a></div>
+                <div class="mod-author">By kss306 | Nexus Mods</div>
                 <span class="mod-badge badge-cheat">Cheat</span>
                 <span class="mod-badge badge-popular">Most Popular</span>
 
@@ -422,7 +478,7 @@
             </div>
 
             <h3>MWC CheatBox vs FL2S BOX - Which One?</h3>
-            <table class="comparison-table">
+            <div class="table-scroll"><table class="comparison-table">
                 <thead>
                     <tr>
                         <th>Feature</th>
@@ -457,7 +513,7 @@
                         <td>❌ Conflicts with CheatBox</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="info-box">
                 <div class="info-title">💡 Choosing Between Them</div>
@@ -556,7 +612,7 @@
 
             <div class="mod-card qol">
                 <div class="mod-title">Headlamp</div>
-                <div class="mod-author">By xvilho | <a href="https://www.nexusmods.com/mywintercar/mods/68" target="_blank" rel="noopener noreferrer">Nexus Mods</a></div>
+                <div class="mod-author">By xvilho | Nexus Mods</div>
                 <span class="mod-badge badge-qol">Quality of Life</span>
                 <span class="mod-badge badge-utility">Visual</span>
 
@@ -612,7 +668,7 @@
 
             <div class="mod-card">
                 <div class="mod-title">MSC Editor (Partial Compatibility)</div>
-                <div class="mod-author">By durkhaz (original) | <a href="https://www.nexusmods.com/mysummercar/mods/125" target="_blank" rel="noopener noreferrer">Nexus Mods</a></div>
+                <div class="mod-author">By durkhaz (original) | Nexus Mods</div>
                 <span class="mod-badge badge-utility">Save Editor</span>
 
                 <p><strong>Status:</strong> Designed for My Summer Car but works <strong>partially</strong> with My Winter Car due to similar save file structure.</p>
@@ -660,7 +716,7 @@
 
             <div class="mod-card">
                 <div class="mod-title">MWC Editor (In Development)</div>
-                <div class="mod-author">By Marcinosky | <a href="https://github.com/Marcinosky/MWCEditor" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+                <div class="mod-author">By Marcinosky | GitHub</div>
                 <span class="mod-badge badge-utility">Save Editor</span>
 
                 <p><strong>Status:</strong> Community member Marcinosky is updating MSC Editor specifically for My Winter Car compatibility.</p>
@@ -682,7 +738,7 @@
             </div>
 
             <h3>When to Use Save Editors</h3>
-            <table class="comparison-table">
+            <div class="table-scroll"><table class="comparison-table">
                 <thead>
                     <tr>
                         <th>Scenario</th>
@@ -717,7 +773,7 @@
                         <td>Medium</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
         </section>
 
         <section id="nexus-guide" class="content-section">
@@ -728,7 +784,7 @@
             <h3>Getting Started with Nexus</h3>
             <div class="steps">
                 <ol>
-                    <li>Visit <a href="https://www.nexusmods.com/mywintercar" target="_blank" rel="noopener noreferrer">Nexus Mods - My Winter Car</a></li>
+                    <li>Visit Nexus Mods - My Winter Car</li>
                     <li>Create a <strong>free account</strong> (required to download mods)</li>
                     <li>Browse mods by category, popularity, or recent uploads</li>
                     <li>Read mod descriptions carefully before downloading</li>
@@ -930,7 +986,7 @@
                 <p><strong>This guide is based on:</strong> My Winter Car Early Access v.260102-01 (January 2, 2026)</p>
                 <p><strong>Last Updated:</strong> January 6, 2026</p>
                 <p><strong>Mod Ecosystem Status:</strong> Rapidly evolving - new mods released weekly</p>
-                
+
                 <p style="margin-top: 1rem;"><strong>Expected Changes:</strong></p>
                 <ul>
                     <li>MSCLoader 1.4 with MWC support may release (currently in development, unconfirmed timeline)</li>
@@ -961,7 +1017,7 @@
         <p>Guide information verified against community sources and Nexus Mods | Updated: January 6, 2026</p>
         <p style="margin-top: 1rem; font-size: 0.9rem;">Not affiliated with Amistech Games or Nexus Mods | Community-driven resource</p>
     <p style="text-align:center;padding:1rem"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a></p></footer>
-    
+
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"6c5a4e0d8af84d5ebd5c5fecdc639544","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 <!-- Code injected by live-server -->
 
