@@ -524,7 +524,7 @@
     <div class="hero">
         <div class="container">
             <h1>🔄 My Winter Car Patch Notes & Update Logs (päivitykset)</h1>
-            <p>A practical, source-linked summary of major My Winter Car updates from Early Access launch through October 2026. The newest gameplay changes are listed first; use the official Steam announcement feed for every intervening build.</p>
+            <p>A practical summary of major My Winter Car updates from Early Access launch through December 2026. The newest gameplay changes are listed first; use the official Steam announcement feed for every intervening build.</p>
             
             <div class="hero-meta">
                 <div class="meta-item">
@@ -533,11 +533,11 @@
                 </div>
                 <div class="meta-item">
                     <span class="icon">🔧</span>
-                    <span><strong>Latest Reviewed Patch:</strong> v.260917-01</span>
+                    <span><strong>Latest Reviewed Patch:</strong> v.261209-01</span>
                 </div>
                 <div class="meta-item">
                     <span class="icon">✅</span>
-                    <span><strong>Last reviewed:</strong> October 29, 2026</span>
+                    <span><strong>Updated:</strong> December 10, 2026</span>
                 </div>
             </div>
         </div>
@@ -547,10 +547,10 @@
     <div class="container">
         <!-- Quick Navigation -->
         <div class="quick-nav">
-            <a href="#latest" class="quick-nav-item">
+            <a href="#december-2026" class="quick-nav-item">
                 <div class="icon">🆕</div>
                 <div><strong>Latest Patch</strong></div>
-                <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">v.260917-01 (Sep 2026)</div>
+                <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">v.261209-01 (Dec 2026)</div>
             </a>
             <a href="#recent" class="quick-nav-item">
                 <div class="icon">📋</div>
@@ -592,16 +592,106 @@
         </div>
 
         <!-- Latest Patch Section -->
-        <section class="content-section" id="october-2026"><h2>v.261008-01 — October 8, 2026: what to check next</h2><p>Reviewed October 29, 2026 against the developer announcement. These are workflow implications of the official changes, not independently tested fixes.</p><ul><li><strong>Ratchet will not tighten a bolt:</strong> some bolt types no longer accept it. Check the tool before rebuilding the assembly; tool-dependent bolting speeds also changed.</li><li><strong>Carb adjustment behaves differently:</strong> adjustment-screw bugs and missing adjustment sounds were fixed. Compare your installed build before following old tuning advice; the notes provide no new universal AFR target.</li><li><strong>Windows freeze after sleeping:</strong> this can now happen during sleep. Check visibility before driving rather than treating every frozen window as a new fault.</li><li><strong>Race registration remains stuck after a win:</strong> Ice Race and Rally registration-reset fixes are included. Confirm that the update is installed before retrying an old workaround.</li><li><strong>Fleetari engine work:</strong> a motor hoist was added to his garage, with the developer explicitly noting that it may need more testing. His garage door is now automatic.</li><li><strong>Tires wear faster in cold conditions:</strong> the update makes colder ambient temperature increase tire wear. Inspect condition before the next long trip; no wear-rate formula was published.</li></ul><p>Also changed: Corris automatic transmission, taxi idle control, blinker auto-return setting and day-fine income calculation. Do not apply a pre-update fine estimate without checking the new rules.</p><p>Source: Amistech official Steam update, October 8. For assembly decisions see the <a href="/corris-rivett-guide#october-tool-check">Rivett tool check</a>; for symptoms use <a href="/troubleshooting-guide">troubleshooting</a>.</p></section><section id="latest" class="content-section">
-            <h2>🆕 September Patch - v.260917-01</h2>
-            
+        <section id="december-2026" class="content-section">
+            <h2>🆕 December Patch - v.261209-01</h2>
+
             <div class="patch-card latest">
+                <div class="patch-header">
+                    <div>
+                        <div class="patch-version">v.261209-01</div>
+                        <div class="patch-date">📅 December 9, 2026</div>
+                    </div>
+                    <span class="patch-badge badge-latest">LATEST PATCH</span>
+                </div>
+
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">A major feature and physics update introducing the Hydrocopter, a trailer for both Sorbet and Corris, an Auction event, mandatory Ice Race parts, Fleetari service updates, and key engine, tire, and control fixes.</p>
+
+                <h3>New Vehicles, Towing &amp; Events</h3>
+                <ul class="patch-changes">
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Hydrocopter &amp; Auction event</strong> — New Hydrocopter vehicle and a new Auction event added to the game world.
+                    </li>
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Trailer &amp; Corris Tow Bar</strong> — Added a trailer compatible with both the Sorbet and the Corris, plus a Tow Bar installation for the Corris.
+                    </li>
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Sorbet color selection</strong> — You can now choose the color of the Sorbet.
+                    </li>
+                </ul>
+
+                <h3>Ice Racing &amp; Fleetari Changes</h3>
+                <ul class="patch-changes">
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Fender-mounted Marker Lights (required for Ice Racing)</strong> — Now mandatory to enter Ice Racing; fit them before race weekend. See updated <a href="/ice-race-track-guide#requirements">Ice Race Track requirements</a>.
+                    </li>
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Ice Race approved front Grille</strong> — Available at Fleetari's garage for ice racing compliance.
+                    </li>
+                    <li>
+                        <span class="change-type type-improvement">CHANGED</span>
+                        <strong>Fleetari Final Gear ratios &amp; Car Lifter save</strong> — Final Gear ratio options at Fleetari have changed, and Fleetari's Car Lifter position is now saved across sessions. See the <a href="/fleetari-guide">Fleetari Guide</a>.
+                    </li>
+                </ul>
+
+                <h3>Corris Parts, Tires &amp; Garage Tools</h3>
+                <ul class="patch-changes">
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Sandbags at PSK &amp; freely movable Floor Jacks</strong> — Sandbags can now be purchased directly from PSK, and Floor Jacks can be moved freely.
+                    </li>
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Stronger alternative Rear Axle (paintable)</strong> — Added a stronger alternative rear axle option, and rear axles can now be painted.
+                    </li>
+                    <li>
+                        <span class="change-type type-added">ADDED</span>
+                        <strong>Rims, Whitewall tires, Wheel Covers &amp; Side Pipes</strong> — Added new rims, whitewall tires, plastic aftermarket wheel covers, and a Side Pipes installation kit.
+                    </li>
+                    <li>
+                        <span class="change-type type-fix">FIX</span>
+                        <strong>Tire grip &amp; compatibility fixes</strong> — Fixed incorrect grip after changing tires, increased M+S tire grip on asphalt roads, fixed Nuijapoika tire property references, and fixed hubcaps fitting every rim type.
+                    </li>
+                </ul>
+
+                <h3>Engine, Driving &amp; General Bug Fixes</h3>
+                <ul class="patch-changes">
+                    <li>
+                        <span class="change-type type-fix">FIX</span>
+                        <strong>Cranking overheat &amp; exhaust smoke</strong> — Fixed engine cranking raising engine temperature too quickly, and adjusted Corris exhaust smoke particles (visible smoke after this update does not mean your engine is broken).
+                    </li>
+                    <li>
+                        <span class="change-type type-improvement">CHANGED</span>
+                        <strong>Upside-down stall &amp; automatic braking</strong> — Flipping the Corris upside down can now stall the engine; reduced the tendency to lock rear wheels under braking with the automatic transmission.
+                    </li>
+                    <li>
+                        <span class="change-type type-fix">FIX</span>
+                        <strong>Controls &amp; vehicles</strong> — Fixed the controls Normalize setting on the Moped and the Clutch Bite Point setting in the Taxi and Moped.
+                    </li>
+                    <li>
+                        <span class="change-type type-fix">FIX</span>
+                        <strong>NPCs, survival &amp; world fixes</strong> — Fixed Uncle calling bug, fixed Player Gravestone not spawning after Mortal death, fixed passing-out animation issues, fixed Savonian-style purchasing oddities at the Sausages hut, and Teimo now reacts properly to the middle finger.
+                    </li>
+                </ul>
+
+                <p style="margin-top: 1.25rem; color: var(--text-secondary);">Full changelog: <a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109652" target="_blank" rel="noopener noreferrer">Official Steam announcement for UPDATE v.261209-01</a>. For symptom checks see the <a href="/troubleshooting-guide">Troubleshooting Guide</a> and <a href="/corris-rivett-guide">Corris Rivett Guide</a>.</p>
+            </div>
+        </section>
+
+        <section class="content-section" id="october-2026"><h2>v.261008-01 — October 8, 2026: what to check next</h2><p>Key workflow changes from the October 8, 2026 update:</p><ul><li><strong>Ratchet will not tighten a bolt:</strong> some bolt types no longer accept it. Check the tool before rebuilding the assembly; tool-dependent bolting speeds also changed.</li><li><strong>Carb adjustment behaves differently:</strong> adjustment-screw bugs and missing adjustment sounds were fixed. Compare your installed build before following old tuning advice; the notes provide no new universal AFR target.</li><li><strong>Windows freeze after sleeping:</strong> this can now happen during sleep. Check visibility before driving rather than treating every frozen window as a new fault.</li><li><strong>Race registration remains stuck after a win:</strong> Ice Race and Rally registration-reset fixes are included. Confirm that the update is installed before retrying an old workaround.</li><li><strong>Fleetari engine work:</strong> a motor hoist was added to his garage, with the developer noting that it may need more testing. His garage door is now automatic.</li><li><strong>Tires wear faster in cold conditions:</strong> the update makes colder ambient temperature increase tire wear. Inspect condition before the next long trip.</li></ul><p>Also changed: Corris automatic transmission, taxi idle control, blinker auto-return setting and day-fine income calculation. For assembly decisions see the <a href="/corris-rivett-guide#october-tool-check">Rivett tool check</a>; for symptoms use <a href="/troubleshooting-guide">troubleshooting</a>.</p></section><section id="latest" class="content-section">
+            <h2>📋 September Patch - v.260917-01</h2>
+
+            <div class="patch-card">
                 <div class="patch-header">
                     <div>
                         <div class="patch-version">v.260917-01</div>
                         <div class="patch-date">📅 September 17, 2026</div>
                     </div>
-                    <span class="patch-badge badge-latest">LATEST PATCH</span>
+                    <span class="patch-badge badge-important">PREVIOUS MAJOR</span>
                 </div>
 
                 <p style="margin-bottom: 1rem; color: var(--text-secondary);">A broad gameplay update with changes that affect starting diagnosis, phone calls, controls, survival, vehicle assembly, jobs, and ice racing.</p>
@@ -915,7 +1005,23 @@ C:\Program Files (x86)\Steam\steamapps\common\My Winter Car\Changelog.txt
 
             <div class="timeline">
                 <div class="timeline-item">
-                    <h3 style="color: var(--accent-success);">September 17, 2026 - v.260917-01</h3>
+                    <h3 style="color: var(--accent-success);">December 9, 2026 - v.261209-01</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Major content, Ice Racing compliance, towing &amp; bug-fix update</p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Added Hydrocopter, Auction event, Trailer (Sorbet &amp; Corris), and Corris Tow Bar</li>
+                        <li>Added required Ice Race Fender Marker Lights and Fleetari Ice Race approved front Grille</li>
+                        <li>Added PSK sandbags, stronger paintable rear axle, Side Pipes kit, new rims/tires, Sorbet colors, movable Floor Jacks</li>
+                        <li>Fixed cranking overheat, tire-change grip, Moped/Taxi controls, Uncle calling, and adjusted Corris exhaust smoke</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 style="color: var(--accent-blue);">October 8, 2026 - v.261008-01</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Tool compatibility, carburetor screw fixes, Fleetari motor hoist &amp; cold tire wear</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 style="color: var(--accent-blue);">September 17, 2026 - v.260917-01</h3>
                     <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Starting, phone, control, survival and vehicle-part changes</p>
                     <ul style="margin-left: 1.5rem;">
                         <li>Longer cranking from secondary carb chamber evaporation</li>
@@ -1074,15 +1180,14 @@ C:\Program Files (x86)\Steam\steamapps\common\My Winter Car\Changelog.txt
     <footer>
         <div class="container">
             <p><strong>My Winter Car Wiki</strong> - Community-driven patch notes archive</p>
-            <p><strong>Current Version Reference:</strong> v.261008-01 (October 8, 2026) | Early Access</p>
+            <p><strong>Current Version Reference:</strong> v.261209-01 (December 9, 2026) | Early Access</p>
             <p style="margin-top: 1rem;">Game developed by <strong>Johannes Rojola (Toplessgun)</strong> / Amistech Games</p>
             <p style="margin-top: 1rem;">
-                <a href="https://store.steampowered.com/app/4164420/My_Winter_Car/" target="_blank">Buy My Winter Car on Steam</a> | 
-                <a href="https://steamcommunity.com/app/4164420/discussions/" target="_blank">Official Steam Discussions</a> | 
-                <a href="https://my-winter-car.fandom.com" target="_blank">Community Wiki</a>
+                <a href="https://store.steampowered.com/app/4164420/My_Winter_Car/" target="_blank" rel="noopener noreferrer">Buy My Winter Car on Steam</a> |
+                <a href="https://steamcommunity.com/app/4164420/discussions/" target="_blank" rel="noopener noreferrer">Official Steam Discussions</a>
             </p>
             <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">
-                ⚠️ <strong>Early Access Warning:</strong> Game is in active development. Features, mechanics, and content are subject to change. Selected updates reviewed October 29, 2026; check the official feed for later builds.
+                ⚠️ <strong>Early Access Warning:</strong> Game is in active development. Features, mechanics, and content are subject to change. Updated December 10, 2026 for patch v.261209-01.
             </p>
             <p style="margin-top: 0.5rem; font-size: 0.9rem;">Not affiliated with Amistech Games | All patch notes sourced from official Steam announcements</p>
         </div>
