@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://mywintercar.com/</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://mywintercar.com/corris-rivett-guide</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -92,8 +92,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mywintercar.com/flea-market-guide</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mywintercar.com/fleetari-guide</loc>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mywintercar.com/gas-and-bank-card-guide</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -105,7 +117,13 @@
   </url>
   <url>
     <loc>https://mywintercar.com/ice-race-track-guide</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mywintercar.com/inspection-guide</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -130,6 +148,12 @@
   <url>
     <loc>https://mywintercar.com/map-guide</loc>
     <lastmod>2026-06-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mywintercar.com/mobile-android-guide</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -177,7 +201,7 @@
   </url>
   <url>
     <loc>https://mywintercar.com/patch-notes</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -212,6 +236,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mywintercar.com/save-game-guide</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mywintercar.com/school-guide</loc>
     <lastmod>2026-04-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -236,14 +266,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mywintercar.com/taxi-job-guide</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mywintercar.com/troubleshooting-guide</loc>
-    <lastmod>2026-04-14</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mywintercar.com/tuning-guide</loc>
     <lastmod>2026-04-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mywintercar.com/tv-guide</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -296,46 +338,4 @@
     <priority>0.5</priority>
   </url>
 
-  <url>
-    <loc>https://mywintercar.com/gas-and-bank-card-guide</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mywintercar.com/taxi-job-guide</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mywintercar.com/inspection-guide</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mywintercar.com/flea-market-guide</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mywintercar.com/tv-guide</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mywintercar.com/save-game-guide</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mywintercar.com/mobile-android-guide</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
 </urlset>
