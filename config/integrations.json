@@ -63,7 +63,10 @@
         "flea-market-guide.html",
         "tv-guide.html",
         "save-game-guide.html",
-        "mobile-android-guide.html"
+        "mobile-android-guide.html",
+        "tires-guide.html",
+        "kekmet-firewood-guide.html",
+        "steam-deck-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -105,7 +108,10 @@
         "flea-market-guide.html",
         "tv-guide.html",
         "save-game-guide.html",
-        "mobile-android-guide.html"
+        "mobile-android-guide.html",
+        "tires-guide.html",
+        "kekmet-firewood-guide.html",
+        "steam-deck-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -177,7 +183,10 @@
         "flea-market-guide.html",
         "tv-guide.html",
         "save-game-guide.html",
-        "mobile-android-guide.html"
+        "mobile-android-guide.html",
+        "tires-guide.html",
+        "kekmet-firewood-guide.html",
+        "steam-deck-guide.html"
       ],
       "exclude": [
         "about.html",
