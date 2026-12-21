@@ -66,7 +66,8 @@
         "mobile-android-guide.html",
         "tires-guide.html",
         "kekmet-firewood-guide.html",
-        "steam-deck-guide.html"
+        "steam-deck-guide.html",
+        "multiplayer-mod-setup-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -111,7 +112,8 @@
         "mobile-android-guide.html",
         "tires-guide.html",
         "kekmet-firewood-guide.html",
-        "steam-deck-guide.html"
+        "steam-deck-guide.html",
+        "multiplayer-mod-setup-guide.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -186,7 +188,8 @@
         "mobile-android-guide.html",
         "tires-guide.html",
         "kekmet-firewood-guide.html",
-        "steam-deck-guide.html"
+        "steam-deck-guide.html",
+        "multiplayer-mod-setup-guide.html"
       ],
       "exclude": [
         "about.html",
