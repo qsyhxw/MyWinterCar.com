@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>How to Install My Winter Car Multiplayer Mod (Setup &amp; Fixes)</title>
+    <meta name="description" content="Step-by-step setup for My Winter Car multiplayer mods: install My Seasons Car (MWCoop), WinterSync, or MWCMP, host via Steam or IP, and fix errors.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mywintercar.com/multiplayer-mod-setup-guide">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to Install My Winter Car Multiplayer Mod (Setup &amp; Fixes)">
+    <meta property="og:description" content="Install My Seasons Car (MWCoop), MWCMP v0.9.6, or WinterSync cleanly, host via Steam invites or UDP/TCP port 7870, configure Steam Deck Proton, and fix crashes or desync.">
+    <meta property="og:url" content="https://mywintercar.com/multiplayer-mod-setup-guide">
+    <meta property="og:image" content="https://mywintercar.com/assets/mwc/mwcoop-launcher-home.webp">
+    <meta property="og:site_name" content="My Winter Car Wiki">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Install My Winter Car Multiplayer Mod (Setup &amp; Fixes)">
+    <meta name="twitter:description" content="Complete install, hosting, and troubleshooting guide for My Winter Car co-op mods.">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0QRC4NKKP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-G0QRC4NKKP');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://mywintercar.com/multiplayer-mod-setup-guide#webpage",
+      "url": "https://mywintercar.com/multiplayer-mod-setup-guide",
+      "name": "How to Install My Winter Car Multiplayer Mod (Setup & Fixes)",
+      "description": "Step-by-step setup for My Winter Car multiplayer mods: install My Seasons Car (MWCoop), WinterSync, or MWCMP, host via Steam or IP, and fix errors.",
+      "breadcrumb": {
+        "@id": "https://mywintercar.com/multiplayer-mod-setup-guide#breadcrumb"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://mywintercar.com/multiplayer-mod-setup-guide#article",
+      "headline": "How to Install My Winter Car Multiplayer Mod (Setup & Fixes)",
+      "dateModified": "2026-12-21",
+      "image": "https://mywintercar.com/assets/mwc/mwcoop-launcher-home.webp",
+      "author": {
+        "@type": "Organization",
+        "name": "My Winter Car Wiki"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "My Winter Car Wiki"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mywintercar.com/multiplayer-mod-setup-guide#webpage"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mywintercar.com/multiplayer-mod-setup-guide#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need MSCLoader or BepInEx to install My Seasons Car (MWCoop)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. My Seasons Car (MWCoop) works standalone using its bundled version.dll and MWCoop.exe launcher. Only WinterSync requires installing MSCLoader first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to port forward to play My Winter Car multiplayer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not if you use Steam invites. In My Seasons Car (MWCoop), WinterSync, and MWCMP Steam/Spacewar modes, traffic routes through Steam relays automatically. You only need to forward port 7870 (both UDP and TCP) or use Radmin VPN / ZeroTier when hosting MWCoop over direct IP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did Windows Defender flag MWCoop.exe as Wacatac.B!ml?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wacatac.B!ml is a machine-learning heuristic flag commonly triggered by unsigned community launchers that download GitHub updates. Verify the file hash against the official release SHA256SUMS file before restoring it in Windows Security Protection History."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will joining a friend's co-op lobby overwrite my single-player save?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In My Seasons Car (MWCoop), guests run in an isolated profile so personal single-player saves stay untouched. Even so, always back up your Amistech/My Winter Car AppData folder before installing any multiplayer mod."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you fix desync or missing parts in co-op?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First confirm all players run the exact same game patch and mod branch (for example, Reworked rather than Legacy in MWCoop). In MWCoop, press F10, open Players, and click Resync the world to push a fresh state snapshot to guests."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mywintercar.com/multiplayer-mod-setup-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mywintercar.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Multiplayer Guide",
+          "item": "https://mywintercar.com/multiplayer"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Setup & Fixes",
+          "item": "https://mywintercar.com/multiplayer-mod-setup-guide"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #1a1d23;
+            --bg-secondary: #252931;
+            --bg-card: #2d3139;
+            --accent-blue: #4a9eff;
+            --accent-ice: #7dd3fc;
+            --accent-warm: #ff8c42;
+            --accent-warning: #fbbf24;
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --border-color: #374151;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+        header {
+            background: rgba(26, 29, 35, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent-ice); text-decoration: none; }
+        .breadcrumb { color: var(--text-secondary); font-size: 0.9rem; }
+        a, .breadcrumb a { color: var(--accent-blue); text-decoration: none; }
+        a:hover { color: var(--accent-ice); text-decoration: underline; }
+
+        .hero {
+            padding: 1.5rem 2rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(26, 29, 35, 0.92), rgba(37, 41, 49, 0.96));
+        }
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: clamp(1.6rem, 3.4vw, 2.45rem);
+            line-height: 1.15;
+            color: var(--accent-ice);
+            margin-bottom: 0.45rem;
+        }
+        .meta-line { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 0.65rem; }
+        .hero p.lead { color: var(--text-primary); font-size: 1rem; max-width: 920px; margin-bottom: 0; }
+
+        .status-card, .content-section, .toc, .card, .faq-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        .status-card { padding: 1.25rem; }
+        .status-card h3 { margin: 0 0 0.65rem; font-size: 1.06rem; color: var(--accent-ice); }
+        .status-card ul { list-style: none; margin: 0; }
+        .status-card li { margin: 0.45rem 0; color: var(--text-secondary); font-size: 0.93rem; }
+        .status-card strong { color: var(--text-primary); }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 1.75rem 2rem 2.5rem; }
+        .first-screen-matrix { margin-bottom: 1.75rem; }
+        .toc { padding: 1.05rem 1.25rem; margin-bottom: 1.75rem; }
+        .toc-title { font-size: 0.98rem; font-weight: 700; color: var(--accent-ice); margin-bottom: 0.55rem; }
+        .toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; }
+        .toc a { color: var(--text-primary); font-size: 0.94rem; }
+
+        .content-section { padding: 1.75rem; margin-bottom: 1.75rem; }
+        h2 {
+            font-size: 1.6rem;
+            color: var(--accent-ice);
+            margin-bottom: 1rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px solid var(--accent-blue);
+        }
+        h3 { font-size: 1.18rem; color: var(--text-primary); margin: 1.35rem 0 0.55rem; }
+        p { color: var(--text-secondary); margin-bottom: 0.95rem; }
+        strong { color: var(--text-primary); }
+        ul, ol { color: var(--text-secondary); margin: 0.65rem 0 1rem 1.4rem; }
+        li { margin-bottom: 0.5rem; }
+        code {
+            background: var(--bg-primary);
+            color: var(--accent-ice);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        pre {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            overflow-x: auto;
+            margin: 0.75rem 0 1rem;
+            color: var(--accent-ice);
+            font-family: Consolas, monospace;
+            font-size: 0.92rem;
+        }
+
+        .grid, .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1rem; }
+        .card, .faq-item { background: var(--bg-card); padding: 1.2rem; }
+        .card h3 { margin-top: 0; color: var(--accent-ice); font-size: 1.06rem; }
+        .faq-list { display: grid; gap: 0.9rem; }
+        details.faq-item summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--accent-ice);
+            font-size: 1.05rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        details.faq-item summary::-webkit-details-marker { display: none; }
+        details.faq-item summary::after { content: "+"; color: var(--accent-blue); font-weight: 700; }
+        details.faq-item[open] summary::after { content: "-"; }
+        details.faq-item p { margin-top: 0.65rem; margin-bottom: 0; }
+
+        .note, .warning, .success {
+            padding: 1.05rem 1.15rem;
+            border-radius: 8px;
+            margin: 1.1rem 0;
+            border-left: 4px solid var(--accent-blue);
+            background: rgba(74, 158, 255, 0.09);
+        }
+        .warning { border-left-color: var(--accent-warning); background: rgba(251, 191, 36, 0.1); }
+        .success { border-left-color: var(--accent-success); background: rgba(16, 185, 129, 0.1); }
+        .note-title { color: var(--text-primary); font-weight: 700; margin-bottom: 0.3rem; }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 8px; margin: 1.1rem 0; }
+        table { width: 100%; min-width: 600px; border-collapse: collapse; background: var(--bg-card); }
+        th, td {
+            padding: 0.8rem 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+            font-size: 0.94rem;
+        }
+        th { background: rgba(74, 158, 255, 0.14); color: var(--accent-ice); font-weight: 700; }
+        tr:last-child td { border-bottom: 0; }
+
+        figure.guide-shot {
+            margin: 1.25rem 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.65rem;
+            text-align: center;
+        }
+        figure.guide-shot img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            max-height: min(55vh, 480px);
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        figure.guide-shot figcaption { margin-top: 0.5rem; font-size: 0.88rem; color: var(--text-secondary); }
+
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 1.75rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+        footer p { margin-bottom: 0.45rem; }
+
+        .hero-inner > *, .status-card, .content-section, .card, .faq-item, li, p { min-width: 0; overflow-wrap: anywhere; }
+        @media (max-width: 820px) {
+            header { padding: 0.65rem 0; }
+            .hero { padding: 1rem 1rem 0.95rem; }
+            .hero p.lead { font-size: 0.95rem; line-height: 1.55; }
+            .container, .header-content { padding-left: 1rem; padding-right: 1rem; }
+            .container { padding-top: 1rem; }
+            .content-section { padding: 1.15rem; }
+            figure.guide-shot img { max-height: 44vh; }
+        }
+    </style>
+</head>
+<body data-format="platform">
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">My Winter Car Wiki</a>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a> &rsaquo; <a href="/multiplayer">Multiplayer Guide</a> &rsaquo; Setup &amp; Fixes
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-inner">
+                <h1>How to Install My Winter Car Multiplayer Mod</h1>
+                <p class="meta-line">My Winter Car Wiki · Updated 2026-12-21 · Patch v.261209-01 · Back up <code>AppData\LocalLow\Amistech\My Winter Car</code> first</p>
+                <p class="lead"><strong>My Seasons Car (MWCoop)</strong> and <strong>MWCMP</strong> use standalone launchers (no MSCLoader needed), while <strong>WinterSync</strong> installs into MSCLoader's <code>Mods</code> folder. Pick your route below, remove leftover DLL hooks, and match game/mod versions across all players. Not sure which mod to pick? See our <a href="/multiplayer">5-mod comparison</a>.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="first-screen-matrix" aria-label="Install routes by multiplayer mod">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mod Route</th>
+                                <th>Where Files Go</th>
+                                <th>External Loader</th>
+                                <th>Default Connection</th>
+                                <th>OS Support</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>My Seasons Car (MWCoop)</strong></td>
+                                <td>Game root next to <code>mywintercar.exe</code> (<code>version.dll</code>, <code>MWCoop.exe</code>, <code>MWCoop\</code>)</td>
+                                <td>None required (MSCLoader optional via Mods tab)</td>
+                                <td>Steam lobby invites (or IP/VPN on port 7870)</td>
+                                <td>Windows + experimental Proton</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MWCMP v0.9.6</strong></td>
+                                <td>Extract launcher ZIP anywhere, run <code>MWCMP Launcher.exe</code></td>
+                                <td>None required (installed by launcher)</td>
+                                <td>Spacewar (up to 4) or Steam P2P / LAN (2)</td>
+                                <td>Windows only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>WinterSync (Nexus #3691)</strong></td>
+                                <td><code>Mods\</code> folder created by MSCLoader</td>
+                                <td>MSCLoader required first</td>
+                                <td>Steam friend invites (2–4 players)</td>
+                                <td>Windows</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <nav class="toc" aria-label="On this page">
+                <div class="toc-title">On This Page</div>
+                <ul>
+                    <li><a href="#install-mwcoop">Route 1: My Seasons Car (MWCoop)</a></li>
+                    <li><a href="#install-mwcmp">Route 2: MWCMP v0.9.6</a></li>
+                    <li><a href="#install-wintersync">Route 3: WinterSync (MSCLoader)</a></li>
+                    <li><a href="#hosting">Hosting: Steam Invites vs IP / Port 7870</a></li>
+                    <li><a href="#steam-deck">Steam Deck / Proton Launch Option</a></li>
+                    <li><a href="#controls">Co-op Hotkeys Reference</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting &amp; Error Fixes</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <section id="install-mwcoop" class="content-section">
+                <h2>Route 1: Install My Seasons Car (MWCoop) — Recommended</h2>
+                <p>This is the cleanest setup for 2–16 players because you do not need to install BepInEx or MSCLoader separately, and updates happen inside the launcher.</p>
+                <ol>
+                    <li><strong>Back up your save folder:</strong> Copy <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code> to a backup location.</li>
+                    <li><strong>Open your Steam game directory:</strong> In Steam, right-click <em>My Winter Car</em> &rarr; <strong>Manage</strong> &rarr; <strong>Browse local files</strong>.</li>
+                    <li><strong>Download the release ZIP:</strong> Grab the latest archive from the <a href="https://github.com/Parricidium/MWCoop/releases" target="_blank" rel="noopener noreferrer">My Seasons Car GitHub Releases page</a>.</li>
+                    <li><strong>Extract next to the game executable:</strong> Copy <code>version.dll</code>, <code>MWCoop.exe</code>, and the <code>MWCoop</code> folder directly into the folder containing <code>mywintercar.exe</code>.</li>
+                    <li><strong>Run <code>MWCoop.exe</code> and match branches:</strong> Click <strong>UPDATE</strong> under the logo if prompted, and verify every player selects <strong>Reworked</strong> (not the frozen 0.95.8 Legacy branch).</li>
+                    <li><strong>Optional MSCLoader mods:</strong> Do not run the standalone MSCLoader installer after adding <code>version.dll</code> (it rejects folders that already contain <code>version.dll</code>). Instead, open the launcher's <strong>Mods</strong> tab to install and toggle MSCLoader safely.</li>
+                </ol>
+
+                <figure class="guide-shot">
+                    <img src="/assets/mwc/mwcoop-launcher-home.webp" width="1200" height="764" alt="My Seasons Car MWCoop launcher home screen highlighting the Reworked branch toggle, STEAM recommended connection mode, IP VPN option, and HOST and JOIN buttons">
+                    <figcaption>In MWCoop.exe, confirm every player is on the Reworked branch, pick STEAM (recommended) to skip router configuration, then click HOST or JOIN.</figcaption>
+                </figure>
+            </section>
+
+            <section id="install-mwcmp" class="content-section">
+                <h2>Route 2: Install MWCMP v0.9.6 (December Patch Sync)</h2>
+                <p>Use this route on Windows if your 2–4 player group wants synced Hydrocopter, Auction, and loaded Car Trailer support from <code>v.261209-01</code>.</p>
+                <ol>
+                    <li><strong>Back up host world and wallet:</strong> Save a copy of your existing save files before installing or updating MWCMP, as older builds cannot read pending auction receipts.</li>
+                    <li><strong>Download the official launcher:</strong> Visit the <a href="https://mwcmultiplayer.eu/download" target="_blank" rel="noopener noreferrer">MWCMP Launcher download page</a> and download the Windows ZIP.</li>
+                    <li><strong>Extract and sign in:</strong> Unzip the archive into its own folder, launch <code>MWCMP Launcher.exe</code>, and complete the website sign-in to verify access.</li>
+                    <li><strong>Let the launcher install v0.9.6:</strong> Confirm all friends update to the exact same <code>0.9.6</code> build through the launcher before connecting.</li>
+                    <li><strong>Select your connection mode:</strong> Choose <strong>Spacewar</strong> for 3–4 players (host + up to 3 friends), or <strong>Steam P2P / LAN</strong> for 2-player sessions.</li>
+                </ol>
+            </section>
+
+            <section id="install-wintersync" class="content-section">
+                <h2>Route 3: Install WinterSync via MSCLoader (Nexus Mods)</h2>
+                <p>Use this route if you already manage mods with MSCLoader and want a lightweight 2–4 player Steam session without a separate launcher.</p>
+                <ol>
+                    <li><strong>Verify a clean base game:</strong> Remove any competing <code>version.dll</code> files from other multiplayer launchers first.</li>
+                    <li><strong>Install MSCLoader for My Winter Car:</strong> Point the MSCLoader installer to your Steam <code>MyWinterCar</code> folder so it generates the <code>Mods</code> directory. See our <a href="/mods-guide">Modding Guide</a> if MSCLoader is not yet set up.</li>
+                    <li><strong>Download WinterSync:</strong> Grab the current build from <a href="https://www.nexusmods.com/mywintercar/mods/3691" target="_blank" rel="noopener noreferrer">WinterSync on Nexus Mods</a>.</li>
+                    <li><strong>Copy mod files into <code>Mods\</code>:</strong> Extract the ZIP and place the WinterSync <code>.dll</code> (plus any bundled asset folder) into your <code>Mods</code> folder.</li>
+                    <li><strong>Launch through Steam:</strong> Start My Winter Car normally via Steam, confirm the mod initializes, and use the in-game multiplayer menu to host and invite Steam friends.</li>
+                </ol>
+            </section>
+
+            <section id="hosting" class="content-section">
+                <h2>Hosting &amp; Joining: Steam Invites vs Direct IP (Port 7870)</h2>
+                <p><strong>Always choose Steam mode first</strong> whenever everyone owns the game on Steam. Steam routes packets through Valve's relays so you never have to touch router settings.</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Steam Invite Mode (Easiest)</h3>
+                        <ul>
+                            <li>Host selects <strong>STEAM</strong> and clicks <strong>HOST</strong>.</li>
+                            <li>Click <strong>INVITE</strong> next to online Steam friends in the lobby (or invite in-game via <code>F10 &gt; Players &gt; Invite Steam friends</code> or <code>Shift+Tab</code>).</li>
+                            <li>To let Steam invites auto-open the launcher when closed, copy the Steam launch option shown in the launcher's Steam guide (<code>"...\MWCoop.exe" %command%</code>).</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Direct IP / LAN / VPN Mode</h3>
+                        <ul>
+                            <li>Host forwards <strong>port 7870 for both UDP and TCP</strong> (TCP handles the lobby; UDP handles live gameplay sync).</li>
+                            <li>Alternatively, connect all players on <strong>Radmin VPN</strong> or <strong>ZeroTier</strong> and share the host's virtual LAN IP.</li>
+                            <li>For private lobbies, copy the 6-character <strong>Session Code</strong> and send it to friends alongside the host IP.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <figure class="guide-shot">
+                    <img src="/assets/mwc/mwcoop-launcher-lobby.webp" width="1200" height="764" loading="lazy" alt="My Seasons Car MWCoop lobby screen displaying a private session code, 4 to 16 player cap selector, game rules toggles, and a yellow warning banner explaining UDP port 7870 forwarding">
+                    <figcaption>The MWCoop lobby checks every guest's UDP reachability automatically—if a guest shows "UDP blocked", forward UDP 7870 (not TCP alone) or switch to Steam mode.</figcaption>
+                </figure>
+            </section>
+
+            <section id="steam-deck" class="content-section">
+                <h2>Steam Deck &amp; Linux (Proton) Launch Option</h2>
+                <p>My Seasons Car (MWCoop) includes experimental Proton detection (disabling Windows-only firewall prompts and ray tracing automatically). Full real-hardware Linux testing is still ongoing, so expect occasional rough edges and keep a backup of your save. In Steam, right-click <em>My Winter Car</em> &rarr; <strong>Properties</strong> &rarr; <strong>General</strong> &rarr; <strong>Launch Options</strong> and enter:</p>
+                <pre>WINEDLLOVERRIDES="version=n,b" %command%</pre>
+                <p>For general SteamOS trackpad bindings and OLED frame-rate locks, pair this with our <a href="/steam-deck-guide">My Winter Car Steam Deck Guide</a>.</p>
+            </section>
+
+            <section id="controls" class="content-section">
+                <h2>In-Game Co-op Hotkeys (My Seasons Car / MWCoop)</h2>
+                <p>All default keys can be rebound under <strong>Settings &gt; Keys</strong> inside the launcher:</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Function</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>F10</code></td>
+                                <td>Co-op Management Menu</td>
+                                <td>View player ping, Go to / Bring here, invite Steam friends, Ice Race, and <strong>Resync the world</strong></td>
+                            </tr>
+                            <tr>
+                                <td><code>T</code></td>
+                                <td>Text Chat</td>
+                                <td>Supports chat commands such as <code>/help</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>V</code> (hold)</td>
+                                <td>Proximity Voice Chat</td>
+                                <td>Routed over Steam; adjust volume and falloff range in launcher settings</td>
+                            </tr>
+                            <tr>
+                                <td><code>N</code></td>
+                                <td>Wallet &amp; Money Transfer</td>
+                                <td>Send markka directly to another player without sharing one balance</td>
+                            </tr>
+                            <tr>
+                                <td><code>M</code></td>
+                                <td>Live Co-op Map</td>
+                                <td>Shows teammate positions, landmarks, and color-coded shared markers</td>
+                            </tr>
+                            <tr>
+                                <td><code>F5</code> / <code>F8</code></td>
+                                <td>Third-Person / Drone Camera</td>
+                                <td><code>F5</code> toggles third-person on foot or driving; <code>F8</code> opens photo drone mode</td>
+                            </tr>
+                            <tr>
+                                <td><code>F7</code></td>
+                                <td>Host Cheats Panel</td>
+                                <td>Only works when enabled by the host in lobby rules; actions broadcast to everyone</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="troubleshooting" class="content-section">
+                <h2>Troubleshooting: Fix Crashes, Antivirus Flags &amp; Desync</h2>
+                <p>Most launch failures come from leftover DLL hooks, antivirus quarantine, or version mismatches between host and guests.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Symptom / Error</th>
+                                <th>Likely Cause</th>
+                                <th>Exact Fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Windows Defender deletes <code>MWCoop.exe</code> (<code>Wacatac.B!ml</code>)</strong></td>
+                                <td>Unsigned launcher triggers heuristic machine-learning false positive</td>
+                                <td>Verify the download with PowerShell <code>Get-FileHash MWCoop.exe</code> against the release <code>SHA256SUMS</code> file, then open <strong>Windows Security &gt; Virus &amp; threat protection &gt; Protection history &gt; Allow</strong> and exclude the game folder.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Game launches vanilla (no multiplayer menu)</strong></td>
+                                <td>Steam loads Windows' system <code>version.dll</code> instead of the mod hook, or files were extracted into a subfolder</td>
+                                <td>Confirm <code>version.dll</code> sits directly next to <code>mywintercar.exe</code>. In MWCoop, open <strong>Settings &gt; Launcher &gt; Game start</strong> and switch between the isolated LocalAppData proxy, <em>Game folder</em>, or <em>Steam</em>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Instant crash or black screen on startup</strong></td>
+                                <td>Conflicting <code>version.dll</code>, <code>winhttp.dll</code>, or outdated single-player mods from another loader</td>
+                                <td>Delete old loader DLLs, move non-essential mods out of <code>Mods\</code>, run Steam <strong>Verify integrity of game files</strong>, then reinstall only your chosen multiplayer mod.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lobby shows <code>UDP blocked</code> or guest stuck on connecting</strong></td>
+                                <td>Router only forwarded TCP 7870, or Windows Firewall blocked UDP packets</td>
+                                <td>Switch to <strong>STEAM</strong> lobby mode to bypass router forwarding completely. For IP mode, forward <strong>both UDP and TCP 7870</strong> and allow <code>mywintercar.exe</code> and the launcher on Private and Public firewall profiles.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Car parts, doors, or players desync mid-session</strong></td>
+                                <td>Mismatched mod/game builds, branch mismatch (Reworked vs Legacy), or heavy physics drift</td>
+                                <td>Verify identical game version and mod build on all PCs. In MWCoop, open <code>F10 &gt; Players &gt; Resync the world</code>; in alpha builds like WinterSync, save at the toilet and restart the lobby cleanly.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MSCLoader installer refuses game directory</strong></td>
+                                <td>MSCLoader blocks installation when <code>version.dll</code> is already present</td>
+                                <td>Install MSCLoader from inside MWCoop's <strong>Mods</strong> tab instead of the standalone installer, or remove <code>version.dll</code> first if you are switching to WinterSync.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <div class="note-title">Third-Party Mod Compatibility Rule</div>
+                    <p style="margin-bottom:0;">Most single-player Nexus mods (custom tuning packs, cheat menus, or extra parts) are not network-synced across clients and frequently cause crashes in multiplayer. Test a clean co-op lobby with zero extra mods first, then add mods one at a time.</p>
+                </div>
+            </section>
+
+            <section id="faq" class="content-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>Do I need MSCLoader or BepInEx to install My Seasons Car (MWCoop)?</summary>
+                        <p>No. My Seasons Car (MWCoop) works standalone using its bundled version.dll and MWCoop.exe launcher. Only WinterSync requires installing MSCLoader first.</p>
+                    </details>
+                    <details class="faq-item" open>
+                        <summary>Do I need to port forward to play My Winter Car multiplayer?</summary>
+                        <p>Not if you use Steam invites. In My Seasons Car (MWCoop), WinterSync, and MWCMP Steam/Spacewar modes, traffic routes through Steam relays automatically. You only need to forward port 7870 (both UDP and TCP) or use Radmin VPN / ZeroTier when hosting MWCoop over direct IP.</p>
+                    </details>
+                    <details class="faq-item" open>
+                        <summary>Why did Windows Defender flag MWCoop.exe as Wacatac.B!ml?</summary>
+                        <p>Wacatac.B!ml is a machine-learning heuristic flag commonly triggered by unsigned community launchers that download GitHub updates. Verify the file hash against the official release SHA256SUMS file before restoring it in Windows Security Protection History.</p>
+                    </details>
+                    <details class="faq-item" open>
+                        <summary>Will joining a friend's co-op lobby overwrite my single-player save?</summary>
+                        <p>In My Seasons Car (MWCoop), guests run in an isolated profile so personal single-player saves stay untouched. Even so, always back up your Amistech/My Winter Car AppData folder before installing any multiplayer mod.</p>
+                    </details>
+                    <details class="faq-item" open>
+                        <summary>How do you fix desync or missing parts in co-op?</summary>
+                        <p>First confirm all players run the exact same game patch and mod branch (for example, Reworked rather than Legacy in MWCoop). In MWCoop, press F10, open Players, and click Resync the world to push a fresh state snapshot to guests.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Related Guides</h2>
+                <div class="related-grid">
+                    <a href="/multiplayer" class="card" style="text-decoration:none;">
+                        <h3>Multiplayer Mod Comparison</h3>
+                        <p style="margin-bottom:0;">Compare My Seasons Car, MWCMP, WinterSync, MWCO, and KuskiMP side by side.</p>
+                    </a>
+                    <a href="/mods-guide" class="card" style="text-decoration:none;">
+                        <h3>Complete Modding Guide</h3>
+                        <p style="margin-bottom:0;">MSCLoader &amp; BepInEx setup, Nexus Mods safety tips, and top quality-of-life mods.</p>
+                    </a>
+                    <a href="/save-game-guide" class="card" style="text-decoration:none;">
+                        <h3>Save Game &amp; Folder Location</h3>
+                        <p style="margin-bottom:0;">Back up your single-player save folder before testing multiplayer mods.</p>
+                    </a>
+                    <a href="/troubleshooting-guide" class="card" style="text-decoration:none;">
+                        <h3>General Troubleshooting Guide</h3>
+                        <p style="margin-bottom:0;">Fix base-game crashes, engine cranking bugs, and v.261209-01 mechanical issues.</p>
+                    </a>
+                    <a href="/steam-deck-guide" class="card" style="text-decoration:none;">
+                        <h3>Steam Deck Setup Guide</h3>
+                        <p style="margin-bottom:0;">Best OLED FPS settings and trackpad bolt-tightening bindings under Proton.</p>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>My Winter Car Wiki</strong> — Unofficial fan guide for My Winter Car. Not affiliated with Amistech Games.</p>
+        <p><a href="/">Home</a> · <a href="/guides">All Guides</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a></p>
+    </footer>
+</body>
+</html>
