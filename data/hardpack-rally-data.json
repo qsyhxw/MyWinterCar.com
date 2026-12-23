@@ -1,0 +1,309 @@
+{
+  "game_name": "Hardpack Rally",
+  "developer": "Andre Gomes",
+  "publisher": "Little Top Creations",
+  "steam_appid": 5337420,
+  "demo_appid": 5499620,
+  "release_date": "December 16, 2026",
+  "lifecycle": "Steam Early Access",
+  "latest_patch": "v2026.12.21",
+  "checked_date": "2026-12-24",
+  "career_stages": 121,
+  "career_rallies": 28,
+  "career_chapters": 4,
+  "stages_to_unlock_next_car": 12,
+  "liveries_per_car": 24,
+  "steam_achievements": 68,
+  "pricing": {
+    "discount_percent": 20,
+    "discount_end_date": "December 30, 2026",
+    "regions": [
+      {
+        "region": "United States (USD)",
+        "regular": "$24.99",
+        "launch_sale": "$19.99"
+      },
+      {
+        "region": "United Kingdom (GBP)",
+        "regular": "£20.29",
+        "launch_sale": "£16.23"
+      },
+      {
+        "region": "Eurozone / Germany (EUR)",
+        "regular": "24.49 EUR",
+        "launch_sale": "19.59 EUR"
+      }
+    ]
+  },
+  "cars": [
+    {
+      "slug": "dimmer",
+      "chapter": 1,
+      "chapter_label": "Chapter 1",
+      "name": "Dimmer 1990cc",
+      "drivetrain": "RWD",
+      "body_class": "Classic Two-Door Rally Car",
+      "environment": "Valley, woods, and lakes",
+      "unlock_rule": "Unlocked at start (keys left on the hood outside Vern's barn)",
+      "unlock_stages_required": 0,
+      "liveries": 24,
+      "image": "/assets/hardpack-rally/cars/car-dimmer.webp",
+      "handling_profile": "Rear-wheel drive with a lively tail. Teaches throttle modulation, early braking, and holding a controlled slide into bends.",
+      "patch_20_note": "Turns in quicker since v2026.12.20 while keeping original grip, power, and top speed.",
+      "best_for": "Learning weight transfer, gravel slides, and setting baseline World Rally runs."
+    },
+    {
+      "slug": "montara",
+      "chapter": 2,
+      "chapter_label": "Chapter 2",
+      "name": "Montara 92",
+      "drivetrain": "AWD",
+      "body_class": "Wide-Shouldered Rally Hatch",
+      "environment": "Mountain roads and paved switchbacks",
+      "unlock_rule": "Clear 12 stages in the Dimmer 1990cc (Tarp Off: Montara)",
+      "unlock_stages_required": 12,
+      "liveries": 24,
+      "image": "/assets/hardpack-rally/cars/car-montara.webp",
+      "handling_profile": "All-wheel drive with sharp turn-in and composed suspension. Carries high cornering speed through tight mountain hairpins.",
+      "patch_20_note": "Turns in quicker since v2026.12.20 with softer camera smoothing across every car.",
+      "best_for": "Technical mountain tarmac, rhythmic hairpins, and consistent AWD exits."
+    },
+    {
+      "slug": "atlas",
+      "chapter": 3,
+      "chapter_label": "Chapter 3",
+      "name": "Atlas Raid",
+      "drivetrain": "AWD",
+      "body_class": "Rally-Raid Off-Roader",
+      "environment": "Desert canyons, sandstorms, and rough ground",
+      "unlock_rule": "Clear 12 stages in the Montara 92 (Tarp Off: Atlas)",
+      "unlock_stages_required": 12,
+      "liveries": 24,
+      "image": "/assets/hardpack-rally/cars/car-atlas.webp",
+      "handling_profile": "All-wheel drive with heavy shove and long-travel suspension built to soak up rough gravel, sand, and open desert stretches.",
+      "patch_20_note": "Turns in quicker since v2026.12.20; wide-open desert pace punishes late braking.",
+      "best_for": "Loose desert surfaces, bumpy canyons, and long-travel crests."
+    },
+    {
+      "slug": "hayai",
+      "chapter": 4,
+      "chapter_label": "Chapter 4",
+      "name": "Hayai Turbo",
+      "drivetrain": "AWD",
+      "body_class": "Turbocharged Rally Coupe",
+      "environment": "Tarmac, snow passes, and coastal roads",
+      "unlock_rule": "Clear 12 stages in the Atlas Raid (Tarp Off: Hayai)",
+      "unlock_stages_required": 12,
+      "liveries": 24,
+      "image": "/assets/hardpack-rally/cars/car-hayai.webp",
+      "handling_profile": "Long-hood all-wheel-drive coupe with big turbo boost. Rewards deliberate steering inputs and clean lines on fast tarmac and snow.",
+      "patch_20_note": "Uses the unified v2026.12.20 smooth lock-to-lock steering curve; best paired with Center Smoothing on Low or Off for direct response.",
+      "best_for": "High-speed coastal runs, snowy passes, and chasing top-ten World Rally ghosts."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "win-stutter",
+      "category": "stutter",
+      "category_label": "Windows Stutter",
+      "symptom": "Frame hitching or stuttering on Windows after v2026.12.20",
+      "platform": "Windows",
+      "menu_path": "OPTIONS > DISPLAY > DRAWING -> MAIN THREAD (restart game)",
+      "launch_option": "--render-thread safe",
+      "steps": [
+        "Open OPTIONS > DISPLAY > DRAWING and switch from SEPARATE THREAD to MAIN THREAD, then restart the game.",
+        "If menus stutter before you can reach Options, right-click Hardpack Rally in Steam > Properties > General > Launch Options and paste --render-thread safe.",
+        "Check OPTIONS > DISPLAY > DRAW DISTANCE and set it to 100%, and lower FOLIAGE DISTANCE if frame pacing still drops."
+      ],
+      "patch": "v2026.12.20 / v2026.12.21"
+    },
+    {
+      "id": "steering-feel",
+      "category": "steering",
+      "category_label": "Steering Feel",
+      "symptom": "Steering feels softer or slower near center since Dec 20–21",
+      "platform": "All Platforms (Gamepad & Keyboard)",
+      "menu_path": "OPTIONS > DRIVING > CENTER SMOOTHING -> OFF / LOW / MEDIUM / HIGH",
+      "launch_option": "",
+      "steps": [
+        "Patch v2026.12.21 turns CENTER SMOOTHING to MEDIUM by default on controllers and keyboards.",
+        "Open OPTIONS > DRIVING > CENTER SMOOTHING and set it to OFF to restore pre-patch immediate steering response, or pick LOW for light damping.",
+        "On dirt and snow, hold the steering into the turn and let the chassis slide instead of rapidly tapping."
+      ],
+      "patch": "v2026.12.21"
+    },
+    {
+      "id": "wheel-usb-shifter",
+      "category": "wheel",
+      "category_label": "Steering Wheel",
+      "symptom": "Steering wheel, PXN V9, separate USB handbrake, or H-shifter not binding",
+      "platform": "Windows (Native)",
+      "menu_path": "OPTIONS > CONTROLS > SET UP WHEEL / WHEEL & PEDALS > BUTTONS > H-PATTERN SHIFTER",
+      "launch_option": "",
+      "steps": [
+        "Set wheels that report as controllers (such as the PXN V9) to PC/XInput mode, then run SET UP WHEEL.",
+        "Connect separate USB pedals and handbrakes together; since v2026.12.17 pulling a USB handbrake no longer scrolls menus and idle sim-rig pedals no longer pull steering full left.",
+        "For manual H-pattern shifters, bind gears individually under OPTIONS > CONTROLS > WHEEL & PEDALS > BUTTONS > H-PATTERN SHIFTER."
+      ],
+      "patch": "v2026.12.17 / v2026.12.21"
+    },
+    {
+      "id": "linux-deck-wheel",
+      "category": "linux",
+      "category_label": "Linux & Steam Deck",
+      "symptom": "Steering wheel and pedals missing in native Linux / Steam Deck build",
+      "platform": "Steam Deck / Linux",
+      "menu_path": "Steam Library > Properties > Compatibility > Force Proton (Windows build)",
+      "launch_option": "",
+      "steps": [
+        "Native Linux wheel support is not live yet (the bindings menu notes wheels run through Windows + Proton for now).",
+        "In Steam, open Hardpack Rally > Properties > Compatibility and enable Force the use of a specific Steam Play compatibility tool with Proton.",
+        "Once launched under Proton, use SET UP WHEEL in OPTIONS > CONTROLS just like on Windows."
+      ],
+      "patch": "v2026.12.17"
+    },
+    {
+      "id": "controller-double-or-prompts",
+      "category": "controller",
+      "category_label": "Controller",
+      "symptom": "Wrong button prompts, GameSir G7 Pro undetected, or right-stick gear binding",
+      "platform": "All Platforms",
+      "menu_path": "OPTIONS > CONTROLS > BUTTON PICTURES / GAMEPAD BINDINGS",
+      "launch_option": "",
+      "steps": [
+        "Update to v2026.12.21: GameSir G7 Pro and previously unrecognized gamepads are now detected, and double-counted presses from duplicate Steam controller entries are fixed.",
+        "Set OPTIONS > CONTROLS > BUTTON PICTURES to AUTO, XBOX, PLAYSTATION, or BOTH.",
+        "In GAMEPAD BINDINGS, the right stick splits into left/right, up/down, and click, letting you bind gear shifts to right-stick up/down; pressing A on a row now prompts for a new button."
+      ],
+      "patch": "v2026.12.20 / v2026.12.21"
+    },
+    {
+      "id": "mouse-gyro",
+      "category": "mouse",
+      "category_label": "Mouse & Gyro",
+      "symptom": "Mouse steering darts after Alt-Tab or want Steam Input gyro look",
+      "platform": "Windows / Steam Deck",
+      "menu_path": "OPTIONS > CONTROLS > MOUSE STEERING / MOUSE LOOK",
+      "launch_option": "",
+      "steps": [
+        "Enable MOUSE STEERING under OPTIONS > CONTROLS, pick LINEAR 1:1 or CURVED response, and tune SENSITIVITY plus CENTER DEADZONE.",
+        "Patch v2026.12.21 fixes the car darting sideways at the start line after Alt-Tab, and whichever input you used last steers so a bumped mouse will not fight a controller.",
+        "Turn on MOUSE LOOK in OPTIONS > CONTROLS if you map Steam Input gyro to 'as mouse' for cockpit look-around."
+      ],
+      "patch": "v2026.12.18 / v2026.12.21"
+    },
+    {
+      "id": "garage-hang-perf",
+      "category": "stutter",
+      "category_label": "Windows Stutter",
+      "symptom": "Rare freeze at the garage on Windows launch or need bug-report telemetry",
+      "platform": "Windows",
+      "menu_path": "OPTIONS > DISPLAY > COPY PERFORMANCE REPORT",
+      "launch_option": "",
+      "steps": [
+        "If Hardpack Rally stops at the garage screen right on launch (a known rare separate-thread issue), close the game and relaunch once.",
+        "For persistent frame-pacing drops, open OPTIONS > DISPLAY > COPY PERFORMANCE REPORT to copy hardware and Frame pacing telemetry for Steam Discussions or support@hardpackrally.com.",
+        "On Windows with AMD GPUs, update to v2026.12.21 to restore exhaust glow rendering."
+      ],
+      "patch": "v2026.12.20 / v2026.12.21"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "Windows PC (10 / 11 64-bit)",
+      "status": "Available (Steam EA)",
+      "career_and_modes": "Full (121 stages, World Rally, Endless Road, Stage Studio)",
+      "online_and_splitscreen": "Supported (Online PvP, Split-Screen, Online & Phone Co-Driver)",
+      "wheel_support": "Native (wheels, USB handbrake, pedals, H-shifter)",
+      "notes": "Requires Vulkan graphics driver; 1 GB storage."
+    },
+    {
+      "platform": "Steam Deck / Linux (64-bit)",
+      "status": "Available (Native Linux build)",
+      "career_and_modes": "Full (tested on Steam Deck, SteamOS 3)",
+      "online_and_splitscreen": "Supported (Online PvP & Split-Screen)",
+      "wheel_support": "Via Proton (Windows build) for now",
+      "notes": "4 GB RAM minimum on Steam Deck; 1 GB storage."
+    },
+    {
+      "platform": "Mac (Apple Silicon & Intel)",
+      "status": "Available (macOS 13 Ventura+)",
+      "career_and_modes": "Single-player career, World Rally, Endless Road, Stage Studio",
+      "online_and_splitscreen": "Not yet (Windows & Steam Deck only for now)",
+      "wheel_support": "Not listed (keyboard & controller)",
+      "notes": "Apple Pro/Max/Ultra start with longer draw distance; restart is D-pad Left."
+    },
+    {
+      "platform": "Android / iOS (Mobile)",
+      "status": "No game app or APK",
+      "career_and_modes": "Browser companion only (Phone Co-Driver live map & pace notes)",
+      "online_and_splitscreen": "Same Wi-Fi QR companion for a PC host",
+      "wheel_support": "Not applicable",
+      "notes": "Avoid unofficial APK sites; Phone Co-Driver needs no app install."
+    },
+    {
+      "platform": "PS5 / PS4 / Xbox / Nintendo Switch",
+      "status": "Not released",
+      "career_and_modes": "Steam PC / Mac / Steam Deck exclusive in Early Access",
+      "online_and_splitscreen": "Not applicable",
+      "wheel_support": "DualSense & DualShock controllers work on Steam PC",
+      "notes": "No console release date announced as of 2026-12-24."
+    }
+  ],
+  "multiplayer_modes": [
+    {
+      "mode": "Phone Co-Driver",
+      "copies_needed": "1 Steam copy",
+      "platforms": "Host on PC + any phone, tablet, or second PC browser on same Wi-Fi",
+      "how_to_start": "Launch a stage -> Pause Menu -> Play Together -> scan QR code or open link",
+      "key_details": "No app download required. Displays live car position and upcoming pace notes; tap CALLS to show 4, 6, or 8 notes at once, or tap a call to trigger Vern's voice."
+    },
+    {
+      "mode": "Online Co-Driver",
+      "copies_needed": "2 Windows Steam PCs",
+      "platforms": "Windows PC + Steam Voice Chat",
+      "how_to_start": "Invite a Steam friend to join the passenger seat in Online Co-Driver",
+      "key_details": "Passenger sits inside the cockpit, looks around freely, raises the stage map, and reads pace notes over Steam voice chat."
+    },
+    {
+      "mode": "Online Race (PvP)",
+      "copies_needed": "2 Steam copies",
+      "platforms": "Windows & Steam Deck (Mac not supported yet)",
+      "how_to_start": "Open Online Race -> INVITE A FRIEND (accept requests or use friend code) -> accept via Shift+Tab Steam Overlay or Steam Chat",
+      "key_details": "Supports custom head starts, swapping cars for rematches, live ping display, and smooth opponent sync (v2026.12.20)."
+    },
+    {
+      "mode": "Local Split-Screen",
+      "copies_needed": "1 Steam copy",
+      "platforms": "Windows & Steam Deck (Mac not supported yet)",
+      "how_to_start": "Select 2-player Split-Screen on one machine with separate controllers/inputs",
+      "key_details": "Each driver keeps their selected controller and car across rematches; ANOTHER ROAD reloads both players together."
+    }
+  ],
+  "hub_faq": [
+    {
+      "q": "Is Hardpack Rally on Android, iOS, PS5, or Nintendo Switch?",
+      "a": "No. Hardpack Rally is only available on Steam for Windows, Mac (macOS 13+), and Steam Deck (native Linux). There is no official Android APK, mobile game app, or console version; phones and tablets only connect over Wi-Fi as a browser-based Phone Co-Driver."
+    },
+    {
+      "q": "How do you unlock all 4 cars in Hardpack Rally?",
+      "a": "In Career mode, clear 12 stages in your current car to pull the tarp off the next one: Dimmer 1990cc unlocks Montara 92, Montara 92 unlocks Atlas Raid, and Atlas Raid unlocks Hayai Turbo. Since v2026.12.21, finishing a stage once clears it, and all 4 cars are unlocked from the start in Endless Road, Single Stage, and Steam Workshop."
+    },
+    {
+      "q": "How do you fix Windows stuttering after the December 2026 update?",
+      "a": "Open OPTIONS > DISPLAY > DRAWING, switch from SEPARATE THREAD to MAIN THREAD, and restart the game. You can also add --render-thread safe in Steam Launch Options under Properties > General."
+    },
+    {
+      "q": "Why does steering feel different after Patch v2026.12.21?",
+      "a": "Patch v2026.12.21 added CENTER SMOOTHING under OPTIONS > DRIVING and enabled it at MEDIUM by default for controllers and keyboards. Set CENTER SMOOTHING to OFF to bring back the sharper pre-update response, or test LOW."
+    },
+    {
+      "q": "Does Hardpack Rally use AI voices or AI-generated content?",
+      "a": "Early demo builds used temporary AI placeholder voice callouts, but the Early Access release replaced the default pace notes with human voice actor Bob Baker and removed the Steam AI disclosure. The older voice remains selectable under OPTIONS > CALLOUTS."
+    },
+    {
+      "q": "Does Hardpack Rally have a free demo and how much is the full game?",
+      "a": "Yes, the free Steam demo (AppID 5499620) lets you try two career stages in each of the 4 cars, one ranked World Rally stage (Koivula Road), plus Endless Road and Single Stage in the Dimmer. The full Early Access game is $24.99 USD with a 20% launch discount ($19.99) running until December 30, 2026."
+    }
+  ]
+}

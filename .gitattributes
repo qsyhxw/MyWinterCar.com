@@ -7,4 +7,5 @@ scripts/*.py text eol=lf
 scripts/*.mjs text eol=lf
 drift-boss/**/*.html text eol=lf
 xtreme-city-drifting/**/*.html text eol=lf
+hardpack-rally/**/*.html text eol=lf
 .github/workflows/*.yml text eol=lf

@@ -1,0 +1,546 @@
+/* Hardpack Rally Hub Layout — Edge-to-Edge Dusk Rally Hero + Checkered Border + 4-Car Barn Strip + Asymmetric Roadbook Entries */
+.hr-hub-main {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 2rem;
+}
+
+.hr-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Edge-to-edge full-bleed dusk rally hero */
+.hr-hero {
+  position: relative;
+  background: var(--hr-pine);
+  color: #f4f1e8;
+  overflow: hidden;
+  border-bottom: 0;
+}
+
+.hr-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.hr-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(16, 23, 20, 0.94) 0%, rgba(16, 23, 20, 0.78) 54%, rgba(16, 23, 20, 0.56) 100%);
+  pointer-events: none;
+}
+
+.hr-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 2.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.hr-hero-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.hr-hero-tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--hr-gold);
+  color: var(--hr-pine);
+  font-family: var(--hr-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.hr-hero-status {
+  font-family: var(--hr-mono);
+  font-size: 0.82rem;
+  color: #e4ece6;
+  white-space: nowrap;
+}
+
+body.hardpack-rally-theme .hr-hero h1 {
+  font-family: var(--hr-display);
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  color: #ffffff;
+  margin: 0 0 0.65rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.06;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.hr-hero-lead {
+  font-size: 1.05rem;
+  color: #e2eae4;
+  max-width: 56ch;
+  margin: 0 0 1.15rem;
+}
+
+.hr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Right-side Live Stage Dispatch card in hero */
+.hr-dispatch {
+  background: rgba(16, 23, 20, 0.9);
+  border: 2px solid var(--hr-gold);
+  border-radius: 4px;
+  padding: 1.05rem 1.15rem;
+  min-width: 0;
+}
+
+.hr-dispatch-title {
+  font-family: var(--hr-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hr-gold);
+  margin: 0 0 0.65rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #304139;
+}
+
+.hr-dispatch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.hr-dispatch-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  border-bottom: 1px dashed #2b3c34;
+  padding-bottom: 0.45rem;
+}
+
+.hr-dispatch-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hr-dispatch-k {
+  color: #c8d3cb;
+  font-weight: 600;
+}
+
+.hr-dispatch-v {
+  color: #ffffff;
+  font-family: var(--hr-mono);
+  font-size: 0.84rem;
+  text-align: right;
+}
+
+/* Classic rally checkered finish strip */
+.hr-checkered {
+  height: 10px;
+  width: 100%;
+  background-image:
+    linear-gradient(45deg, #101714 25%, transparent 25%),
+    linear-gradient(-45deg, #101714 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #101714 75%),
+    linear-gradient(-45deg, transparent 75%, #101714 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: #f4f1e8;
+  border-bottom: 2px solid var(--hr-pine);
+}
+
+/* Overlapping 4-car barn tarp showcase strip */
+.hr-garage-strip {
+  margin-top: -1.15rem;
+  position: relative;
+  z-index: 5;
+  margin-bottom: 2rem;
+}
+
+.hr-garage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.hr-car-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--hr-surface);
+  border: 2px solid var(--hr-pine);
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--hr-ink);
+  box-shadow: 4px 4px 0 rgba(16, 23, 20, 0.16);
+  min-width: 0;
+}
+
+.hr-car-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--hr-clay);
+}
+
+.hr-car-tile-img {
+  background: #101714;
+  position: relative;
+}
+
+.hr-car-tile-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hr-car-tile-body {
+  padding: 0.7rem 0.8rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hr-car-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--hr-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--hr-clay-dark);
+}
+
+.hr-car-tile-name {
+  font-family: var(--hr-display);
+  font-size: 1.08rem;
+  color: var(--hr-pine);
+}
+
+.hr-car-tile-meta {
+  font-size: 0.84rem;
+  color: var(--hr-muted);
+}
+
+/* Asymmetric Roadbook Task Entries (2 featured wide + 4 compact cards) */
+.hr-hub-section {
+  margin: 2.25rem 0;
+}
+
+.hr-hub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid var(--hr-pine);
+}
+
+.hr-hub-head h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.hr-hub-head p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--hr-muted);
+}
+
+.hr-entries-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.hr-entry-big {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  background: var(--hr-surface);
+  border: 2px solid var(--hr-pine);
+  border-left: 6px solid var(--hr-clay);
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--hr-ink);
+  box-shadow: 4px 4px 0 rgba(16, 23, 20, 0.12);
+}
+
+.hr-entry-big:hover {
+  border-color: var(--hr-clay);
+}
+
+.hr-entry-big-media {
+  background: #101714;
+  display: flex;
+  align-items: stretch;
+}
+
+.hr-entry-big-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hr-entry-big-body {
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.hr-entry-kicker {
+  font-family: var(--hr-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--hr-clay-dark);
+}
+
+.hr-entry-big-body h3,
+.hr-entry-small-body h3 {
+  margin: 0;
+  font-size: 1.16rem;
+  color: var(--hr-pine);
+}
+
+.hr-entry-big-body p,
+.hr-entry-small-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--hr-muted);
+}
+
+.hr-entries-compact {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.hr-entry-small {
+  display: flex;
+  flex-direction: column;
+  background: var(--hr-surface);
+  border: 2px solid var(--hr-pine);
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--hr-ink);
+  box-shadow: 3px 3px 0 rgba(16, 23, 20, 0.1);
+  min-width: 0;
+}
+
+.hr-entry-small:hover {
+  border-color: var(--hr-clay);
+}
+
+.hr-entry-small-media {
+  background: #101714;
+}
+
+.hr-entry-small-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.hr-entry-small-body {
+  padding: 0.8rem 0.85rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+/* Latest Updates Strip */
+.hr-updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.hr-update-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.95rem 1rem;
+  background: var(--hr-surface);
+  border: 2px solid var(--hr-pine);
+  border-top: 4px solid var(--hr-gold);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--hr-ink);
+}
+
+.hr-update-card:hover {
+  background: var(--hr-pine);
+  color: #f4f1e8;
+}
+
+.hr-update-card:hover .hr-update-title {
+  color: var(--hr-gold);
+}
+
+.hr-update-card:hover .hr-update-meta {
+  color: #cbd5cd;
+}
+
+.hr-update-meta {
+  font-family: var(--hr-mono);
+  font-size: 0.78rem;
+  color: var(--hr-muted);
+}
+
+.hr-update-title {
+  font-family: var(--hr-display);
+  font-size: 1.05rem;
+  color: var(--hr-pine);
+}
+
+/* Quick jump bar for hub (symmetric 2x3 on mobile) */
+.hr-hub-jumps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.hr-hub-jumps a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 0.4rem 0.5rem;
+  background: var(--hr-surface);
+  border: 2px solid var(--hr-pine);
+  border-radius: 4px;
+  color: var(--hr-pine);
+  font-family: var(--hr-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hr-hub-jumps a:hover {
+  background: var(--hr-pine);
+  color: var(--hr-gold);
+}
+
+@media (max-width: 1020px) {
+  .hr-hero-inner {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .hr-garage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hr-entries-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-entries-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hr-updates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-hub-jumps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hr-container {
+    padding: 0 0.9rem;
+  }
+
+  .hr-hero-inner {
+    padding: 1rem 0.9rem 1.2rem;
+    gap: 0.75rem;
+  }
+
+  body.hardpack-rally-theme .hr-hero h1 {
+    font-size: 1.65rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .hr-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.48;
+    margin-bottom: 0.7rem;
+  }
+
+  .hr-hero-actions .hr-btn {
+    flex: 1 1 44%;
+    min-height: 44px;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .hr-hero-actions .hr-btn-ghost {
+    flex: 1 1 100%;
+  }
+
+  .hr-dispatch {
+    display: none;
+  }
+
+  .hr-garage-strip {
+    margin-top: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .hr-entry-big {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-entry-big-media img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hr-entries-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-hub-jumps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
