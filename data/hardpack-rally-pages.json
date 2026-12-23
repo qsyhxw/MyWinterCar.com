@@ -34,7 +34,7 @@
     },
     {
       "page_id": "cars",
-      "label": "All 4 Career Cars & One-Finish Unlock Guide",
+      "label": "All {car_count} Career Cars & One-Finish Unlock Guide",
       "date": "2026-12-24",
       "patch": "v2026.12.21"
     },
@@ -72,11 +72,11 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-24",
-      "title": "Hardpack Rally Cars & Career Unlock Guide (All 4)",
-      "description": "Compare all 4 Hardpack Rally cars (Dimmer, Montara 92, Atlas Raid, Hayai Turbo), 12-stage unlock rules, 96 liveries, and how to drive every car immediately.",
+      "title": "Hardpack Rally Cars & Career Unlock Guide",
+      "description": "Compare all {car_count} Hardpack Rally cars ({total_liveries} liveries), {stages_per_car}-stage unlock rules, and how to drive every car immediately.",
       "h1": "Hardpack Rally Cars & Career Unlock Guide",
-      "card_title": "All 4 Cars & Career Unlocks",
-      "card_blurb": "Filter all 4 cars by drivetrain, see exact 12-stage chapter unlocks, and test every car right away in Endless Road or Workshop.",
+      "card_title": "All {car_count} Cars & Career Unlocks",
+      "card_blurb": "Filter all {car_count} cars ({total_liveries} liveries) by drivetrain, see {stages_per_car}-stage unlocks, and test every car in Endless Road or Workshop.",
       "thumb": "/assets/hardpack-rally/cars/car-montara.webp",
       "og_image": "/assets/hardpack-rally/frames/montara-burnt-woods-sprint.webp",
       "related": ["controls", "studio", "platforms", "hub"]

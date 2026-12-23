@@ -160,10 +160,75 @@ def render_faq_section(items: list[dict], heading: str = "Frequently Asked Quest
     )
 
 
+def fmt_tpl(text: str, game: dict, m: dict) -> str:
+    return text.format(
+        car_count=m["car_count"],
+        awd_count=m["awd_count"],
+        rwd_count=m["rwd_count"],
+        total_liveries=m["total_liveries"],
+        stages_to_unlock_all=m["stages_to_unlock_all"],
+        stages_per_car=game["stages_to_unlock_next_car"],
+        fix_count=m["fix_count"],
+        platform_count=m["platform_count"],
+        mp_mode_count=m["mp_mode_count"],
+    )
+
+
+def unlock_chain_text(game: dict) -> str:
+    cars = game["cars"]
+    if len(cars) < 2:
+        return cars[0]["name"] if cars else ""
+    pairs = [f"{cars[i]['name']} unlocks {cars[i + 1]['name']}" for i in range(len(cars) - 1)]
+    if len(pairs) == 1:
+        return pairs[0]
+    return ", ".join(pairs[:-1]) + ", and " + pairs[-1]
+
+
+def build_hub_faq(game: dict, m: dict) -> list[dict]:
+    us_price = game["pricing"]["regions"][0]
+    demo = game["demo_summary"]
+    chain = unlock_chain_text(game)
+    return [
+        {
+            "q": "Is Hardpack Rally on Android, iOS, PS5, or Nintendo Switch?",
+            "a": "No. Hardpack Rally is only available on Steam for Windows, Mac (macOS 13+), and Steam Deck (native Linux). There is no official Android APK, mobile game app, or console version; phones and tablets only connect over Wi-Fi as a browser-based Phone Co-Driver.",
+        },
+        {
+            "q": f"How do you unlock all {m['car_count']} cars in Hardpack Rally?",
+            "a": (
+                f"In Career mode, clear {game['stages_to_unlock_next_car']} stages in your current car to pull the tarp off the next one: {chain}. "
+                f"Since {game['latest_patch']}, finishing a stage once clears it, and all {m['car_count']} cars are unlocked from the start in Endless Road, Single Stage, and Steam Workshop."
+            ),
+        },
+        {
+            "q": "How do you fix Windows stuttering after the December 2026 update?",
+            "a": "Open OPTIONS > DISPLAY > DRAWING, switch from SEPARATE THREAD to MAIN THREAD, and restart the game. You can also add --render-thread safe in Steam Launch Options under Properties > General.",
+        },
+        {
+            "q": f"Why does steering feel different after Patch {game['latest_patch']}?",
+            "a": f"Patch {game['latest_patch']} added CENTER SMOOTHING under OPTIONS > DRIVING and enabled it at MEDIUM by default for controllers and keyboards. Set CENTER SMOOTHING to OFF to bring back the sharper pre-update response, or test LOW.",
+        },
+        {
+            "q": "Does Hardpack Rally use AI voices or AI-generated content?",
+            "a": "Early demo builds used temporary AI placeholder voice callouts. The Early Access release uses human voice actor Bob Baker for pace notes, and the Steam store page carries no AI content disclosure as of December 24, 2026.",
+        },
+        {
+            "q": "Does Hardpack Rally have a free demo and how much is the full game?",
+            "a": (
+                f"Yes, the free Steam demo (AppID {game['demo_appid']}) lets you try {demo['stages_per_car_preview']} career stages in each of the {m['car_count']} cars, "
+                f"one ranked World Rally stage ({demo['ranked_stage']}), plus Endless Road and Single Stage in the {demo['free_mode_car']}. "
+                f"The full Early Access game is {us_price['regular']} USD with a {game['pricing']['discount_percent']}% launch discount ({us_price['launch_sale']}) running until {game['pricing']['discount_end_date']}."
+            ),
+        },
+    ]
+
+
 def render_shell(
     root: Path,
     page: dict,
     pages_cfg: dict,
+    game: dict,
+    m: dict,
     body_html: str,
     *,
     is_hub: bool,
@@ -174,7 +239,7 @@ def render_shell(
     origin = pages_cfg["site_origin"].rstrip("/")
     canonical = origin + page["url"]
     og_image = origin + page["og_image"]
-    desc = description_override or page["description"]
+    desc = description_override or fmt_tpl(page["description"], game, m)
     nav_pages = [p for p in pages_cfg["pages"] if p.get("nav")]
     footer_pages = [p for p in pages_cfg["pages"] if p.get("footer")]
     by_id = {p["id"]: p for p in pages_cfg["pages"]}
@@ -190,7 +255,7 @@ def render_shell(
         for fp in footer_pages
     )
     latest_links = "\n".join(
-        f'          <a href="{esc(by_id[u["page_id"]]["url"])}">{esc(u["label"])} ({esc(u["date"])})</a>'
+        f'          <a href="{esc(by_id[u["page_id"]]["url"])}">{esc(fmt_tpl(u["label"], game, m))} ({esc(u["date"])})</a>'
         for u in pages_cfg["latest_updates"]
     )
     footer_official = "\n".join(
@@ -323,13 +388,13 @@ def render_breadcrumb(page: dict, pages_cfg: dict) -> tuple[str, dict]:
     return bc_html, ld
 
 
-def render_related(page: dict, pages_cfg: dict) -> str:
+def render_related(page: dict, pages_cfg: dict, game: dict, m: dict) -> str:
     by_id = {p["id"]: p for p in pages_cfg["pages"]}
     cards = []
     for rid in page.get("related", []):
         rp = by_id[rid]
-        title = rp.get("card_title") or rp["h1"]
-        blurb = rp.get("card_blurb") or rp["description"]
+        title = fmt_tpl(rp.get("card_title") or rp["h1"], game, m)
+        blurb = fmt_tpl(rp.get("card_blurb") or rp["description"], game, m)
         cards.append(
             f'          <a class="hr-related-card" href="{esc(rp["url"])}">'
             f'<strong>{esc(title)}</strong>'
@@ -381,16 +446,16 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
             f'            <div class="hr-entry-big-media">{timg}</div>\n'
             '            <div class="hr-entry-big-body">\n'
             f'              <span class="hr-entry-kicker">{esc(kicker)}</span>\n'
-            f'              <h3>{esc(rp["card_title"])}</h3>\n'
-            f'              <p>{esc(rp["card_blurb"])}</p>\n'
+            f'              <h3>{esc(fmt_tpl(rp["card_title"], game, m))}</h3>\n'
+            f'              <p>{esc(fmt_tpl(rp["card_blurb"], game, m))}</p>\n'
             "            </div>\n"
             "          </a>"
         )
 
     compact_specs = [
-        ("Stage 03 · Platforms", by_id["platforms"]["url"], by_id["platforms"]["thumb"], by_id["platforms"]["card_title"], by_id["platforms"]["card_blurb"]),
-        ("Stage 04 · Co-Op", by_id["multiplayer"]["url"], by_id["multiplayer"]["thumb"], by_id["multiplayer"]["card_title"], by_id["multiplayer"]["card_blurb"]),
-        ("Stage 05 · Editor", by_id["studio"]["url"], by_id["studio"]["thumb"], by_id["studio"]["card_title"], by_id["studio"]["card_blurb"]),
+        ("Stage 03 · Platforms", by_id["platforms"]["url"], by_id["platforms"]["thumb"], fmt_tpl(by_id["platforms"]["card_title"], game, m), fmt_tpl(by_id["platforms"]["card_blurb"], game, m)),
+        ("Stage 04 · Co-Op", by_id["multiplayer"]["url"], by_id["multiplayer"]["thumb"], fmt_tpl(by_id["multiplayer"]["card_title"], game, m), fmt_tpl(by_id["multiplayer"]["card_blurb"], game, m)),
+        ("Stage 05 · Editor", by_id["studio"]["url"], by_id["studio"]["thumb"], fmt_tpl(by_id["studio"]["card_title"], game, m), fmt_tpl(by_id["studio"]["card_blurb"], game, m)),
         (
             "Stage 06 · Leaderboards",
             "/hardpack-rally/stage-studio-and-workshop/#world-rally-endless",
@@ -430,12 +495,13 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
         updates_cards.append(
             f'          <a class="hr-update-card" href="{esc(rp["url"])}">\n'
             f'            <span class="hr-update-meta">{esc(u["date"])} · {esc(u["patch"])}</span>\n'
-            f'            <strong class="hr-update-title">{esc(u["label"])}</strong>\n'
+            f'            <strong class="hr-update-title">{esc(fmt_tpl(u["label"], game, m))}</strong>\n'
             "          </a>"
         )
 
-    faq_html = render_faq_section(game["hub_faq"], "Hardpack Rally Quick FAQ")
-    faq_ld = faq_ld_from_items(game["hub_faq"])
+    hub_faq = build_hub_faq(game, m)
+    faq_html = render_faq_section(hub_faq, "Hardpack Rally Quick FAQ")
+    faq_ld = faq_ld_from_items(hub_faq)
 
     body_html = f"""    <section class="hr-hero">
       {hero_img}
@@ -468,7 +534,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
     <div class="hr-checkered" aria-hidden="true"></div>
 
     <div class="hr-container">
-      <section class="hr-garage-strip" aria-label="All 4 Hardpack Rally cars" data-hub-entries>
+      <section class="hr-garage-strip" aria-label="All {m["car_count"]} Hardpack Rally cars" data-hub-entries>
         <div class="hr-garage-grid">
 {chr(10).join(garage_tiles)}
         </div>
@@ -477,7 +543,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
       <nav class="hr-hub-jumps" aria-label="Quick section jump">
         <a href="#roadbook-guides">All Guides</a>
         <a href="#platform-snapshot">Platforms</a>
-        <a href="/hardpack-rally/cars-and-career/">4 Cars</a>
+        <a href="/hardpack-rally/cars-and-career/">{m["car_count"]} Cars</a>
         <a href="/hardpack-rally/controls-and-fixes/">Fixes</a>
         <a href="#latest-updates">Patch Notes</a>
         <a href="#faq">FAQ</a>
@@ -546,6 +612,8 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
         root,
         page,
         pages_cfg,
+        game,
+        m,
         body_html,
         is_hub=True,
         extra_ld=[faq_ld],
@@ -590,7 +658,7 @@ def build_cars(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, has
     fig_montara_sprint = img_tag(
         root,
         "/assets/hardpack-rally/frames/montara-burnt-woods-sprint.webp",
-        "Montara 92 AWD accelerating at 184 km/h in 6th gear across a dry woodland stage with Gate 2 of 6 clock and minimap ahead",
+        "Montara 92 AWD running at 184 km/h in 6th gear across a dry woodland stage with Gate 2 of 6 clock and minimap ahead",
     )
     fig_montara_corner = img_tag(
         root,
@@ -598,22 +666,23 @@ def build_cars(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, has
         "Montara 92 holding an 81 km/h 4th-gear slide through an autumn mountain bend in Hardpack Rally",
     )
 
+    chain = unlock_chain_text(game)
     faq_items = [
         {
             "q": f"How many stages do you need to unlock all {m['car_count']} cars in Career mode?",
-            "a": f"You need {m['stages_to_unlock_all']} cleared career stages in total ({game['stages_to_unlock_next_car']} per locked car): clear {game['stages_to_unlock_next_car']} in the Dimmer for Montara 92, {game['stages_to_unlock_next_car']} in Montara 92 for Atlas Raid, and {game['stages_to_unlock_next_car']} in Atlas Raid for Hayai Turbo.",
+            "a": f"You need {m['stages_to_unlock_all']} cleared career stages in total ({game['stages_to_unlock_next_car']} per locked car): {chain}.",
         },
         {
-            "q": "Can you drive all 4 cars without finishing the Career first?",
-            "a": "Yes. Since the December 18, 2026 update, all 4 cars are unlocked immediately in The Endless Road, Single Stage, and Steam Workshop maps."
+            "q": f"Can you drive all {m['car_count']} cars without finishing the Career first?",
+            "a": f"Yes. Since the December 18, 2026 update, all {m['car_count']} cars are unlocked immediately in The Endless Road, Single Stage, and Steam Workshop maps.",
         },
         {
-            "q": "What happens if you cannot beat Vern's target time on a stage?",
-            "a": "Since Patch v2026.12.21, finishing a stage once clears it instead of requiring two runs, and completing a stage three times triggers Vern waving you through so a tough stage never blocks progression."
+            "q": "How many runs does it take to clear a Career stage now?",
+            "a": f"Since Patch {game['latest_patch']}, finishing a stage once clears it instead of requiring two runs. Career targets (VERN and VERN'S BEST) were also re-tuned in v2026.12.20 from real player runs.",
         },
     ]
     faq_ld = faq_ld_from_items(faq_items)
-    related_html = render_related(page, pages_cfg)
+    related_html = render_related(page, pages_cfg, game, m)
 
     desc = (
         f"Compare all {m['car_count']} Hardpack Rally cars ({m['total_liveries']} liveries, {m['rwd_count']} RWD / {m['awd_count']} AWD), "
@@ -685,10 +754,10 @@ def build_cars(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, has
 
     <section id="career-progression" class="hr-section hr-prose">
       <h2>Career Progression &amp; Vern&rsquo;s Times Explained</h2>
-      <p>Career mode spans {game["career_stages"]} stages across {game["career_rallies"]} rallies. Vern is the retired rally driver who lends you each car from his barn, and every stage displays two benchmark targets: <strong>VERN</strong> (baseline target calibrated from player times so roughly 9 in 10 drivers can beat it) and <strong>VERN&rsquo;S BEST</strong> (the faster benchmark roughly 1 in 5 top drivers beat).</p>
+      <p>Career mode spans {game["career_stages"]} stages across {game["career_rallies"]} rallies. Vern is the retired rally driver who lends you each car from his barn, and every stage displays two benchmark targets recalibrated across all chapters in v2026.12.20 from real fast-player runs: <strong>VERN</strong> (the fair baseline target) and <strong>VERN&rsquo;S BEST</strong> (the tougher chase time).</p>
       <ol>
-        <li><strong>One finish clears a stage:</strong> Patch v2026.12.21 removed the old two-run requirement. Crossing the finish line once marks the stage cleared and advances your {game["stages_to_unlock_next_car"]}-stage tarp counter.</li>
-        <li><strong>Three-finish safety net:</strong> If Vern&rsquo;s time is tight on a technical stage, finishing it three times makes Vern wave you through (unlocking the <em>Waved Through</em> achievement) so you never get hard-locked.</li>
+        <li><strong>One finish clears a stage ({esc(game["latest_patch"])}):</strong> The December 21 update removed the old two-run requirement. Crossing the finish line once marks the stage cleared and advances your {game["stages_to_unlock_next_car"]}-stage tarp counter without taking away prior unlocks.</li>
+        <li><strong>Immediate all-car test access:</strong> If you want to practice a later car before clearing {m["stages_to_unlock_all"]} career stages, open <strong>The Endless Road</strong>, <strong>Single Stage</strong>, or any <strong>Steam Workshop</strong> map where all {m["car_count"]} cars are selectable right away.</li>
         <li><strong>Off-track vs missed checkpoints:</strong> Running wide into a field or cutting grass does not void your time or add penalty seconds. However, bypassing a road checkpoint triggers <code>CHECKPOINT MISSED</code> and invalidates the run.</li>
         <li><strong>Safe Career Reset:</strong> If you want to replay from the barn without losing leaderboards, use <code>OPTIONS &gt; RESET CAREER</code> on the title screen. It preserves controls, graphics settings, World Rally records, replays, Stage Studio maps, and all {game["steam_achievements"]} Steam achievements.</li>
       </ol>
@@ -698,7 +767,7 @@ def build_cars(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, has
     </section>
 
     <section id="driving-tips" class="hr-section hr-prose">
-      <h2>Driving Rhythm &amp; Customization (96 Liveries)</h2>
+      <h2>Driving Rhythm &amp; Customization ({m["total_liveries"]} Liveries)</h2>
       <p>Hardpack Rally rewards committing to slides early rather than tapping steering side to side. Brake before turn-in, hold the steering angle through the apex, and let engine braking settle the nose on throttle lift. If steering feels muted after the December 21 patch, adjust <code>CENTER SMOOTHING</code> in our <a href="/hardpack-rally/controls-and-fixes/">Controls &amp; Stutter Fix Guide</a>.</p>
       <ul>
         <li><strong>{m["total_liveries"]} Liveries ({game["liveries_per_car"]} per car):</strong> Switch between club stripes, landscape paint jobs, and wild patterns without microtransactions.</li>
@@ -716,6 +785,8 @@ def build_cars(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, has
         root,
         page,
         pages_cfg,
+        game,
+        m,
         body_html,
         is_hub=False,
         extra_ld=[bc_ld, faq_ld],
@@ -772,7 +843,7 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
         },
     ]
     faq_ld = faq_ld_from_items(faq_items)
-    related_html = render_related(page, pages_cfg)
+    related_html = render_related(page, pages_cfg, game, m)
 
     desc = (
         f"Hardpack Rally {game['latest_patch']} fixes ({m['fix_count']} verified issues): stop Windows stutter with MAIN THREAD, tune Center Smoothing, and bind wheels."
@@ -897,6 +968,8 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
         root,
         page,
         pages_cfg,
+        game,
+        m,
         body_html,
         is_hub=False,
         extra_ld=[bc_ld, faq_ld],
@@ -959,7 +1032,7 @@ def build_platforms(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict
         },
     ]
     faq_ld = faq_ld_from_items(faq_items)
-    related_html = render_related(page, pages_cfg)
+    related_html = render_related(page, pages_cfg, game, m)
 
     desc = (
         f"Hardpack Rally platforms ({m['platform_count']} checked {game['checked_date']}): Windows, Mac, Steam Deck, Android/APK & console status, free demo, and price."
@@ -1006,7 +1079,7 @@ def build_platforms(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict
       <h2>Free Steam Demo vs Full Early Access Game</h2>
       <p>The free demo stays live alongside the Early Access build and already includes the v2026.12.21 steering rework, <code>CENTER SMOOTHING</code>, controller fixes, and draw-distance improvements.</p>
       <ul>
-        <li><strong>Free Demo (<a href="https://store.steampowered.com/app/5499620/" target="_blank" rel="noopener noreferrer">Steam AppID 5499620</a>):</strong> Two career stages in each of the {m["car_count"]} cars (beat Vern or finish 3 times to preview the next car), one ranked World Rally stage for the Dimmer (<em>Koivula Road</em>), plus Endless Road and Single Stage locked to the Dimmer.</li>
+        <li><strong>Free Demo (<a href="https://store.steampowered.com/app/5499620/" target="_blank" rel="noopener noreferrer">Steam AppID 5499620</a>):</strong> Two career stages in each of the {m["car_count"]} cars (updated with v2026.12.21 one-finish career progression), one ranked World Rally stage for the Dimmer (<em>Koivula Road</em>), plus Endless Road and Single Stage locked to the Dimmer.</li>
         <li><strong>Full Game (<a href="https://store.steampowered.com/app/5337420/Hardpack_Rally/" target="_blank" rel="noopener noreferrer">Steam AppID 5337420</a>):</strong> Full {game["career_stages"]}-stage / {game["career_rallies"]}-rally career, all {m["car_count"]} cars across Endless Road, Single Stage, and Workshop, Stage Studio track editor, 12-stage World Rally rounds, Online Race, Split-Screen, Online &amp; Phone Co-Driver, {m["total_liveries"]} liveries, and {game["steam_achievements"]} Steam achievements.</li>
       </ul>
       <p><strong>Android / Mobile clarification:</strong> Any website offering a &ldquo;Hardpack Rally APK&rdquo; or mobile installer is unofficial. The only mobile feature is <a href="/hardpack-rally/multiplayer-and-codriver/">Phone Co-Driver</a>, which runs inside a regular phone browser on the same Wi-Fi with zero downloads.</p>
@@ -1077,6 +1150,8 @@ def build_platforms(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict
         root,
         page,
         pages_cfg,
+        game,
+        m,
         body_html,
         is_hub=False,
         extra_ld=[bc_ld, faq_ld],
@@ -1132,7 +1207,7 @@ def build_multiplayer(root: Path, page: dict, pages_cfg: dict, game: dict, m: di
         },
     ]
     faq_ld = faq_ld_from_items(faq_items)
-    related_html = render_related(page, pages_cfg)
+    related_html = render_related(page, pages_cfg, game, m)
 
     body_html = f"""{bc_html}
     <h1>{esc(page["h1"])}</h1>
@@ -1185,7 +1260,7 @@ def build_multiplayer(root: Path, page: dict, pages_cfg: dict, game: dict, m: di
       <h2>Phone Co-Driver Tips &amp; QR Browser Warning Fix</h2>
       <p>Phone Co-Driver turns a couch partner into an active navigator without buying another copy of the game. You can also turn off automatic on-screen pace notes under <code>OPTIONS &gt; CALLOUTS &gt; VISUAL CALLOUTS</code> (steps between <code>ON</code>, <code>MINIMAP</code>, and <code>OFF</code>) so you rely strictly on your human co-driver.</p>
       <ul>
-        <li><strong>Phone browser warns the QR link is unsafe:</strong> Earlier builds routed QR sessions through a free Cloudflare Pages domain that some mobile browsers flagged. The developer moved the companion host to <code>hardpackrally.com</code>; update Hardpack Rally on Steam to the latest build to get the official domain link.</li>
+        <li><strong>Phone browser warns the QR link is unsafe:</strong> If a mobile browser flags an older free-subdomain QR URL, update Hardpack Rally to the latest Steam build so the companion uses the official <code>hardpackrally.com</code> host, or open the link on a trusted browser on the same Wi-Fi.</li>
         <li><strong>Lagging map on busy Wi-Fi:</strong> Patch v2026.12.21 improved Wi-Fi resilience so the phone stays synced with your car even when home Wi-Fi stutters.</li>
         <li><strong>Works on laptops too:</strong> Because the companion is a lightweight web page, a friend can open the same link on a laptop or tablet if a phone screen feels too small.</li>
       </ul>
@@ -1219,6 +1294,8 @@ def build_multiplayer(root: Path, page: dict, pages_cfg: dict, game: dict, m: di
         root,
         page,
         pages_cfg,
+        game,
+        m,
         body_html,
         is_hub=False,
         extra_ld=[bc_ld, faq_ld],
@@ -1232,7 +1309,7 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
     fig_twin = img_tag(
         root,
         "/assets/hardpack-rally/frames/workshop-twin-summit-bend.webp",
-        "Custom Steam Workshop stage Twin Summit at dusk showing Gate 1 of 24 and 85 km/h 3rd-gear cornering",
+        "Custom Workshop dusk rally stage bend showing Gate 1 of 24 clock, 85 km/h in 3rd gear, and live steer, throttle, and brake HUD bars",
         eager=True,
     )
     fig_pine = img_tag(
@@ -1257,11 +1334,11 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
         },
         {
             "q": "How long does each World Rally round last?",
-            "a": "Since Patch v2026.12.20, World Rally runs in two-week rounds of 12 stages (three stages for each of the 4 cars). Round 2 runs through Sunday, January 3, 2027 before Round 1's twelve stages return on fresh boards."
+            "a": f"Since Patch v2026.12.20, World Rally runs in two-week rounds of 12 stages (three stages for each of the {m['car_count']} cars). Round 2 runs through Sunday, January 3, 2027 before Round 1's twelve stages return on fresh boards.",
         },
     ]
     faq_ld = faq_ld_from_items(faq_items)
-    related_html = render_related(page, pages_cfg)
+    related_html = render_related(page, pages_cfg, game, m)
 
     body_html = f"""{bc_html}
     <h1>{esc(page["h1"])}</h1>
@@ -1353,6 +1430,8 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
         root,
         page,
         pages_cfg,
+        game,
+        m,
         body_html,
         is_hub=False,
         extra_ld=[bc_ld, faq_ld],
@@ -1386,7 +1465,7 @@ def build_about(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
       <h2>Corrections &amp; Contact</h2>
       <p>Spotted an outdated patch note, changed menu path, or newly added Linux wheel feature? Reach out through our <a href="/hardpack-rally/contact/">Hardpack Rally Contact page</a>. For site-wide analytics and advertising disclosures, review the <a href="/privacy#hardpack-rally">mywintercar.com Privacy Policy (Hardpack Rally section)</a>.</p>
     </div>"""
-    return render_shell(root, page, pages_cfg, body_html, is_hub=False, extra_ld=[bc_ld], asset_hashes=hashes)
+    return render_shell(root, page, pages_cfg, game, m, body_html, is_hub=False, extra_ld=[bc_ld], asset_hashes=hashes)
 
 
 def build_contact(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hashes: dict[str, str]) -> str:
@@ -1414,7 +1493,7 @@ def build_contact(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, 
       <h2>Official Game Bug Reports</h2>
       <p>For in-game crashes or feature requests meant for the developer, use the in-game <code>SEND FEEDBACK</code> button on the Dev Notes screen or post in the official Steam Discussions for AppID <code>{game["steam_appid"]}</code>. Do not email passwords or Steam account credentials. Review the <a href="/privacy#hardpack-rally">site privacy policy (Hardpack Rally section)</a> for data handling details.</p>
     </div>"""
-    return render_shell(root, page, pages_cfg, body_html, is_hub=False, extra_ld=[bc_ld], asset_hashes=hashes)
+    return render_shell(root, page, pages_cfg, game, m, body_html, is_hub=False, extra_ld=[bc_ld], asset_hashes=hashes)
 
 
 def update_privacy_html(root: Path) -> None:
@@ -1448,7 +1527,7 @@ def update_home_more_games(root: Path, m: dict, game: dict) -> None:
         "id": "hardpack-rally",
         "href": "/hardpack-rally/",
         "image": "/assets/hardpack-rally/frames/workshop-twin-summit-bend.webp",
-        "alt": "Custom Workshop stage Twin Summit at dusk in Hardpack Rally with stage clock and input HUD",
+        "alt": "Custom Workshop dusk rally stage bend in Hardpack Rally with Gate 1 of 24 clock and input HUD",
         "title": "Hardpack Rally Guide Hub",
         "summary": (
             f"All {m['car_count']} cars ({m['total_liveries']} liveries), {game['latest_patch']} Center Smoothing & Windows stutter fixes, "
@@ -1578,7 +1657,7 @@ def update_integrations(root: Path, pages_cfg: dict, js_hash: str, js_full_sha: 
         "enabled": True,
         "include": all_files,
         "exclude": [],
-        "authorization": "2026-12-24 /yanjiu Hardpack Rally GAME_HUB local UI script (mobile nav toggle, car filter, symptom finder, clipboard copy helper); full 64-hex file_sha256 verified.",
+        "authorization": "Authorized 2026-12-24 by user command '/yanjiu Hardpack Rally 目标老站:mywintercar.com(mywintercar.com/hardpack-rally/)' (GAME_HUB); local UI script with verified 64-hex file_sha256.",
         "checks": [
             {
                 "tag": "script",
@@ -1678,19 +1757,22 @@ def run_self_test() -> None:
     pages_cfg = json.loads(DATA_PAGES.read_text(encoding="utf-8"))
     game = json.loads(DATA_GAME.read_text(encoding="utf-8"))
 
-    # Mutation test: drop 1 car and 1 fix in memory and verify every section-level count updates dynamically
+    # Full 4-axis mutation test: drop 1 car, 1 fix, 1 platform, and 1 multiplayer mode in memory
     mut_game = copy.deepcopy(game)
-    mut_game["cars"].pop()
+    removed_car = mut_game["cars"].pop()
     mut_game["fixes"].pop()
+    mut_game["platforms"].pop()
+    mut_game["multiplayer_modes"].pop()
     mut_m = compute_metrics(mut_game)
     if mut_m["car_count"] != 3 or mut_m["total_liveries"] != 72 or mut_m["stages_to_unlock_all"] != 24:
         raise RuntimeError(f"Mutation metrics mismatch for cars: {mut_m}")
     if mut_m["fix_count"] != len(game["fixes"]) - 1:
         raise RuntimeError(f"Mutation metrics mismatch for fixes: {mut_m}")
+    if mut_m["platform_count"] != len(game["platforms"]) - 1 or mut_m["mp_mode_count"] != len(game["multiplayer_modes"]) - 1:
+        raise RuntimeError(f"Mutation metrics mismatch for platforms/multiplayer: {mut_m}")
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        # Copy required static assets for hashing and WebP dimension reading
         for rel in (
             "assets/guide-article-layout.css",
             "assets/hardpack-rally",
@@ -1708,14 +1790,34 @@ def run_self_test() -> None:
                 dst.write_bytes(src.read_bytes())
 
         build_all(tmp, pages_cfg, mut_game, sync_shared=False)
-        cars_html = (tmp / "hardpack-rally" / "cars-and-career" / "index.html").read_text(encoding="utf-8")
-        if "Filter All 3 Hardpack Rally Cars" not in cars_html or "72 total liveries" not in cars_html:
-            raise RuntimeError("Mutation test failed: Cars page did not reflect 3 cars / 72 liveries")
-        ctrl_html = (tmp / "hardpack-rally" / "controls-and-fixes" / "index.html").read_text(encoding="utf-8")
-        if f"({mut_m['fix_count']} Fixes)" not in ctrl_html:
-            raise RuntimeError("Mutation test failed: Controls page did not reflect reduced fix count")
 
-    print("build_hardpack_rally.py --self-test PASS (in-memory mutation assertions verified)")
+        hub_html = (tmp / "hardpack-rally" / "index.html").read_text(encoding="utf-8")
+        if "All 3 Cars &amp; Career Unlocks" not in hub_html or "All 3 Career Cars &amp; One-Finish Unlock Guide" not in hub_html:
+            raise RuntimeError("Mutation test failed: Hub task cards or Latest Updates did not update to 3 cars")
+        if "How do you unlock all 3 cars in Hardpack Rally?" not in hub_html or removed_car["name"] in hub_html:
+            raise RuntimeError("Mutation test failed: Hub FAQ / FAQPage leaked removed car or stale count")
+        if "All 4 Cars" in hub_html or "All 4 Career Cars" in hub_html:
+            raise RuntimeError("Mutation test failed: stale 'All 4' text remained on Hub page")
+
+        cars_html = (tmp / "hardpack-rally" / "cars-and-career" / "index.html").read_text(encoding="utf-8")
+        if "Filter All 3 Hardpack Rally Cars" not in cars_html or "72 total liveries" not in cars_html or "(24 cleared stages" not in cars_html:
+            raise RuntimeError("Mutation test failed: Cars page did not reflect 3 cars / 72 liveries / 24 stages")
+        if "Can you drive all 3 cars" not in cars_html or removed_car["name"] in cars_html:
+            raise RuntimeError("Mutation test failed: Cars FAQ / FAQPage leaked removed car or stale count")
+
+        ctrl_html = (tmp / "hardpack-rally" / "controls-and-fixes" / "index.html").read_text(encoding="utf-8")
+        if f"({mut_m['fix_count']} Fixes)" not in ctrl_html or "All 3 Cars &amp; Career Unlocks" not in ctrl_html:
+            raise RuntimeError("Mutation test failed: Controls page fix count or related car card drifted")
+
+        plat_html = (tmp / "hardpack-rally" / "platforms-and-demo" / "index.html").read_text(encoding="utf-8")
+        if f"({mut_m['platform_count']} Platforms)" not in plat_html:
+            raise RuntimeError("Mutation test failed: Platforms page did not reflect reduced platform count")
+
+        mp_html = (tmp / "hardpack-rally" / "multiplayer-and-codriver" / "index.html").read_text(encoding="utf-8")
+        if f"All {mut_m['mp_mode_count']} Multiplayer" not in mp_html:
+            raise RuntimeError("Mutation test failed: Multiplayer page did not reflect reduced mode count")
+
+    print("build_hardpack_rally.py --self-test PASS (4-axis full-page & FAQPage mutation assertions verified)")
 
 
 def main() -> int:

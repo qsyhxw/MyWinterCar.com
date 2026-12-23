@@ -29,7 +29,7 @@
         "launch_sale": "£16.23"
       },
       {
-        "region": "Eurozone / Germany (EUR)",
+        "region": "Germany / Eurozone (Steam cc=DE sample, EUR)",
         "regular": "24.49 EUR",
         "launch_sale": "19.59 EUR"
       }
@@ -280,30 +280,9 @@
       "key_details": "Each driver keeps their selected controller and car across rematches; ANOTHER ROAD reloads both players together."
     }
   ],
-  "hub_faq": [
-    {
-      "q": "Is Hardpack Rally on Android, iOS, PS5, or Nintendo Switch?",
-      "a": "No. Hardpack Rally is only available on Steam for Windows, Mac (macOS 13+), and Steam Deck (native Linux). There is no official Android APK, mobile game app, or console version; phones and tablets only connect over Wi-Fi as a browser-based Phone Co-Driver."
-    },
-    {
-      "q": "How do you unlock all 4 cars in Hardpack Rally?",
-      "a": "In Career mode, clear 12 stages in your current car to pull the tarp off the next one: Dimmer 1990cc unlocks Montara 92, Montara 92 unlocks Atlas Raid, and Atlas Raid unlocks Hayai Turbo. Since v2026.12.21, finishing a stage once clears it, and all 4 cars are unlocked from the start in Endless Road, Single Stage, and Steam Workshop."
-    },
-    {
-      "q": "How do you fix Windows stuttering after the December 2026 update?",
-      "a": "Open OPTIONS > DISPLAY > DRAWING, switch from SEPARATE THREAD to MAIN THREAD, and restart the game. You can also add --render-thread safe in Steam Launch Options under Properties > General."
-    },
-    {
-      "q": "Why does steering feel different after Patch v2026.12.21?",
-      "a": "Patch v2026.12.21 added CENTER SMOOTHING under OPTIONS > DRIVING and enabled it at MEDIUM by default for controllers and keyboards. Set CENTER SMOOTHING to OFF to bring back the sharper pre-update response, or test LOW."
-    },
-    {
-      "q": "Does Hardpack Rally use AI voices or AI-generated content?",
-      "a": "Early demo builds used temporary AI placeholder voice callouts, but the Early Access release replaced the default pace notes with human voice actor Bob Baker and removed the Steam AI disclosure. The older voice remains selectable under OPTIONS > CALLOUTS."
-    },
-    {
-      "q": "Does Hardpack Rally have a free demo and how much is the full game?",
-      "a": "Yes, the free Steam demo (AppID 5499620) lets you try two career stages in each of the 4 cars, one ranked World Rally stage (Koivula Road), plus Endless Road and Single Stage in the Dimmer. The full Early Access game is $24.99 USD with a 20% launch discount ($19.99) running until December 30, 2026."
-    }
-  ]
+  "demo_summary": {
+    "ranked_stage": "Koivula Road",
+    "stages_per_car_preview": 2,
+    "free_mode_car": "Dimmer 1990cc"
+  }
 }

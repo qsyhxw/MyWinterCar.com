@@ -593,7 +593,7 @@
         "hardpack-rally/contact/index.html"
       ],
       "exclude": [],
-      "authorization": "2026-12-24 /yanjiu Hardpack Rally GAME_HUB local UI script (mobile nav toggle, car filter, symptom finder, clipboard copy helper); full 64-hex file_sha256 verified.",
+      "authorization": "Authorized 2026-12-24 by user command '/yanjiu Hardpack Rally 目标老站:mywintercar.com(mywintercar.com/hardpack-rally/)' (GAME_HUB); local UI script with verified 64-hex file_sha256.",
       "checks": [
         {
           "tag": "script",

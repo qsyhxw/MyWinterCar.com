@@ -74,9 +74,14 @@
 }
 
 .hr-hero-status {
+  display: inline-block;
   font-family: var(--hr-mono);
   font-size: 0.82rem;
-  color: #e4ece6;
+  color: #f4f1e8;
+  background: rgba(16, 23, 20, 0.92);
+  border: 1px solid rgba(244, 185, 66, 0.45);
+  border-radius: 3px;
+  padding: 0.2rem 0.55rem;
   white-space: nowrap;
 }
 
@@ -488,6 +493,10 @@ body.hardpack-rally-theme .hr-hero h1 {
 }
 
 @media (max-width: 600px) {
+  .hr-hero::before {
+    background: linear-gradient(180deg, rgba(16, 23, 20, 0.92) 0%, rgba(16, 23, 20, 0.86) 100%);
+  }
+
   .hr-container {
     padding: 0 0.9rem;
   }
