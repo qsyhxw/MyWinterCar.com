@@ -801,7 +801,7 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
     fix_cards = []
     for fx in game["fixes"]:
         step_lis = "\n".join(f"            <li>{esc(s)}</li>" for s in fx["steps"])
-        lo_html = f'<p><strong>Steam Launch Option:</strong> <code>{esc(fx["launch_option"])}</code></p>' if fx["launch_option"] else ""
+        lo_line = f'          <p><strong>Steam Launch Option:</strong> <code>{esc(fx["launch_option"])}</code></p>\n' if fx["launch_option"] else ""
         fix_cards.append(
             f'        <article class="hr-card" data-fix-item data-fix-cat="{esc(fx["category"])}">\n'
             '          <div class="hr-card-head">\n'
@@ -810,7 +810,7 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
             "          </div>\n"
             f'          <p><strong>Applies to:</strong> {esc(fx["platform"])} · <strong>Patch:</strong> {esc(fx["patch"])}</p>\n'
             f'          <p><strong>Menu Path:</strong> <code>{esc(fx["menu_path"])}</code></p>\n'
-            f"          {lo_html}\n"
+            f"{lo_line}"
             "          <ol>\n"
             f"{step_lis}\n"
             "          </ol>\n"
@@ -1260,7 +1260,7 @@ def build_multiplayer(root: Path, page: dict, pages_cfg: dict, game: dict, m: di
       <h2>Phone Co-Driver Tips &amp; QR Browser Warning Fix</h2>
       <p>Phone Co-Driver turns a couch partner into an active navigator without buying another copy of the game. You can also turn off automatic on-screen pace notes under <code>OPTIONS &gt; CALLOUTS &gt; VISUAL CALLOUTS</code> (steps between <code>ON</code>, <code>MINIMAP</code>, and <code>OFF</code>) so you rely strictly on your human co-driver.</p>
       <ul>
-        <li><strong>Phone browser warns the QR link is unsafe:</strong> If a mobile browser flags an older free-subdomain QR URL, update Hardpack Rally to the latest Steam build so the companion uses the official <code>hardpackrally.com</code> host, or open the link on a trusted browser on the same Wi-Fi.</li>
+        <li><strong>Phone browser warns the QR link is unsafe:</strong> If a mobile browser flags the QR URL on an older build, update Hardpack Rally to the latest Steam build and open the link in a trusted browser on the same Wi-Fi network.</li>
         <li><strong>Lagging map on busy Wi-Fi:</strong> Patch v2026.12.21 improved Wi-Fi resilience so the phone stays synced with your car even when home Wi-Fi stutters.</li>
         <li><strong>Works on laptops too:</strong> Because the companion is a lightweight web page, a friend can open the same link on a laptop or tablet if a phone screen feels too small.</li>
       </ul>
@@ -1817,7 +1817,13 @@ def run_self_test() -> None:
         if f"All {mut_m['mp_mode_count']} Multiplayer" not in mp_html:
             raise RuntimeError("Mutation test failed: Multiplayer page did not reflect reduced mode count")
 
-    print("build_hardpack_rally.py --self-test PASS (4-axis full-page & FAQPage mutation assertions verified)")
+        # Cross-page sweep across all 8 generated pages: zero stale 'all 4 cars' or removed car leaks
+        for pg in pages_cfg["pages"]:
+            txt = (tmp / pg["file"]).read_text(encoding="utf-8")
+            if "all 4 cars" in txt.lower() or removed_car["name"] in txt:
+                raise RuntimeError(f"Mutation test failed: stale car count or removed car leaked into {pg['file']}")
+
+    print("build_hardpack_rally.py --self-test PASS (4-axis full 8-page & FAQPage mutation assertions verified)")
 
 
 def main() -> int:
