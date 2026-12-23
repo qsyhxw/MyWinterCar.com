@@ -132,7 +132,7 @@
       "price": 50,
       "starting_free": 1,
       "icon": "/assets/drift-boss/icons/booster-car-insurance.webp",
-      "effect": "Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted earlier (falling back to the nearest active platform if none qualifies), followed by a 2-second countdown before resuming input.",
+      "effect": "Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted earlier, followed by a 2-second countdown before resuming input.",
       "best_for": "Protecting Double Score record attempts or deep Coin Rush farming runs.",
       "avoid_when": "Short warm-up runs before you have unlocked the Fire Truck."
     },

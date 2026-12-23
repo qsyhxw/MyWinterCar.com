@@ -819,7 +819,7 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
 
     <section id="car-insurance" class="db-prose" aria-labelledby="insurance-title">
       <h2 id="insurance-title">How Car Insurance Respawns Work</h2>
-      <p>Car Insurance ({b_ci["price"]} coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The classic client first searches for the nearest safe flat platform contacted earlier in the run—and if none qualifies, falls back to the nearest active platform (<code>findAnyNearestPlatform</code>)—then places your car 3 units above that tile and runs a <strong>2-second countdown</strong> before handing input back.</p>
+      <p>Car Insurance ({b_ci["price"]} coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The classic client locates the nearest safe flat platform (<code>PLATFORM_FLAT</code>) contacted earlier in the run, places your car 3 units above that tile, and runs a <strong>2-second countdown</strong> before handing input back (if no qualifying safe flat tile exists, the client falls into an edge-case flat-tile fallback path that does not guarantee a clean respawn).</p>
       <ul>
         <li><strong>Check exit direction during the 2-second countdown:</strong> The respawn aligns your nose toward the next connected tile. Avoid holding Spacebar blindly until you see whether the upcoming bend turns left or right.</li>
         <li><strong>One trigger per run:</strong> Even if you hold multiple Car Insurance charges in your stock, only one charge can be activated per run.</li>
