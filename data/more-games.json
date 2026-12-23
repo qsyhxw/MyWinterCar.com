@@ -1,0 +1,24 @@
+{
+  "heading": "More Driving & Arcade Games",
+  "subtitle": "Explore standalone guide hubs and play guides hosted on mywintercar.com.",
+  "games": [
+    {
+      "id": "drift-boss",
+      "href": "/drift-boss/",
+      "image": "/assets/drift-boss/frames/drift-zigzag-track.webp",
+      "alt": "Fire Truck staying centered on the striped Drift Boss zigzag track",
+      "title": "Drift Boss Guide Hub",
+      "summary": "Verified grip stats for all 8 cars, booster break-even tool, 10 track patterns, and Poki vs Coolmath vs CrazyGames builds.",
+      "cta": "Open Drift Boss Hub"
+    },
+    {
+      "id": "xtreme-city-drifting",
+      "href": "/xtreme-city-drifting/",
+      "image": "/assets/xtreme-city-drifting/frames/city-night-street-hud.webp",
+      "alt": "Night city street HUD in Xtreme City Drifting showing the garage return marker and speedometer",
+      "title": "Xtreme City Drifting Guide",
+      "summary": "CrazyGames browser play check, full 9-key controls, 6-tier Black Market blueprints, and $2,500,000 in 28-day login rewards.",
+      "cta": "Open Xtreme City Drifting Guide"
+    }
+  ]
+}

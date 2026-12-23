@@ -1201,40 +1201,23 @@ def update_privacy_html(pages_cfg: dict) -> None:
 
 
 def update_home_more_games(pages_cfg: dict, m: dict) -> None:
-    p = ROOT / "index.html"
-    txt = p.read_text(encoding="utf-8")
-    w, h = webp_size("/assets/drift-boss/frames/drift-zigzag-track.webp")
-    block = f"""    <!-- MORE_GAMES_START -->
-    <section id="more-games" class="more-games-section" style="padding:3rem 0;border-top:1px solid var(--border-color);background:var(--bg-secondary);scroll-margin-top:90px;">
-        <div class="container">
-            <h2 style="font-size:1.75rem;margin-bottom:0.5rem;color:var(--accent-ice);">More Driving &amp; Arcade Games</h2>
-            <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Explore standalone guide hubs hosted on mywintercar.com.</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:1.25rem;">
-                <article style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;">
-                    <a href="/drift-boss/" style="display:block;text-decoration:none;color:inherit;">
-                        <img src="/assets/drift-boss/frames/drift-zigzag-track.webp" alt="Fire Truck staying centered on the striped Drift Boss zigzag track" width="{w}" height="{h}" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;">
-                        <div style="padding:1rem 1.15rem;">
-                            <h3 style="font-size:1.2rem;color:var(--text-primary);margin:0 0 0.4rem;">Drift Boss Guide Hub</h3>
-                            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 0.75rem;">Verified grip stats for all {m["car_count"]} cars, booster break-even tool, {m["track_pattern_count"]} track patterns, and Poki vs Coolmath vs CrazyGames builds.</p>
-                            <span style="display:inline-block;font-weight:600;color:var(--accent-ice);font-size:0.9rem;">Open Drift Boss Hub &rarr;</span>
-                        </div>
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
-    <!-- MORE_GAMES_END -->"""
-    pattern = re.compile(r"    <!-- MORE_GAMES_START -->.*?<!-- MORE_GAMES_END -->", re.S)
-    if pattern.search(txt):
-        new_txt, n = pattern.subn(block, txt, count=1)
-        if n != 1:
-            raise RuntimeError("Failed to update MORE_GAMES block in index.html")
-    else:
-        marker = "    <!-- Footer -->"
-        if marker not in txt:
-            raise RuntimeError("Missing <!-- Footer --> marker in index.html")
-        new_txt = txt.replace(marker, block + "\n\n" + marker, 1)
-    write_preserve_eol(p, new_txt)
+    from more_games_sync import upsert_more_game
+
+    upsert_more_game(
+        ROOT,
+        {
+            "id": "drift-boss",
+            "href": "/drift-boss/",
+            "image": "/assets/drift-boss/frames/drift-zigzag-track.webp",
+            "alt": "Fire Truck staying centered on the striped Drift Boss zigzag track",
+            "title": "Drift Boss Guide Hub",
+            "summary": (
+                f"Verified grip stats for all {m['car_count']} cars, booster break-even tool, "
+                f"{m['track_pattern_count']} track patterns, and Poki vs Coolmath vs CrazyGames builds."
+            ),
+            "cta": "Open Drift Boss Hub",
+        },
+    )
 
 
 def update_sitemap(pages_cfg: dict) -> None:

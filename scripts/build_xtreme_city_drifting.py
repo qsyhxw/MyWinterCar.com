@@ -584,37 +584,23 @@ def render_page(data: dict, m: dict, css_hash: str) -> str:
 
 
 def update_home_more_games(data: dict, m: dict) -> None:
-    p = ROOT / "index.html"
-    txt = p.read_text(encoding="utf-8")
-    img_src = "/assets/xtreme-city-drifting/frames/city-night-street-hud.webp"
-    w, h = webp_size(img_src)
-    g = data["game"]
-    card_block = f"""                <!-- XCD_CARD_START -->
-                <article style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;">
-                    <a href="/xtreme-city-drifting/" style="display:block;text-decoration:none;color:inherit;">
-                        <img src="{img_src}" alt="Night city street HUD in Xtreme City Drifting showing the garage return marker and speedometer" width="{w}" height="{h}" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;">
-                        <div style="padding:1rem 1.15rem;">
-                            <h3 style="font-size:1.2rem;color:var(--text-primary);margin:0 0 0.4rem;">Xtreme City Drifting Guide</h3>
-                            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 0.75rem;">CrazyGames browser play check, full {m['control_count']}-key controls, {m['tier_count']}-tier Black Market blueprints, and {fmt_usd(m['total_login_cash'])} in 28-day login rewards.</p>
-                            <span style="display:inline-block;font-weight:600;color:var(--accent-ice);font-size:0.9rem;">Open Xtreme City Drifting Guide &rarr;</span>
-                        </div>
-                    </a>
-                </article>
-                <!-- XCD_CARD_END -->"""
+    from more_games_sync import upsert_more_game
 
-    card_pat = re.compile(r"                <!-- XCD_CARD_START -->.*?<!-- XCD_CARD_END -->", re.S)
-    if card_pat.search(txt):
-        new_txt, n = card_pat.subn(card_block, txt, count=1)
-        if n != 1:
-            raise RuntimeError("Failed to replace existing XCD_CARD block in index.html")
-    else:
-        anchor = "                </article>\n            </div>\n        </div>\n    </section>\n    <!-- MORE_GAMES_END -->"
-        normalized = txt.replace("\r\n", "\n")
-        if anchor not in normalized:
-            raise RuntimeError("Could not find MORE_GAMES card insertion anchor in index.html")
-        replacement = "                </article>\n" + card_block + "\n            </div>\n        </div>\n    </section>\n    <!-- MORE_GAMES_END -->"
-        new_txt = normalized.replace(anchor, replacement, 1)
-    write_preserve_eol(p, new_txt)
+    upsert_more_game(
+        ROOT,
+        {
+            "id": "xtreme-city-drifting",
+            "href": "/xtreme-city-drifting/",
+            "image": "/assets/xtreme-city-drifting/frames/city-night-street-hud.webp",
+            "alt": "Night city street HUD in Xtreme City Drifting showing the garage return marker and speedometer",
+            "title": "Xtreme City Drifting Guide",
+            "summary": (
+                f"CrazyGames browser play check, full {m['control_count']}-key controls, "
+                f"{m['tier_count']}-tier Black Market blueprints, and {fmt_usd(m['total_login_cash'])} in 28-day login rewards."
+            ),
+            "cta": "Open Xtreme City Drifting Guide",
+        },
+    )
 
 
 def update_sitemap(data: dict) -> None:

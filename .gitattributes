@@ -1,0 +1,10 @@
+# Enforce LF on generated sections, scripts, data, workflows, and hashed static assets
+# so Windows worktree checkouts never flip LF to CRLF and break 64-hex file_sha256 gates.
+assets/**/*.js text eol=lf
+assets/**/*.css text eol=lf
+data/*.json text eol=lf
+scripts/*.py text eol=lf
+scripts/*.mjs text eol=lf
+drift-boss/**/*.html text eol=lf
+xtreme-city-drifting/**/*.html text eol=lf
+.github/workflows/*.yml text eol=lf
