@@ -543,12 +543,12 @@
           "location": "body",
           "count": 1,
           "attrs": {
-            "src": "/assets/drift-boss/drift-boss.js?v=a90076c82a"
+            "src": "/assets/drift-boss/drift-boss.js?v=0cd7472755"
           },
           "boolean_attrs": [
             "defer"
           ],
-          "file_sha256": "a90076c82a90d09c559cb6bf08eaef097792b9ada34bae0f94b9ec96f5c08d02"
+          "file_sha256": "0cd7472755dbc2f5cca926dd219ce11cba10afdda2f0df2296a36673dfb78729"
         }
       ]
     }

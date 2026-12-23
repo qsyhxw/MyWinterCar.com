@@ -9,11 +9,11 @@
   <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Drift Boss Boosters, Car Insurance &amp; Coin Farming Guide</title>
-  <meta name="description" content="Exact Drift Boss booster costs (25/50/75 coins), how Car Insurance respawns work, Coin Rush break-even calculator, daily rewards table, and minigame farming.">
+  <meta name="description" content="Drift Boss booster prices (25/50/75c), Car Insurance respawn rules, Coin Rush break-even tool, 8-day Daily Rewards, Spin-to-Win odds, and minigames.">
   <link rel="canonical" href="https://mywintercar.com/drift-boss/boosters-and-coins/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Drift Boss Boosters, Car Insurance &amp; Coin Farming Guide">
-  <meta property="og:description" content="Exact Drift Boss booster costs (25/50/75 coins), how Car Insurance respawns work, Coin Rush break-even calculator, daily rewards table, and minigame farming.">
+  <meta property="og:description" content="Drift Boss booster prices (25/50/75c), Car Insurance respawn rules, Coin Rush break-even tool, 8-day Daily Rewards, Spin-to-Win odds, and minigames.">
   <meta property="og:url" content="https://mywintercar.com/drift-boss/boosters-and-coins/">
   <meta property="og:image" content="https://mywintercar.com/assets/drift-boss/frames/boosters-select-ui.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -83,7 +83,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-double-score.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Double Score</strong></div></td><td class="db-num">25 coins</td><td class="db-num">1 free</td><td>In the classic client, doubles timed score gain after crossing the start line from +10 pts/sec to +20 pts/sec. Does not double coins.</td><td>Personal-best score pushes once you consistently survive deep runs.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-car-insurance.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Car Insurance</strong></div></td><td class="db-num">50 coins</td><td class="db-num">1 free</td><td>Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted previously, followed by a 2-second countdown before resuming input.</td><td>Protecting Double Score record attempts or deep Coin Rush farming runs.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-coin-rush.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Coin Rush</strong></div></td><td class="db-num">75 coins</td><td class="db-num">1 free</td><td>Marks every newly generated track tile with hasCoin=true instead of normal 4–7 tile spacing; coins spawn in 3-coin lines whenever three consecutive tiles align on the same axis.</td><td>Coin farming only when your extra coins collected exceed the 75-coin cost (or 125 coins if paired with Car Insurance).</td></tr>
+            <tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-double-score.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Double Score</strong></div></td><td class="db-num">25 coins</td><td class="db-num">1 free</td><td>In the classic client, doubles timed score gain after crossing the start line from +10 pts/sec to +20 pts/sec. Does not double coins.</td><td>Personal-best score pushes once you consistently survive deep runs.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-car-insurance.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Car Insurance</strong></div></td><td class="db-num">50 coins</td><td class="db-num">1 free</td><td>Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted earlier (falling back to the nearest active platform if none qualifies), followed by a 2-second countdown before resuming input.</td><td>Protecting Double Score record attempts or deep Coin Rush farming runs.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-coin-rush.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Coin Rush</strong></div></td><td class="db-num">75 coins</td><td class="db-num">1 free</td><td>Marks every newly generated track tile with hasCoin=true instead of normal 4–7 tile spacing; coins spawn in 3-coin lines whenever three consecutive tiles align on the same axis.</td><td>Coin farming only when your extra coins collected exceed the 75-coin cost (or 125 coins if paired with Car Insurance).</td></tr>
           </tbody>
         </table>
       </div>
@@ -130,7 +130,7 @@
 
     <section id="car-insurance" class="db-prose" aria-labelledby="insurance-title">
       <h2 id="insurance-title">How Car Insurance Respawns Work</h2>
-      <p>Car Insurance (50 coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The client locates the nearest safe flat platform contacted earlier in the run, resets your car 3 units above that tile, and runs a <strong>2-second countdown</strong> before handing input back.</p>
+      <p>Car Insurance (50 coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The classic client first searches for the nearest safe flat platform contacted earlier in the run—and if none qualifies, falls back to the nearest active platform (<code>findAnyNearestPlatform</code>)—then places your car 3 units above that tile and runs a <strong>2-second countdown</strong> before handing input back.</p>
       <ul>
         <li><strong>Check exit direction during the 2-second countdown:</strong> The respawn aligns your nose toward the next connected tile. Avoid holding Spacebar blindly until you see whether the upcoming bend turns left or right.</li>
         <li><strong>One trigger per run:</strong> Even if you hold multiple Car Insurance charges in your stock, only one charge can be activated per run.</li>
@@ -139,7 +139,7 @@
 
     <section id="daily-rewards" aria-labelledby="daily-title">
       <h2 id="daily-title">Daily Rewards Cycle vs Spin-to-Win Prize Table</h2>
-      <p>Both systems share the same 8-reward prize table (total shop value <strong>1,350 coins</strong>, averaging <strong>168.75 coins</strong> per claim including <strong>18.75</strong> direct coins), but they work differently in the classic client:</p>
+      <p>Both systems draw from the same 8-reward table (total shop value <strong>1,350 coins</strong>), averaging <strong>168.75 coins/day</strong> across a complete 8-day Daily Rewards cycle and <strong>168.75 coins expected</strong> per Spin-to-Win roll (<strong>18.75</strong> direct coins in both), but their award rules differ in the classic client:</p>
       <ul>
         <li><strong>Daily Rewards (Sequential 8-Day Cycle):</strong> Claims advance in fixed order via <code>dayCount % 8</code> (the popup displays 5 visible day boxes at a time). Returning across all 8 days guarantees every prize once.</li>
         <li><strong>Spin-to-Win (Random Wheel):</strong> Triggers every <strong>10 crashes</strong> in the classic client and picks one of the 8 slots uniformly at random (<strong>12.5% / 1 in 8</strong> per spin).</li>
@@ -236,7 +236,7 @@
       </div>
     </div>
   </footer>
-  <script type="application/json" id="db-calc-config">{"booster_prices":{"double-score":25,"car-insurance":50,"coin-rush":75}}</script>
-  <script defer src="/assets/drift-boss/drift-boss.js?v=a90076c82a"></script>
+  <script type="application/json" id="db-calc-config">{"booster_prices":{"double-score":25,"car-insurance":50,"coin-rush":75},"roi_defaults":{"default_mult":3.0,"multipliers":[2.5,3.0,4.0],"max_score":1000000,"max_coins":50000,"double_score_mult":2.0}}</script>
+  <script defer src="/assets/drift-boss/drift-boss.js?v=0cd7472755"></script>
 </body>
 </html>

@@ -132,7 +132,7 @@
       "price": 50,
       "starting_free": 1,
       "icon": "/assets/drift-boss/icons/booster-car-insurance.webp",
-      "effect": "Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted previously, followed by a 2-second countdown before resuming input.",
+      "effect": "Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted earlier (falling back to the nearest active platform if none qualifies), followed by a 2-second countdown before resuming input.",
       "best_for": "Protecting Double Score record attempts or deep Coin Rush farming runs.",
       "avoid_when": "Short warm-up runs before you have unlocked the Fire Truck."
     },
@@ -160,6 +160,12 @@
   ],
   "spin_trigger_kos": 10,
   "daily_visible_boxes": 5,
+  "roi_defaults": {
+    "default_mult": 3.0,
+    "multipliers": [2.5, 3.0, 4.0],
+    "max_score": 1000000,
+    "max_coins": 50000
+  },
   "minigames": [
     { "name": "Guess the Number", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Crack a 3-digit code on the on-screen keypad using feedback hints.", "reward_role": "Daily bonus coins without risking a drift run." },
     { "name": "Match the Cards", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Flip memory tiles to pair identical icons before attempts run out.", "reward_role": "Quick daily coin top-up between runs." },
@@ -252,7 +258,7 @@
     },
     {
       "q": "What is the official Drift Boss world record?",
-      "a": "There is no official global leaderboard hosted by MarketJS (confirmed on Poki). Community-reported endurance videos on YouTube document runs past 63,257 points, while portal leaderboards and modded or glitched sessions are tracked separately."
+      "a": "There is no official global leaderboard hosted by MarketJS (confirmed on Poki). Community-reported endurance videos on YouTube include a 63,257-point full-length upload, while portal leaderboards and modded or glitched sessions are tracked separately."
     }
   ]
 }

@@ -2,13 +2,14 @@
 (function () {
   'use strict';
 
-  function parseNonNegInt(raw, maxVal) {
+  function parseStrictNonNegInt(raw, maxVal) {
     var trimmed = String(raw == null ? '' : raw).trim();
-    if (!trimmed) return 0;
+    if (!trimmed) return { valid: true, value: 0 };
+    if (!/^\d+$/.test(trimmed)) return { valid: false, value: null };
     var num = Number(trimmed);
-    if (!Number.isFinite(num) || num < 0) return 0;
-    var floored = Math.floor(num);
-    return typeof maxVal === 'number' ? Math.min(floored, maxVal) : floored;
+    if (!Number.isSafeInteger(num) || num < 0) return { valid: false, value: null };
+    if (typeof maxVal === 'number' && num > maxVal) return { valid: false, value: null };
+    return { valid: true, value: num };
   }
 
   function readCalcConfig() {
@@ -151,15 +152,24 @@
     var cardOut = document.getElementById('card-calc-output');
 
     function updateCardCalc() {
-      var n1 = parseNonNegInt(l1 ? l1.value : 0, totalTarget);
-      var n2 = parseNonNegInt(l2 ? l2.value : 0, Math.ceil(totalTarget / w2));
-      var n3 = parseNonNegInt(l3 ? l3.value : 0, Math.ceil(totalTarget / w3));
-      var n4 = parseNonNegInt(l4 ? l4.value : 0, Math.ceil(totalTarget / w4));
+      var pL1 = parseStrictNonNegInt(l1 ? l1.value : 0, totalTarget);
+      var pL2 = parseStrictNonNegInt(l2 ? l2.value : 0, Math.ceil(totalTarget / w2));
+      var pL3 = parseStrictNonNegInt(l3 ? l3.value : 0, Math.ceil(totalTarget / w3));
+      var pL4 = parseStrictNonNegInt(l4 ? l4.value : 0, Math.ceil(totalTarget / w4));
+      cardOut.textContent = '';
+      if (!pL1.valid || !pL2.valid || !pL3.valid || !pL4.valid) {
+        var pe = document.createElement('p');
+        var se = document.createElement('strong');
+        se.textContent = 'Enter whole non-negative integers within each level cap (decimals are not valid card counts).';
+        pe.appendChild(se);
+        cardOut.appendChild(pe);
+        return;
+      }
+      var n1 = pL1.value, n2 = pL2.value, n3 = pL3.value, n4 = pL4.value;
       var currentEquiv = n1 + n2 * w2 + n3 * w3 + n4 * w4;
       var remaining = Math.max(0, totalTarget - currentEquiv);
       var adPacksMin = Math.ceil(remaining / adBonus);
 
-      cardOut.textContent = '';
       var p1 = document.createElement('p');
       var strong1 = document.createElement('strong');
       strong1.textContent = remaining === 0
@@ -182,12 +192,17 @@
     updateCardCalc();
   }
 
-  /* 4. Booster & Coin Rush Break-Even Calculator (parameters sourced from page JSON config) */
+  /* 4. Booster & Coin Rush Break-Even Calculator (all parameters sourced from page JSON config) */
   var roiCalc = document.getElementById('roi-calculator');
-  if (roiCalc && calcCfg.booster_prices) {
+  if (roiCalc && calcCfg.booster_prices && calcCfg.roi_defaults) {
     var pDS = Number(calcCfg.booster_prices['double-score']);
     var pCI = Number(calcCfg.booster_prices['car-insurance']);
     var pCR = Number(calcCfg.booster_prices['coin-rush']);
+    var rd = calcCfg.roi_defaults;
+    var defaultMult = Number(rd.default_mult);
+    var maxScore = Number(rd.max_score);
+    var maxCoins = Number(rd.max_coins);
+    var dsMult = Number(rd.double_score_mult);
 
     var scoreIn = document.getElementById('roi-score');
     var coinsIn = document.getElementById('roi-coins');
@@ -195,11 +210,32 @@
     var pairSel = document.getElementById('roi-pair');
     var roiOut = document.getElementById('roi-calc-output');
 
+    function findRoundedThreshold(cost, mult, strictPositive) {
+      var n = Math.max(0, Math.floor(cost / (mult - 1)) - 2);
+      while (n <= maxCoins) {
+        var extra = Math.round(n * mult) - n;
+        if (strictPositive ? (extra > cost) : (extra >= cost)) return n;
+        n += 1;
+      }
+      return maxCoins;
+    }
+
     function updateRoiCalc() {
-      var avgScore = parseNonNegInt(scoreIn ? scoreIn.value : 0, 1000000);
-      var normalCoins = parseNonNegInt(coinsIn ? coinsIn.value : 0, 50000);
-      var mult = Number(multSel ? multSel.value : 3.0);
-      if (!Number.isFinite(mult) || mult <= 1) mult = 3.0;
+      var pScore = parseStrictNonNegInt(scoreIn ? scoreIn.value : 0, maxScore);
+      var pCoins = parseStrictNonNegInt(coinsIn ? coinsIn.value : 0, maxCoins);
+      roiOut.textContent = '';
+      if (!pScore.valid || !pCoins.valid) {
+        var pe = document.createElement('p');
+        var se = document.createElement('strong');
+        se.textContent = 'Enter whole non-negative integers (score 0–' + maxScore + ', coins 0–' + maxCoins + ').';
+        pe.appendChild(se);
+        roiOut.appendChild(pe);
+        return;
+      }
+      var avgScore = pScore.value;
+      var normalCoins = pCoins.value;
+      var mult = Number(multSel ? multSel.value : defaultMult);
+      if (!Number.isFinite(mult) || mult <= 1) mult = defaultMult;
       var pairMode = pairSel ? pairSel.value : 'rush-only';
       var bundleCost = pairMode === 'rush-insurance' ? (pCR + pCI) : pCR;
       var bundleLabel = pairMode === 'rush-insurance'
@@ -209,25 +245,27 @@
       var estTotalCoins = Math.round(normalCoins * mult);
       var extraCoins = estTotalCoins - normalCoins;
       var netVsUnboosted = extraCoins - bundleCost;
-      var breakEvenNormal = Math.ceil(bundleCost / (mult - 1));
-      var doubleScoreOut = avgScore * 2;
+      var breakEvenNormal = findRoundedThreshold(bundleCost, mult, false);
+      var profitNormal = findRoundedThreshold(bundleCost, mult, true);
+      var doubleScoreOut = avgScore * dsMult;
 
-      roiOut.textContent = '';
       var p1 = document.createElement('p');
       var s1 = document.createElement('strong');
       s1.textContent = bundleLabel + ': ';
       p1.appendChild(s1);
       if (netVsUnboosted > 0) {
-        p1.appendChild(document.createTextNode('At ' + mult.toFixed(1) + 'x pickup, estimated ' + estTotalCoins + ' total coins (+' + extraCoins + ' extra vs unboosted, +' + netVsUnboosted + ' net profit after ' + bundleCost + 'c cost). Break-even requires at least ' + breakEvenNormal + ' unboosted coins per run.'));
+        p1.appendChild(document.createTextNode('At ' + mult.toFixed(1) + 'x pickup, estimated ' + estTotalCoins + ' total coins (+' + extraCoins + ' extra vs unboosted, +' + netVsUnboosted + ' net profit after ' + bundleCost + 'c cost). Break-even starts at ' + breakEvenNormal + ' unboosted coins; net profit starts at ' + profitNormal + '.'));
+      } else if (netVsUnboosted === 0) {
+        p1.appendChild(document.createTextNode('At ' + mult.toFixed(1) + 'x pickup, estimated ' + estTotalCoins + ' total coins (+' + extraCoins + ' extra vs unboosted, 0 net — exact break-even at ' + breakEvenNormal + ' unboosted coins; net profit starts at ' + profitNormal + ').'));
       } else {
-        p1.appendChild(document.createTextNode('At ' + mult.toFixed(1) + 'x pickup, estimated ' + estTotalCoins + ' total coins (+' + extraCoins + ' extra vs unboosted, ' + netVsUnboosted + ' net after ' + bundleCost + 'c cost). Break-even needs at least ' + breakEvenNormal + ' unboosted coins per run at this multiplier.'));
+        p1.appendChild(document.createTextNode('At ' + mult.toFixed(1) + 'x pickup, estimated ' + estTotalCoins + ' total coins (+' + extraCoins + ' extra vs unboosted, ' + netVsUnboosted + ' net after ' + bundleCost + 'c cost). Break-even starts at ' + breakEvenNormal + ' unboosted coins; net profit starts at ' + profitNormal + '.'));
       }
 
       var p2 = document.createElement('p');
       var s2 = document.createElement('strong');
       s2.textContent = 'Double Score (' + pDS + 'c): ';
       p2.appendChild(s2);
-      p2.appendChild(document.createTextNode('Projects ' + doubleScoreOut + ' points from a ' + avgScore + '-point base run (score only, 0 extra coins). Score does not affect Coin Rush coin profit.'));
+      p2.appendChild(document.createTextNode('Projects ' + doubleScoreOut + ' points from a ' + avgScore + '-point base run (' + dsMult + 'x score only, 0 extra coins). Score does not affect Coin Rush coin profit.'));
 
       roiOut.appendChild(p1);
       roiOut.appendChild(p2);

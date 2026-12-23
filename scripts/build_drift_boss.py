@@ -789,11 +789,11 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
         <div class="db-calc-grid">
           <div class="db-field">
             <label for="roi-score">Average unboosted score</label>
-            <input id="roi-score" type="number" min="0" max="1000000" step="25" value="450">
+            <input id="roi-score" type="number" min="0" max="{game["roi_defaults"]["max_score"]}" step="25" value="450">
           </div>
           <div class="db-field">
             <label for="roi-coins">Average unboosted coins / run</label>
-            <input id="roi-coins" type="number" min="0" max="50000" step="5" value="40">
+            <input id="roi-coins" type="number" min="0" max="{game["roi_defaults"]["max_coins"]}" step="5" value="40">
           </div>
           <div class="db-field">
             <label for="roi-mult">Estimated Coin Rush pickup multiplier</label>
@@ -819,7 +819,7 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
 
     <section id="car-insurance" class="db-prose" aria-labelledby="insurance-title">
       <h2 id="insurance-title">How Car Insurance Respawns Work</h2>
-      <p>Car Insurance ({b_ci["price"]} coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The client locates the nearest safe flat platform contacted earlier in the run, resets your car 3 units above that tile, and runs a <strong>2-second countdown</strong> before handing input back.</p>
+      <p>Car Insurance ({b_ci["price"]} coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The classic client first searches for the nearest safe flat platform contacted earlier in the run—and if none qualifies, falls back to the nearest active platform (<code>findAnyNearestPlatform</code>)—then places your car 3 units above that tile and runs a <strong>2-second countdown</strong> before handing input back.</p>
       <ul>
         <li><strong>Check exit direction during the 2-second countdown:</strong> The respawn aligns your nose toward the next connected tile. Avoid holding Spacebar blindly until you see whether the upcoming bend turns left or right.</li>
         <li><strong>One trigger per run:</strong> Even if you hold multiple Car Insurance charges in your stock, only one charge can be activated per run.</li>
@@ -828,7 +828,7 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
 
     <section id="daily-rewards" aria-labelledby="daily-title">
       <h2 id="daily-title">Daily Rewards Cycle vs Spin-to-Win Prize Table</h2>
-      <p>Both systems share the same {m["daily_slot_count"]}-reward prize table (total shop value <strong>{m["daily_total_value"]:,} coins</strong>, averaging <strong>{m["daily_avg_value"]:.2f} coins</strong> per claim including <strong>{m["daily_cash_avg"]:.2f}</strong> direct coins), but they work differently in the classic client:</p>
+      <p>Both systems draw from the same {m["daily_slot_count"]}-reward table (total shop value <strong>{m["daily_total_value"]:,} coins</strong>), averaging <strong>{m["daily_avg_value"]:.2f} coins/day</strong> across a complete 8-day Daily Rewards cycle and <strong>{m["daily_avg_value"]:.2f} coins expected</strong> per Spin-to-Win roll (<strong>{m["daily_cash_avg"]:.2f}</strong> direct coins in both), but their award rules differ in the classic client:</p>
       <ul>
         <li><strong>Daily Rewards (Sequential 8-Day Cycle):</strong> Claims advance in fixed order via <code>dayCount % 8</code> (the popup displays {game["daily_visible_boxes"]} visible day boxes at a time). Returning across all 8 days guarantees every prize once.</li>
         <li><strong>Spin-to-Win (Random Wheel):</strong> Triggers every <strong>{game["spin_trigger_kos"]} crashes</strong> in the classic client and picks one of the {m["daily_slot_count"]} slots uniformly at random (<strong>12.5% / 1 in 8</strong> per spin).</li>
@@ -890,7 +890,11 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
             "double-score": b_ds["price"],
             "car-insurance": b_ci["price"],
             "coin-rush": b_cr["price"],
-        }
+        },
+        "roi_defaults": {
+            **game["roi_defaults"],
+            "double_score_mult": game["speed_scaling"]["score_per_sec_double"] / game["speed_scaling"]["score_per_sec_base"],
+        },
     }
     return render_shell(page, pages_cfg, body, is_hub=False, extra_ld=[bc_ld], asset_hashes=asset_hashes, calc_config=calc_cfg)
 
@@ -1085,8 +1089,8 @@ def build_records(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes
             <tr>
               <td><strong>Documented Full YouTube Run</strong></td>
               <td class="db-num">63,257 points</td>
-              <td>53:17 full-length YouTube upload by Vampyro111 (community-reported)</td>
-              <td>Recorded on a browser portal run; check booster usage (such as Double Score / Car Insurance) and portal build before comparing directly against unboosted classic runs.</td>
+              <td>53:17 full-length YouTube upload by <a href="https://www.youtube.com/watch?v=NUk6XrjF2bM" target="_blank" rel="noopener noreferrer">Vampyro111 on YouTube</a> (community-reported)</td>
+              <td>Recorded on a browser portal run; verify booster rules (Double Score / Car Insurance) and portal edition before comparing against unboosted classic runs.</td>
             </tr>
             <tr>
               <td><strong>Portal-Specific Leaderboards</strong></td>
