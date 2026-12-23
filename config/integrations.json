@@ -75,7 +75,15 @@
         "drift-boss/world-record-and-glitches/index.html",
         "drift-boss/about/index.html",
         "drift-boss/contact/index.html",
-        "xtreme-city-drifting/index.html"
+        "xtreme-city-drifting/index.html",
+        "hardpack-rally/index.html",
+        "hardpack-rally/cars-and-career/index.html",
+        "hardpack-rally/controls-and-fixes/index.html",
+        "hardpack-rally/platforms-and-demo/index.html",
+        "hardpack-rally/multiplayer-and-codriver/index.html",
+        "hardpack-rally/stage-studio-and-workshop/index.html",
+        "hardpack-rally/about/index.html",
+        "hardpack-rally/contact/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -129,7 +137,15 @@
         "drift-boss/world-record-and-glitches/index.html",
         "drift-boss/about/index.html",
         "drift-boss/contact/index.html",
-        "xtreme-city-drifting/index.html"
+        "xtreme-city-drifting/index.html",
+        "hardpack-rally/index.html",
+        "hardpack-rally/cars-and-career/index.html",
+        "hardpack-rally/controls-and-fixes/index.html",
+        "hardpack-rally/platforms-and-demo/index.html",
+        "hardpack-rally/multiplayer-and-codriver/index.html",
+        "hardpack-rally/stage-studio-and-workshop/index.html",
+        "hardpack-rally/about/index.html",
+        "hardpack-rally/contact/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -211,7 +227,13 @@
         "drift-boss/boosters-and-coins/index.html",
         "drift-boss/tips-and-high-score/index.html",
         "drift-boss/world-record-and-glitches/index.html",
-        "xtreme-city-drifting/index.html"
+        "xtreme-city-drifting/index.html",
+        "hardpack-rally/index.html",
+        "hardpack-rally/cars-and-career/index.html",
+        "hardpack-rally/controls-and-fixes/index.html",
+        "hardpack-rally/platforms-and-demo/index.html",
+        "hardpack-rally/multiplayer-and-codriver/index.html",
+        "hardpack-rally/stage-studio-and-workshop/index.html"
       ],
       "exclude": [
         "about.html",
@@ -219,7 +241,9 @@
         "privacy.html",
         "404.html",
         "drift-boss/about/index.html",
-        "drift-boss/contact/index.html"
+        "drift-boss/contact/index.html",
+        "hardpack-rally/about/index.html",
+        "hardpack-rally/contact/index.html"
       ],
       "authorization": "Retain existing publisher on content pages; trust/404 exclusion per 00 §2.1 and integration protection.",
       "checks": [
@@ -552,6 +576,36 @@
             "defer"
           ],
           "file_sha256": "0cd7472755dbc2f5cca926dd219ce11cba10afdda2f0df2296a36673dfb78729"
+        }
+      ]
+    },
+    {
+      "id": "hardpack-rally-ui",
+      "enabled": true,
+      "include": [
+        "hardpack-rally/index.html",
+        "hardpack-rally/cars-and-career/index.html",
+        "hardpack-rally/controls-and-fixes/index.html",
+        "hardpack-rally/platforms-and-demo/index.html",
+        "hardpack-rally/multiplayer-and-codriver/index.html",
+        "hardpack-rally/stage-studio-and-workshop/index.html",
+        "hardpack-rally/about/index.html",
+        "hardpack-rally/contact/index.html"
+      ],
+      "exclude": [],
+      "authorization": "2026-12-24 /yanjiu Hardpack Rally GAME_HUB local UI script (mobile nav toggle, car filter, symptom finder, clipboard copy helper); full 64-hex file_sha256 verified.",
+      "checks": [
+        {
+          "tag": "script",
+          "location": "body",
+          "count": 1,
+          "attrs": {
+            "src": "/assets/hardpack-rally/hardpack-rally.js?v=b85cce3e32"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "file_sha256": "b85cce3e326047e111b4e4a0916e45344964afe90c6cfde67efec9139c696b2c"
         }
       ]
     }

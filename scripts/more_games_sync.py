@@ -188,12 +188,13 @@ def run_self_test() -> None:
         (tmp / MORE_GAMES_REL).write_bytes((ROOT / MORE_GAMES_REL).read_bytes())
         (tmp / "index.html").write_text("<body>\n    <!-- Footer -->\n</body>\n", encoding="utf-8")
 
+        expected_ids = [g["id"] for g in manifest["games"]]
         updated_first = copy.deepcopy(manifest["games"][0])
         updated_first["summary"] = "Updated Drift Boss summary check."
         out = upsert_more_game(tmp, updated_first)
         ids = [g["id"] for g in out["games"]]
-        if ids != ["drift-boss", "xtreme-city-drifting"]:
-            raise RuntimeError(f"Self-test failed: card order drifted to {ids}")
+        if ids != expected_ids:
+            raise RuntimeError(f"Self-test failed: card order drifted to {ids}, expected {expected_ids}")
         idx_html = (tmp / "index.html").read_text(encoding="utf-8")
         if "/drift-boss/" not in idx_html or "/xtreme-city-drifting/" not in idx_html:
             raise RuntimeError("Self-test failed: sibling card dropped after single-game upsert")
