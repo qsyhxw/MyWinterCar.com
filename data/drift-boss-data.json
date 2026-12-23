@@ -1,0 +1,253 @@
+{
+  "updated": "2026-12-23",
+  "client_reference": "MarketJS HTML5 Classic v3 + Dec 2026 Portal Editions",
+  "cars": [
+    {
+      "index": 0,
+      "slug": "standard-car",
+      "name": "Green Car (Standard)",
+      "mesh_id": "Car_Standard",
+      "price": 0,
+      "speed": 30,
+      "grip": 0.035,
+      "tier": "Starter",
+      "recommended": "Starter only",
+      "image": "/assets/drift-boss/cars/car-0-standard.webp",
+      "notes": "Free default vehicle with the lowest tire friction (0.035). Slides widest out of sharp zigzags; use it to farm 500 coins directly for the Fire Truck."
+    },
+    {
+      "index": 1,
+      "slug": "pickup-truck",
+      "name": "Yellow Pickup Truck",
+      "mesh_id": "Car_Pickup",
+      "price": 200,
+      "speed": 30,
+      "grip": 0.038,
+      "tier": "Skip",
+      "recommended": "Skip to save coins",
+      "image": "/assets/drift-boss/cars/car-1-pickup.webp",
+      "notes": "Adds +8.6% friction over the starter car, but spending 200 coins delays your Fire Truck unlock with minimal cornering payoff."
+    },
+    {
+      "index": 2,
+      "slug": "taxi",
+      "name": "Yellow Taxi",
+      "mesh_id": "Car_Taxi",
+      "price": 250,
+      "speed": 30,
+      "grip": 0.041,
+      "tier": "Skip",
+      "recommended": "Skip to save coins",
+      "image": "/assets/drift-boss/cars/car-2-taxi.webp",
+      "notes": "Compact silhouette makes lane edges easy to read, yet 250 coins is halfway to the top-grip Fire Truck."
+    },
+    {
+      "index": 3,
+      "slug": "police-car",
+      "name": "Police Car",
+      "mesh_id": "Car_Police",
+      "price": 300,
+      "speed": 30,
+      "grip": 0.044,
+      "tier": "Mid",
+      "recommended": "Budget stepping stone",
+      "image": "/assets/drift-boss/cars/car-3-police.webp",
+      "notes": "First noticeable grip jump (+25.7% over starter). Identical 30 base speed despite its snappy visual silhouette."
+    },
+    {
+      "index": 4,
+      "slug": "blue-van",
+      "name": "Blue Van",
+      "mesh_id": "Car_Box",
+      "price": 350,
+      "speed": 30,
+      "grip": 0.047,
+      "tier": "Mid",
+      "recommended": "Skip if near 500",
+      "image": "/assets/drift-boss/cars/car-4-van.webp",
+      "notes": "Boxy roof makes center-line alignment clearer on narrow HalfLine tiles, offering +34.3% grip over the starter."
+    },
+    {
+      "index": 5,
+      "slug": "ice-cream-truck",
+      "name": "Ice Cream Truck",
+      "mesh_id": "Car_Ice_Cream_Truck",
+      "price": 400,
+      "speed": 30,
+      "grip": 0.050,
+      "tier": "High",
+      "recommended": "Collector pick",
+      "image": "/assets/drift-boss/cars/car-5-ice-cream-truck.webp",
+      "notes": "Crosses the 0.050 friction mark (+42.9% grip). Only 100 coins cheaper than the Fire Truck, so hold out for 500 unless collecting all 8."
+    },
+    {
+      "index": 6,
+      "slug": "ambulance",
+      "name": "Ambulance",
+      "mesh_id": "Car_Ambulance",
+      "price": 450,
+      "speed": 30,
+      "grip": 0.052,
+      "tier": "High",
+      "recommended": "Runner-up",
+      "image": "/assets/drift-boss/cars/car-6-ambulance.webp",
+      "notes": "Second-highest classic tire friction (0.052, +48.6%). Clean white roof contrasts well against dark skid tracks."
+    },
+    {
+      "index": 7,
+      "slug": "fire-truck",
+      "name": "Fire Truck",
+      "mesh_id": "Car_Firefighter",
+      "price": 500,
+      "speed": 30,
+      "grip": 0.055,
+      "tier": "Best",
+      "recommended": "Buy first (Best overall)",
+      "image": "/assets/drift-boss/cars/car-7-fire-truck.webp",
+      "notes": "Highest classic tire friction at 0.055 (+57.1% over starter) with the exact same 30 base speed as every smaller car. Best direct unlock."
+    }
+  ],
+  "card_system": {
+    "copies_per_merge": 3,
+    "unlock_level": 5,
+    "chest_cooldown_minutes": 1,
+    "ad_bonus_cards": 10
+  },
+  "boosters": [
+    {
+      "id": "double-score",
+      "name": "Double Score",
+      "price": 25,
+      "starting_free": 1,
+      "icon": "/assets/drift-boss/icons/booster-double-score.webp",
+      "effect": "Doubles distance score gain from +10 pts/sec to +20 pts/sec for the entire run. Does not double coins.",
+      "best_for": "Personal-best and high-score pushes once you survive past 500 base points consistently.",
+      "avoid_when": "Coin farming or early learning runs where you fall before 300 points."
+    },
+    {
+      "id": "car-insurance",
+      "name": "Car Insurance",
+      "price": 50,
+      "starting_free": 1,
+      "icon": "/assets/drift-boss/icons/booster-car-insurance.webp",
+      "effect": "Triggers when you fall off the ledge; teleports your car back onto the nearest safe flat left-heading tile with a 2-second countdown before resuming control.",
+      "best_for": "Protecting Double Score record attempts or deep Coin Rush farming runs.",
+      "avoid_when": "Short warm-up runs before you have unlocked the Fire Truck."
+    },
+    {
+      "id": "coin-rush",
+      "name": "Coin Rush",
+      "price": 75,
+      "starting_free": 1,
+      "icon": "/assets/drift-boss/icons/booster-coin-rush.webp",
+      "effect": "Overrides the normal random 4–7 tile coin spacing and forces coins to spawn on every newly generated track tile.",
+      "best_for": "Fast coin farming once you consistently reach 400+ score (enough tiles to clear the 75-coin entry cost with profit).",
+      "avoid_when": "Runs ending under ~250–300 points, where you collect fewer than 75 extra coins and lose money."
+    }
+  ],
+  "daily_rewards": [
+    { "slot": 1, "reward": "50 Coins", "type": "coins", "qty": 50, "coin_value": 50 },
+    { "slot": 2, "reward": "3x Double Score", "type": "booster1", "qty": 3, "coin_value": 75 },
+    { "slot": 3, "reward": "3x Car Insurance", "type": "booster2", "qty": 3, "coin_value": 150 },
+    { "slot": 4, "reward": "3x Coin Rush", "type": "booster3", "qty": 3, "coin_value": 225 },
+    { "slot": 5, "reward": "100 Coins", "type": "coins", "qty": 100, "coin_value": 100 },
+    { "slot": 6, "reward": "5x Double Score", "type": "booster1", "qty": 5, "coin_value": 125 },
+    { "slot": 7, "reward": "5x Car Insurance", "type": "booster2", "qty": 5, "coin_value": 250 },
+    { "slot": 8, "reward": "5x Coin Rush", "type": "booster3", "qty": 5, "coin_value": 375 }
+  ],
+  "minigames": [
+    { "name": "Guess the Number", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Crack a 3-digit code on the on-screen keypad using feedback hints.", "reward_role": "Fast daily bonus coins without risking a run." },
+    { "name": "Match the Cards", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Flip memory tiles to pair identical icons before attempts run out.", "reward_role": "Reliable daily coin top-up between drift sessions." },
+    { "name": "Simon Says", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Repeat an expanding sequence of colored shapes accurately.", "reward_role": "Quick rhythm warm-up that pays extra coins." },
+    { "name": "Maze Challenge", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Steer a marker to the heart goal using directional arrows.", "reward_role": "Guaranteed low-stress reward source for new garages." }
+  ],
+  "platforms": [
+    {
+      "name": "Coolmath Games",
+      "edition": "Expanded Edition (Updated Dec 14, 2026)",
+      "cars_system": "Classic shop + minute chests & Level 5 card merges",
+      "minigames": "Yes (4 daily minigames)",
+      "save_sync": "Browser storage (mobile shortcut supported)",
+      "best_for": "Unlocking extra card vehicles and earning free coins via minigames",
+      "rating": "4.7 / 5 (316,922 votes)",
+      "url": "https://www.coolmathgames.com/0-drift-boss"
+    },
+    {
+      "name": "CrazyGames",
+      "edition": "Expanded Edition (Web + App)",
+      "cars_system": "Classic shop + upgrades & bonus rewards",
+      "minigames": "Yes (4 daily minigames on right sidebar)",
+      "save_sync": "Cloud save when logged into CrazyGames account",
+      "best_for": "Cross-device cloud progress sync and CrazyGames mobile app",
+      "rating": "9.1 / 10 (265,971 votes)",
+      "url": "https://www.crazygames.com/game/drift-boss"
+    },
+    {
+      "name": "Poki",
+      "edition": "Classic 8-Car Edition (Released Dec 2024)",
+      "cars_system": "8 classic coin-unlock vehicles only",
+      "minigames": "No",
+      "save_sync": "Local browser storage",
+      "best_for": "Fast zero-clutter desktop & mobile browser sessions",
+      "rating": "4.5 / 5 (44,589 votes)",
+      "url": "https://poki.com/en/g/drift-boss"
+    },
+    {
+      "name": "Math Playground",
+      "edition": "Classic v3 Edition",
+      "cars_system": "8 classic coin-unlock vehicles (0–500 coins)",
+      "minigames": "No",
+      "save_sync": "Local browser storage",
+      "best_for": "School-friendly classic rules and baseline speed/grip reference",
+      "rating": "Widely used classroom host",
+      "url": "https://www.mathplayground.com/drift-boss-v3/index.html"
+    }
+  ],
+  "track_patterns": [
+    { "id": 0, "code": "FlatLine", "unlock_diff": 0, "width": "Full", "hazard": "Standard 2–3 tile straightaway", "strategy": "Re-center the car along the middle stripe before the next corner." },
+    { "id": 1, "code": "ZigZag", "unlock_diff": 1, "width": "Full", "hazard": "Rapid alternating 90-degree turns", "strategy": "Use crisp rhythmic taps instead of long holds; anticipate the turn half a car length early." },
+    { "id": 2, "code": "SmallBumpLine", "unlock_diff": 2, "width": "Full", "hazard": "Low speed-bump crests that briefly lift traction", "strategy": "Line up straight before hitting the crest so you do not land sideways." },
+    { "id": 3, "code": "SmallValleyLine", "unlock_diff": 3, "width": "Full", "hazard": "Shallow dips that subtly shift tempo", "strategy": "Avoid over-correcting inside the dip; wait for flat asphalt before sharp turns." },
+    { "id": 4, "code": "HalfLine", "unlock_diff": 4, "width": "Narrow (50%)", "hazard": "3–5 consecutive narrow bridge tiles", "strategy": "Enter dead-center and use feather-light micro-taps to stay off both edges." },
+    { "id": 5, "code": "ValleyBumpLine", "unlock_diff": 5, "width": "Full", "hazard": "Combined dip-into-bump elevation changes", "strategy": "Look two tiles ahead and commit to the exit direction before the second crest." },
+    { "id": 6, "code": "SplitBumpLine", "unlock_diff": 6, "width": "Dual Narrow", "hazard": "Two parallel elevated lanes with a center gap", "strategy": "Pick one lane early and hold straight; never switch lanes mid-bump." },
+    { "id": 7, "code": "Ramp", "unlock_diff": 7, "width": "Full + Gap", "hazard": "Launch ramp over void onto a landing pad", "strategy": "You can steer mid-air after launch; align the nose with the landing direction before touchdown." },
+    { "id": 8, "code": "SplitLine", "unlock_diff": 8, "width": "Dual Narrow", "hazard": "5-tile parallel narrow split with a corner at the end", "strategy": "Take the inner lane relative to the upcoming exit turn to give yourself extra braking room." },
+    { "id": 9, "code": "HalfZigZag", "unlock_diff": 9, "width": "Narrow (50%)", "hazard": "Tight alternating turns on half-width tiles", "strategy": "Highest-risk pattern in the game; keep eyes two corners ahead and let Fire Truck grip (0.055) prevent slide-outs." }
+  ],
+  "speed_scaling": {
+    "start_factor": 1.4,
+    "step_per_difficulty": 0.05,
+    "segments_per_step": 3,
+    "max_factor": 2.0,
+    "cap_difficulty": 12,
+    "score_per_sec_base": 10,
+    "score_per_sec_double": 20
+  },
+  "hub_faq": [
+    {
+      "q": "Are there any Drift Boss promo codes?",
+      "a": "No. Original Drift Boss by MarketJS has no promo code box or redeem menu on Poki, CrazyGames, Coolmath Games, or Math Playground. Guides advertising active drift codes usually refer to Roblox Simple Drift or Drift Legends instead."
+    },
+    {
+      "q": "Which car is the best in Drift Boss?",
+      "a": "In the classic 8-car shop, the Fire Truck (500 coins) is the best overall vehicle because it has the highest tire friction value at 0.055 (+57.1% over the starter car) while keeping the exact same 30 base speed as every smaller car."
+    },
+    {
+      "q": "Is there an end or final level in Drift Boss?",
+      "a": "No. Drift Boss is an endless procedural game with 10 cycling track patterns and no finish line. Speed stops increasing once difficulty reaches level 12 (2.0x physics factor), after which survival is purely about endurance and corner rhythm."
+    },
+    {
+      "q": "Why do Coolmath Games and CrazyGames have cards and minigames while Poki does not?",
+      "a": "Portals host different builds. Coolmath Games and CrazyGames run the expanded edition featuring 4 daily minigames and Level 5 card unlocks, whereas Poki and Math Playground v3 run the streamlined classic 8-car edition."
+    },
+    {
+      "q": "Does Drift Boss have a 2-player or multiplayer mode?",
+      "a": "No. Drift Boss is strictly a single-player high-score game. Friends typically compete locally by taking turns on the same browser or comparing screenshots."
+    },
+    {
+      "q": "What is the official Drift Boss world record?",
+      "a": "There is no official global leaderboard hosted by MarketJS. Community endurance benchmarks documented on YouTube reach past 63,257 points in full recorded runs, while glitched runs are tracked separately from clean attempts."
+    }
+  ]
+}

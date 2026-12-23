@@ -1,0 +1,489 @@
+/* Drift Boss Hub Homepage — Edge-to-Edge Asphalt x Sunset Layout */
+body.drift-boss-hub main.db-hub-main {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 2rem;
+}
+
+/* Full-Bleed Asphalt & Sunset Split Hero (breaks out of boxed-hero template) */
+body.drift-boss-hub .db-hero-band {
+  background:
+    linear-gradient(118deg, #12161e 0%, #171e2b 54%, #5e2a0c 78%, #d9691e 100%);
+  color: #f8fafc;
+  position: relative;
+  border-bottom: 5px solid #12161e;
+  padding: 1.75rem 1.25rem 3.25rem;
+}
+
+body.drift-boss-hub .db-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+body.drift-boss-hub .db-hero-copy {
+  min-width: 0;
+}
+
+body.drift-boss-hub .db-hero-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+
+body.drift-boss-hub .db-hero-tag {
+  background: #f28d35;
+  color: #12161e;
+  font-weight: 800;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+body.drift-boss-hub .db-hero-status {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+body.drift-boss-hub .db-hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  margin: 0 0 0.5rem;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+body.drift-boss-hub .db-hero-lead {
+  color: #e2e8f0;
+  font-size: 1.02rem;
+  margin: 0 0 1rem;
+  max-width: 58ch;
+}
+
+/* First-Screen Live Data Preview Strip inside Hero */
+body.drift-boss-hub .db-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1.1rem;
+}
+
+body.drift-boss-hub .db-stat-box {
+  background: rgba(18, 22, 30, 0.78);
+  border: 1.5px solid rgba(242, 141, 53, 0.6);
+  border-radius: 7px;
+  padding: 0.65rem 0.75rem;
+  min-width: 0;
+}
+
+body.drift-boss-hub .db-stat-box .k {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #cbd5e1;
+}
+
+body.drift-boss-hub .db-stat-box .v {
+  display: block;
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: #fde68a;
+  margin-top: 0.1rem;
+}
+
+body.drift-boss-hub .db-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+body.drift-boss-hub .db-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 6px;
+  background: #f28d35;
+  color: #12161e;
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 2px solid #ffd8a8;
+}
+
+body.drift-boss-hub .db-hero-cta:hover {
+  background: #ffaa55;
+  color: #12161e;
+}
+
+body.drift-boss-hub .db-hero-cta-alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  border-radius: 6px;
+  background: rgba(18, 22, 30, 0.75);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 2px solid #94a3b8;
+}
+
+body.drift-boss-hub .db-hero-cta-alt:hover {
+  background: #273142;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+body.drift-boss-hub .db-hero-visual {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #fde68a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  background: #f28d35;
+}
+
+body.drift-boss-hub .db-hero-visual img {
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+  object-fit: cover;
+  display: block;
+}
+
+body.drift-boss-hub .db-hero-caption {
+  background: rgba(18, 22, 30, 0.9);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Signature Overlapping 8-Car Garage Strip */
+body.drift-boss-hub .db-garage-band {
+  max-width: 1200px;
+  margin: -2rem auto 1.75rem;
+  padding: 0 1.25rem;
+  position: relative;
+  z-index: 5;
+}
+
+body.drift-boss-hub .db-garage-shell {
+  background: #ffffff;
+  border: 2px solid #12161e;
+  border-radius: 10px;
+  padding: 0.9rem 1rem 1rem;
+  box-shadow: 0 10px 26px rgba(18, 22, 30, 0.14);
+}
+
+body.drift-boss-hub .db-garage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+body.drift-boss-hub .db-garage-title {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  color: #12161e;
+  margin: 0;
+}
+
+body.drift-boss-hub .db-garage-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0b5a8a;
+  text-decoration: none;
+}
+
+body.drift-boss-hub .db-garage-link:hover {
+  text-decoration: underline;
+}
+
+body.drift-boss-hub .db-garage-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+body.drift-boss-hub .db-car-chip {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #14181f;
+  background: #faf7f0;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  min-width: 0;
+}
+
+body.drift-boss-hub .db-car-chip:hover {
+  transform: translateY(-2px);
+  border-color: #d95d16;
+}
+
+body.drift-boss-hub .db-car-chip.is-best {
+  border: 2px solid #d95d16;
+  background: #fff5e8;
+}
+
+body.drift-boss-hub .db-car-chip img {
+  width: 100%;
+  aspect-ratio: 300 / 224;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+body.drift-boss-hub .db-car-chip-meta {
+  padding: 0.35rem 0.45rem 0.45rem;
+  min-width: 0;
+}
+
+body.drift-boss-hub .db-car-chip-name {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #12161e;
+  overflow-wrap: anywhere;
+}
+
+body.drift-boss-hub .db-car-chip-stat {
+  display: block;
+  font-size: 0.72rem;
+  color: #4b5563;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hub Content Wrapper */
+body.drift-boss-hub .db-section {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  padding: 0 1.25rem;
+}
+
+/* Asymmetric Featured + Compact Task Entry Grid (8 Entries total) */
+body.drift-boss-hub .db-entries-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+body.drift-boss-hub .db-entries-compact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+body.drift-boss-hub .db-entry-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: #ffffff;
+  border: 2px solid #12161e;
+  border-radius: 9px;
+  padding: 1rem 1.05rem;
+  text-decoration: none;
+  color: #14181f;
+  min-width: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.drift-boss-hub .db-entry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 #d95d16;
+  border-color: #d95d16;
+}
+
+body.drift-boss-hub .db-entry-card.is-featured {
+  background: linear-gradient(135deg, #ffffff 0%, #fff6ea 100%);
+  border-left: 7px solid #d95d16;
+}
+
+body.drift-boss-hub .db-entry-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  border: 2px solid #12161e;
+  background: #182234;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+body.drift-boss-hub .db-entry-icon.is-photo {
+  padding: 0;
+  background: #f28d35;
+}
+
+body.drift-boss-hub .db-entry-icon img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+body.drift-boss-hub .db-entry-icon.is-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.drift-boss-hub .db-entry-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.drift-boss-hub .db-entry-title {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #12161e;
+  margin-bottom: 0.25rem;
+}
+
+body.drift-boss-hub .db-entry-blurb {
+  display: block;
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* Latest Updates List */
+body.drift-boss-hub .db-updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+body.drift-boss-hub .db-updates-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.85rem;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 0.7rem 0.95rem;
+}
+
+body.drift-boss-hub .db-update-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9a3e09;
+  white-space: nowrap;
+}
+
+/* Mobile Responsive Adjustments (390px zero overflow) */
+@media (max-width: 960px) {
+  body.drift-boss-hub .db-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  body.drift-boss-hub .db-garage-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.drift-boss-hub .db-entries-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body.drift-boss-hub .db-hero-band {
+    padding: 0.9rem 0.9rem 1.8rem;
+  }
+
+  body.drift-boss-hub .db-hero-copy h1 {
+    font-size: 2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  body.drift-boss-hub .db-hero-lead {
+    font-size: 0.92rem;
+    margin-bottom: 0.7rem;
+  }
+
+  body.drift-boss-hub .db-hero-visual img {
+    max-height: 155px;
+  }
+
+  body.drift-boss-hub .db-stat-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  body.drift-boss-hub .db-stat-box {
+    padding: 0.45rem 0.45rem;
+  }
+
+  body.drift-boss-hub .db-stat-box .v {
+    font-size: 1.05rem;
+  }
+
+  body.drift-boss-hub .db-garage-band {
+    margin: -1.2rem auto 1.25rem;
+    padding: 0 0.9rem;
+  }
+
+  body.drift-boss-hub .db-section {
+    padding: 0 0.9rem;
+  }
+
+  body.drift-boss-hub .db-garage-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  body.drift-boss-hub .db-entries-featured {
+    grid-template-columns: 1fr;
+  }
+
+  body.drift-boss-hub .db-entries-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  body.drift-boss-hub .db-entries-compact .db-entry-card {
+    flex-direction: column;
+    padding: 0.8rem;
+    gap: 0.55rem;
+  }
+}

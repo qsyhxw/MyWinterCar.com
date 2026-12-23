@@ -1,0 +1,965 @@
+/* Drift Boss Guide Hub — Custom Arcade Asphalt & Sunset Theme */
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/assets/fonts/barlow-condensed-800-italic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+body.drift-boss-theme {
+  /* Core design tokens mapped to guide-article-layout.css */
+  --paper: #faf7f0;
+  --surface: #ffffff;
+  --surface-alt: #f3ede0;
+  --ink: #14181f;
+  --muted: #4b5563;
+  --line: #d6ccba;
+  --pale: #ede5d4;
+
+  /* Drift Boss arcade palette (extracted from live 3D game captures) */
+  --asphalt: #12161e;
+  --asphalt-elev: #1c222e;
+  --asphalt-line: #2e3748;
+  --sunset: #d95d16;
+  --sunset-bright: #f28d35;
+  --sunset-soft: #fff1e3;
+  --track-lime: #a5d455;
+  --track-lime-deep: #3d6b14;
+  --arcade-cyan: #0077b6;
+  --arcade-cyan-bright: #0ea5e9;
+  --coin-gold: #c98a00;
+  --coin-gold-bg: #fef3c7;
+
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.65;
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* Zero-specificity base link rule so nav, buttons, cards, and footer keep text-decoration: none */
+:where(body.drift-boss-theme) a {
+  color: #0b5a8a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(body.drift-boss-theme) a:hover {
+  color: #9a3e09;
+}
+
+:where(body.drift-boss-theme) a:focus-visible,
+body.drift-boss-theme button:focus-visible,
+body.drift-boss-theme input:focus-visible,
+body.drift-boss-theme select:focus-visible {
+  outline: 3px solid var(--sunset-bright);
+  outline-offset: 2px;
+}
+
+body.drift-boss-theme .skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--asphalt);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  z-index: 2000;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+body.drift-boss-theme .skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Sticky Arcade Asphalt Header with Racing Hazard Stripe */
+body.drift-boss-theme .db-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--asphalt);
+  color: #f8fafc;
+  border-bottom: 4px solid var(--sunset-bright);
+  box-shadow: 0 4px 16px rgba(18, 22, 30, 0.25);
+}
+
+body.drift-boss-theme .db-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+body.drift-boss-theme .db-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+body.drift-boss-theme .db-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--sunset-bright), #e65c14);
+  border: 2px solid #ffe4c4;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+body.drift-boss-theme .db-brand-badge img {
+  width: 28px;
+  height: 21px;
+  object-fit: cover;
+  display: block;
+}
+
+body.drift-boss-theme .db-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+body.drift-boss-theme .db-brand-title {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.4rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+body.drift-boss-theme .db-brand-sub {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.drift-boss-theme .db-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+body.drift-boss-theme .db-nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.drift-boss-theme .db-nav a:hover {
+  background: var(--asphalt-elev);
+  color: #ffffff;
+}
+
+body.drift-boss-theme .db-nav a[aria-current="page"] {
+  background: var(--sunset-bright);
+  color: var(--asphalt);
+  font-weight: 800;
+}
+
+body.drift-boss-theme .db-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 6px;
+  border: 2px solid #94a3b8;
+  background: var(--asphalt-elev);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Guide Main Container */
+body.drift-boss-theme.drift-boss-guide main.db-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3.5rem;
+}
+
+body.drift-boss-theme .db-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 0.85rem;
+}
+
+body.drift-boss-theme .db-breadcrumb a {
+  color: #0b5a8a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.drift-boss-theme .db-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Arcade Display Headings */
+body.drift-boss-theme h1 {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.05;
+  color: var(--asphalt);
+  margin: 0 0 0.55rem;
+}
+
+body.drift-boss-theme .db-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+  font-weight: 500;
+}
+
+body.drift-boss-theme .db-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body.drift-boss-theme .db-pill-dark {
+  background: var(--asphalt);
+  color: #fde68a;
+}
+
+body.drift-boss-theme .db-pill-lime {
+  background: #e5f5c6;
+  color: #254708;
+  border: 1px solid #96c542;
+}
+
+body.drift-boss-theme .db-pill-gold {
+  background: var(--coin-gold-bg);
+  color: #78350f;
+  border: 1px solid #d97706;
+}
+
+body.drift-boss-theme h2 {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.15;
+  color: var(--asphalt);
+  margin: 2.25rem 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--asphalt);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+body.drift-boss-theme h2::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 1.05em;
+  background: var(--sunset-bright);
+  transform: skewX(-14deg);
+  flex-shrink: 0;
+}
+
+body.drift-boss-theme h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--asphalt);
+  margin: 1.35rem 0 0.5rem;
+}
+
+/* First-Screen Direct Answer Callout */
+body.drift-boss-theme .db-answer {
+  background: var(--surface);
+  border: 2px solid var(--asphalt);
+  border-left: 7px solid var(--sunset);
+  border-radius: 8px;
+  padding: 1.15rem 1.3rem;
+  margin: 0 0 1.35rem;
+  box-shadow: 5px 5px 0 rgba(18, 22, 30, 0.1);
+}
+
+body.drift-boss-theme .db-answer-label,
+body.drift-boss-theme h2.db-answer-heading {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  color: #9a3e09;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  display: block;
+}
+
+body.drift-boss-theme h2.db-answer-heading::before {
+  display: none;
+}
+
+body.drift-boss-theme .db-answer p {
+  margin: 0 0 0.55rem;
+  max-width: 78ch;
+}
+
+body.drift-boss-theme .db-answer p:last-child {
+  margin-bottom: 0;
+}
+
+body.drift-boss-theme .db-answer ol,
+body.drift-boss-theme .db-answer ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.35rem;
+}
+
+body.drift-boss-theme .db-answer li {
+  margin-bottom: 0.35rem;
+}
+
+/* Compact Horizontal TOC Strip */
+body.drift-boss-theme .db-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.6rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+body.drift-boss-theme .db-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid #94a3b8;
+  color: var(--asphalt);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+body.drift-boss-theme .db-toc a:hover {
+  background: var(--asphalt);
+  color: #ffffff;
+  border-color: var(--asphalt);
+}
+
+/* Prose readability constraint */
+body.drift-boss-theme .db-prose p,
+body.drift-boss-theme .db-prose li {
+  max-width: 74ch;
+}
+
+/* Interactive Controls & Filter Bar */
+body.drift-boss-theme .db-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  background: var(--surface);
+  border: 2px solid var(--asphalt);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0 0 1rem;
+}
+
+body.drift-boss-theme .db-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+body.drift-boss-theme .db-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--asphalt);
+}
+
+body.drift-boss-theme .db-field input,
+body.drift-boss-theme .db-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+}
+
+body.drift-boss-theme .db-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: 6px;
+  border: 2px solid var(--asphalt);
+  background: var(--asphalt);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body.drift-boss-theme .db-btn:hover {
+  background: var(--sunset);
+  border-color: var(--sunset);
+  color: #ffffff;
+}
+
+body.drift-boss-theme .db-btn-secondary {
+  background: var(--surface);
+  color: var(--asphalt);
+}
+
+body.drift-boss-theme .db-btn-secondary:hover {
+  background: var(--surface-alt);
+  color: var(--asphalt);
+  border-color: var(--asphalt);
+}
+
+body.drift-boss-theme .db-count-bar {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 0.65rem;
+}
+
+/* Full-width Responsive Data Tables */
+body.drift-boss-theme .db-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid var(--asphalt);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 0 0 1.5rem;
+}
+
+body.drift-boss-theme table.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+body.drift-boss-theme table.db-table thead th {
+  background: var(--asphalt);
+  color: #f8fafc;
+  text-align: left;
+  font-weight: 700;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 3px solid var(--sunset-bright);
+  white-space: nowrap;
+}
+
+body.drift-boss-theme table.db-table tbody td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+body.drift-boss-theme table.db-table tbody tr:nth-child(even) {
+  background: #fcfaf5;
+}
+
+body.drift-boss-theme table.db-table tbody tr.is-highlighted {
+  background: #fff3d6;
+  outline: 2px solid var(--sunset);
+}
+
+body.drift-boss-theme .db-entity-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 195px;
+}
+
+body.drift-boss-theme .db-thumb-slot {
+  width: 66px;
+  height: 50px;
+  border-radius: 6px;
+  border: 2px solid var(--asphalt);
+  background: #f28d35;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.drift-boss-theme .db-thumb-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body.drift-boss-theme .db-icon-slot {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 2px solid var(--asphalt);
+  background: #182234;
+  padding: 4px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.drift-boss-theme .db-icon-slot img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+body.drift-boss-theme .db-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.drift-boss-theme .db-grip-bar {
+  display: inline-block;
+  width: 72px;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+}
+
+body.drift-boss-theme .db-grip-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sunset-bright), #c2410c);
+}
+
+/* Interactive Calculators */
+body.drift-boss-theme .db-calc-panel {
+  background: var(--surface);
+  border: 2px solid var(--asphalt);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1rem 0 1.75rem;
+  box-shadow: 5px 5px 0 rgba(18, 22, 30, 0.08);
+}
+
+body.drift-boss-theme .db-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+body.drift-boss-theme .db-calc-out {
+  background: var(--asphalt);
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  border-left: 5px solid var(--track-lime);
+}
+
+body.drift-boss-theme .db-calc-out strong {
+  color: #fde68a;
+}
+
+body.drift-boss-theme .db-calc-out p {
+  margin: 0.3rem 0;
+  max-width: none;
+}
+
+/* Gameplay Figures & Screenshots */
+body.drift-boss-theme figure.db-figure {
+  margin: 1.25rem 0 1.6rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 2px solid var(--asphalt);
+  border-radius: 8px;
+  text-align: center;
+}
+
+body.drift-boss-theme figure.db-figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(62vh, 520px);
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+body.drift-boss-theme figure.db-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* Cards Grid for Combos / Tips / Profiles */
+body.drift-boss-theme .db-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.6rem;
+}
+
+body.drift-boss-theme .db-card {
+  background: var(--surface);
+  border: 2px solid var(--asphalt);
+  border-radius: 8px;
+  padding: 1.05rem 1.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.drift-boss-theme .db-card h3 {
+  margin-top: 0;
+}
+
+/* Related Tasks Strip */
+body.drift-boss-theme .db-related {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--line);
+}
+
+body.drift-boss-theme .db-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+body.drift-boss-theme .db-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--asphalt);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+body.drift-boss-theme .db-related-card:hover {
+  background: var(--sunset-soft);
+  border-color: var(--sunset);
+}
+
+body.drift-boss-theme .db-related-card strong {
+  color: var(--asphalt);
+  font-size: 0.98rem;
+}
+
+body.drift-boss-theme .db-related-card span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* FAQ Accordion / List */
+body.drift-boss-theme .db-faq-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+body.drift-boss-theme .db-faq-item {
+  background: var(--surface);
+  border: 1.5px solid #94a3b8;
+  border-left: 5px solid var(--asphalt);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+
+body.drift-boss-theme .db-faq-item summary {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--asphalt);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+body.drift-boss-theme .db-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+body.drift-boss-theme .db-faq-item summary::after {
+  content: '+';
+  font-weight: 800;
+  color: var(--sunset);
+  flex-shrink: 0;
+}
+
+body.drift-boss-theme .db-faq-item[open] summary::after {
+  content: '-';
+}
+
+body.drift-boss-theme .db-faq-item p {
+  margin: 0.5rem 0 0;
+  color: #27303f;
+  max-width: 78ch;
+}
+
+/* Hub-Specific Footer (matches register_page.py & 02 §5.2 class contract) */
+body.drift-boss-theme footer.site-footer {
+  background: var(--asphalt);
+  color: #e2e8f0;
+  border-top: 4px solid var(--sunset-bright);
+  padding: 2.5rem 1.25rem 1.75rem;
+  margin-top: 3rem;
+}
+
+body.drift-boss-theme footer.site-footer .footer-grid {
+  max-width: 1200px;
+  margin: 0 auto 1.75rem;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr));
+  gap: 1.75rem;
+}
+
+body.drift-boss-theme footer.site-footer .footer-brand-name {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 0.45rem;
+}
+
+body.drift-boss-theme footer.site-footer .footer-brand p {
+  margin: 0 0 0.55rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+body.drift-boss-theme footer.site-footer .footer-col h2 {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: normal;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fde68a;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  border: 0;
+  display: block;
+}
+
+body.drift-boss-theme footer.site-footer .footer-col h2::before {
+  display: none;
+}
+
+body.drift-boss-theme footer.site-footer .footer-col a {
+  display: block;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.28rem 0;
+}
+
+body.drift-boss-theme footer.site-footer .footer-col a:hover {
+  color: var(--sunset-bright);
+  text-decoration: underline;
+}
+
+body.drift-boss-theme footer.site-footer .footer-version {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 0.5rem;
+}
+
+body.drift-boss-theme footer.site-footer .footer-info {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--asphalt-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+body.drift-boss-theme footer.site-footer .footer-info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+
+body.drift-boss-theme footer.site-footer .footer-info a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.drift-boss-theme footer.site-footer .footer-info a:hover {
+  color: var(--sunset-bright);
+}
+
+/* Mobile-first Responsive Breakpoints */
+@media (max-width: 900px) {
+  body.drift-boss-theme .db-menu-btn {
+    display: inline-flex;
+  }
+
+  body.drift-boss-theme .db-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--asphalt);
+    border-bottom: 3px solid var(--sunset-bright);
+    padding: 0.75rem 1.25rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  body.drift-boss-theme .db-nav.is-open {
+    display: flex;
+  }
+
+  body.drift-boss-theme .db-nav a {
+    padding: 0.7rem 0.9rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  body.drift-boss-theme .db-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  body.drift-boss-theme footer.site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  body.drift-boss-theme .db-controls {
+    grid-template-columns: 1fr;
+    padding: 0.75rem;
+    gap: 0.55rem;
+  }
+
+  body.drift-boss-theme.drift-boss-guide main.db-main {
+    padding: 0.85rem 0.9rem 2.25rem;
+  }
+
+  body.drift-boss-theme .db-breadcrumb {
+    margin-bottom: 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  body.drift-boss-theme h1 {
+    font-size: 1.85rem;
+    margin-bottom: 0.35rem;
+  }
+
+  body.drift-boss-theme .db-meta-line {
+    margin-bottom: 0.75rem;
+    font-size: 0.82rem;
+    gap: 0.35rem 0.6rem;
+  }
+
+  body.drift-boss-theme .db-answer {
+    padding: 0.7rem 0.85rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  body.drift-boss-theme .db-answer li {
+    margin-bottom: 0.2rem;
+  }
+
+  body.drift-boss-theme .db-toc {
+    padding: 0.5rem 0.6rem;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  body.drift-boss-theme .db-toc a {
+    min-height: 32px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.82rem;
+  }
+
+  body.drift-boss-theme h2 {
+    margin-top: 1.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  body.drift-boss-theme .db-header-inner {
+    padding: 0.55rem 0.9rem;
+  }
+}
