@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Hardpack Rally Guide &amp; Wiki: Cars, Fixes, Co-Driver</title>
+  <meta name="description" content="Hardpack Rally hub (v2026.12.21): all 4 cars (96 liveries), 7 stutter and wheel fixes, PC/Mac/Deck matrix, and Co-Driver.">
+  <link rel="canonical" href="https://mywintercar.com/hardpack-rally/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hardpack Rally Guide &amp; Wiki: Cars, Fixes, Co-Driver">
+  <meta property="og:description" content="Hardpack Rally hub (v2026.12.21): all 4 cars (96 liveries), 7 stutter and wheel fixes, PC/Mac/Deck matrix, and Co-Driver.">
+  <meta property="og:url" content="https://mywintercar.com/hardpack-rally/">
+  <meta property="og:image" content="https://mywintercar.com/assets/hardpack-rally/promo/hero-dusk.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/hardpack-rally/theme.css?v=736680792d"> <link rel="stylesheet" href="/assets/hardpack-rally/hub.css?v=77d1040568">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0QRC4NKKP"></script>
+  <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-G0QRC4NKKP');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Hardpack Rally on Android, iOS, PS5, or Nintendo Switch?","acceptedAnswer":{"@type":"Answer","text":"No. Hardpack Rally is only available on Steam for Windows, Mac (macOS 13+), and Steam Deck (native Linux). There is no official Android APK, mobile game app, or console version; phones and tablets only connect over Wi-Fi as a browser-based Phone Co-Driver."}},{"@type":"Question","name":"How do you unlock all 4 cars in Hardpack Rally?","acceptedAnswer":{"@type":"Answer","text":"In Career mode, clear 12 stages in your current car to pull the tarp off the next one: Dimmer 1990cc unlocks Montara 92, Montara 92 unlocks Atlas Raid, and Atlas Raid unlocks Hayai Turbo. Since v2026.12.21, finishing a stage once clears it, and all 4 cars are unlocked from the start in Endless Road, Single Stage, and Steam Workshop."}},{"@type":"Question","name":"How do you fix Windows stuttering after the December 2026 update?","acceptedAnswer":{"@type":"Answer","text":"Open OPTIONS > DISPLAY > DRAWING, switch from SEPARATE THREAD to MAIN THREAD, and restart the game. You can also add --render-thread safe in Steam Launch Options under Properties > General."}},{"@type":"Question","name":"Why does steering feel different after Patch v2026.12.21?","acceptedAnswer":{"@type":"Answer","text":"Patch v2026.12.21 added CENTER SMOOTHING under OPTIONS > DRIVING and enabled it at MEDIUM by default for controllers and keyboards. Set CENTER SMOOTHING to OFF to bring back the sharper pre-update response, or test LOW."}},{"@type":"Question","name":"Does Hardpack Rally use AI voices or AI-generated content?","acceptedAnswer":{"@type":"Answer","text":"Early demo builds used temporary AI placeholder voice callouts, but the Early Access release replaced the default pace notes with human voice actor Bob Baker and removed the Steam AI disclosure. The older voice remains selectable under OPTIONS > CALLOUTS."}},{"@type":"Question","name":"Does Hardpack Rally have a free demo and how much is the full game?","acceptedAnswer":{"@type":"Answer","text":"Yes, the free Steam demo (AppID 5499620) lets you try two career stages in each of the 4 cars, one ranked World Rally stage (Koivula Road), plus Endless Road and Single Stage in the Dimmer. The full Early Access game is $24.99 USD with a 20% launch discount ($19.99) running until December 30, 2026."}}]}</script>
+</head>
+<body class="hardpack-rally-theme hardpack-rally-hub" data-format="hub">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="hr-header">
+    <div class="hr-header-inner">
+      <a class="hr-brand" href="/hardpack-rally/">
+        <span class="hr-brand-badge" aria-hidden="true"><img src="/assets/hardpack-rally/cars/car-dimmer.webp" alt="" width="640" height="360" loading="eager" decoding="async"></span>
+        <span class="hr-brand-text">
+          <span class="hr-brand-title">Hardpack Rally</span>
+          <span class="hr-brand-sub">Roadbook &amp; Patch Hub</span>
+        </span>
+      </a>
+      <button type="button" class="hr-menu-btn" data-hr-menu-btn aria-expanded="false" aria-controls="hr-primary-nav">Menu</button>
+      <nav id="hr-primary-nav" class="hr-nav" data-hr-nav aria-label="Hardpack Rally navigation">
+        <a href="/hardpack-rally/" aria-current="page">Overview</a><a href="/hardpack-rally/cars-and-career/">Cars &amp; Career</a><a href="/hardpack-rally/controls-and-fixes/">Controls &amp; Fixes</a><a href="/hardpack-rally/platforms-and-demo/">Platforms &amp; Demo</a><a href="/hardpack-rally/multiplayer-and-codriver/">Co-Driver &amp; Online</a><a href="/hardpack-rally/stage-studio-and-workshop/">Stage Studio &amp; Mods</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="hr-hub-main">
+    <section class="hr-hero">
+      <img src="/assets/hardpack-rally/promo/hero-dusk.webp" alt="Ivory Dimmer 1990cc drifting along a dusk pine gravel road in Hardpack Rally" width="1280" height="800" class="hr-hero-bg" loading="eager" decoding="async">
+      <div class="hr-hero-inner">
+        <div>
+          <div class="hr-hero-kicker">
+            <span class="hr-hero-tag">Unofficial Guide Hub</span>
+            <span class="hr-hero-status">Steam EA · v2026.12.21 · Updated 2026-12-24</span>
+          </div>
+          <h1>Hardpack Rally Guide &amp; Wiki</h1>
+          <p class="hr-hero-lead">Direct answers for Hardpack Rally on Windows, Mac, and Steam Deck: compare all 4 career cars (96 liveries), fix December 2026 Windows stuttering and steering feel, and set up Phone Co-Driver or Stage Studio maps.</p>
+          <div class="hr-hero-actions">
+            <a class="hr-btn hr-btn-gold" href="/hardpack-rally/cars-and-career/">Compare All 4 Cars</a>
+            <a class="hr-btn hr-btn-pine" href="/hardpack-rally/controls-and-fixes/">Fix Stutter &amp; Steering</a>
+            <a class="hr-btn hr-btn-ghost" href="https://store.steampowered.com/app/5337420/Hardpack_Rally/" target="_blank" rel="noopener noreferrer">Steam Store Page</a>
+          </div>
+        </div>
+        <aside class="hr-dispatch" aria-label="Patch v2026.12.21 quick facts">
+          <p class="hr-dispatch-title">Stage Dispatch · v2026.12.21</p>
+          <ul class="hr-dispatch-list">
+            <li><span class="hr-dispatch-k">Career Scope</span><span class="hr-dispatch-v">121 Stages / 28 Rallies</span></li>
+            <li><span class="hr-dispatch-k">Car Unlocks</span><span class="hr-dispatch-v">12 Stages Per Car (1 Finish)</span></li>
+            <li><span class="hr-dispatch-k">Stutter Fix</span><span class="hr-dispatch-v">MAIN THREAD / --render-thread safe</span></li>
+            <li><span class="hr-dispatch-k">Steering Feel</span><span class="hr-dispatch-v">CENTER SMOOTHING: OFF / LOW</span></li>
+            <li><span class="hr-dispatch-k">Launch Price</span><span class="hr-dispatch-v">$19.99 (-20% to Dec 30)</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <div class="hr-checkered" aria-hidden="true"></div>
+
+    <div class="hr-container">
+      <section class="hr-garage-strip" aria-label="All 4 Hardpack Rally cars" data-hub-entries>
+        <div class="hr-garage-grid">
+          <a class="hr-car-tile" href="/hardpack-rally/cars-and-career/?car=dimmer#profile-dimmer">
+            <div class="hr-car-tile-img"><img src="/assets/hardpack-rally/cars/car-dimmer.webp" alt="Dimmer 1990cc studio model in Hardpack Rally" width="640" height="360" loading="eager" decoding="async"></div>
+            <div class="hr-car-tile-body">
+              <div class="hr-car-tile-top"><span>CH 01</span><span>RWD</span></div>
+              <strong class="hr-car-tile-name">Dimmer 1990cc</strong>
+              <span class="hr-car-tile-meta">Starter Car · 24 liveries</span>
+            </div>
+          </a>
+          <a class="hr-car-tile" href="/hardpack-rally/cars-and-career/?car=montara#profile-montara">
+            <div class="hr-car-tile-img"><img src="/assets/hardpack-rally/cars/car-montara.webp" alt="Montara 92 studio model in Hardpack Rally" width="640" height="360" loading="eager" decoding="async"></div>
+            <div class="hr-car-tile-body">
+              <div class="hr-car-tile-top"><span>CH 02</span><span>AWD</span></div>
+              <strong class="hr-car-tile-name">Montara 92</strong>
+              <span class="hr-car-tile-meta">Clear 12 Stages · 24 liveries</span>
+            </div>
+          </a>
+          <a class="hr-car-tile" href="/hardpack-rally/cars-and-career/?car=atlas#profile-atlas">
+            <div class="hr-car-tile-img"><img src="/assets/hardpack-rally/cars/car-atlas.webp" alt="Atlas Raid studio model in Hardpack Rally" width="640" height="360" loading="eager" decoding="async"></div>
+            <div class="hr-car-tile-body">
+              <div class="hr-car-tile-top"><span>CH 03</span><span>AWD</span></div>
+              <strong class="hr-car-tile-name">Atlas Raid</strong>
+              <span class="hr-car-tile-meta">Clear 12 Stages · 24 liveries</span>
+            </div>
+          </a>
+          <a class="hr-car-tile" href="/hardpack-rally/cars-and-career/?car=hayai#profile-hayai">
+            <div class="hr-car-tile-img"><img src="/assets/hardpack-rally/cars/car-hayai.webp" alt="Hayai Turbo studio model in Hardpack Rally" width="640" height="360" loading="eager" decoding="async"></div>
+            <div class="hr-car-tile-body">
+              <div class="hr-car-tile-top"><span>CH 04</span><span>AWD</span></div>
+              <strong class="hr-car-tile-name">Hayai Turbo</strong>
+              <span class="hr-car-tile-meta">Clear 12 Stages · 24 liveries</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <nav class="hr-hub-jumps" aria-label="Quick section jump">
+        <a href="#roadbook-guides">All Guides</a>
+        <a href="#platform-snapshot">Platforms</a>
+        <a href="/hardpack-rally/cars-and-career/">4 Cars</a>
+        <a href="/hardpack-rally/controls-and-fixes/">Fixes</a>
+        <a href="#latest-updates">Patch Notes</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <section id="roadbook-guides" class="hr-hub-section" data-hub-entries>
+        <div class="hr-hub-head">
+          <h2>Roadbook Guides &amp; Core Tools</h2>
+          <p>4 cars, 7 verified hardware fixes, 5 platform rows, and 4 co-op modes updated for v2026.12.21.</p>
+        </div>
+        <div class="hr-entries-featured">
+          <a class="hr-entry-big" href="/hardpack-rally/cars-and-career/">
+            <div class="hr-entry-big-media"><img src="/assets/hardpack-rally/cars/car-montara.webp" alt="" width="640" height="360" loading="eager" decoding="async"></div>
+            <div class="hr-entry-big-body">
+              <span class="hr-entry-kicker">Stage 01 · Garage</span>
+              <h3>All 4 Cars &amp; Career Unlocks</h3>
+              <p>Filter all 4 cars by drivetrain, see exact 12-stage chapter unlocks, and test every car right away in Endless Road or Workshop.</p>
+            </div>
+          </a>
+          <a class="hr-entry-big" href="/hardpack-rally/controls-and-fixes/">
+            <div class="hr-entry-big-media"><img src="/assets/hardpack-rally/promo/thumb-cockpit.webp" alt="" width="640" height="360" loading="eager" decoding="async"></div>
+            <div class="hr-entry-big-body">
+              <span class="hr-entry-kicker">Stage 02 · Patch Fixes</span>
+              <h3>Controls, Wheels &amp; Stutter Fixes</h3>
+              <p>Stop Windows stuttering with MAIN THREAD or --render-thread safe, tune Center Smoothing, and bind wheels, USB handbrakes, or Proton.</p>
+            </div>
+          </a>
+        </div>
+        <div class="hr-entries-compact">
+          <a class="hr-entry-small" href="/hardpack-rally/platforms-and-demo/">
+            <div class="hr-entry-small-media"><img src="/assets/hardpack-rally/promo/thumb-snow-start.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+            <div class="hr-entry-small-body">
+              <span class="hr-entry-kicker">Stage 03 · Platforms</span>
+              <h3>Platforms, Price &amp; Free Demo</h3>
+              <p>Windows vs Mac vs Steam Deck feature limits, why there is no Android APK or console port, launch pricing, and what the free demo includes.</p>
+            </div>
+          </a>
+          <a class="hr-entry-small" href="/hardpack-rally/multiplayer-and-codriver/">
+            <div class="hr-entry-small-media"><img src="/assets/hardpack-rally/promo/thumb-mountain.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+            <div class="hr-entry-small-body">
+              <span class="hr-entry-kicker">Stage 04 · Co-Op</span>
+              <h3>Phone Co-Driver &amp; Multiplayer</h3>
+              <p>Find the Pause &gt; Play Together QR menu, adjust 4/6/8 phone pace-note calls, host Steam Online Races, and check Mac multiplayer limits.</p>
+            </div>
+          </a>
+          <a class="hr-entry-small" href="/hardpack-rally/stage-studio-and-workshop/">
+            <div class="hr-entry-small-media"><img src="/assets/hardpack-rally/promo/thumb-canyon.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+            <div class="hr-entry-small-body">
+              <span class="hr-entry-kicker">Stage 05 · Editor</span>
+              <h3>Stage Studio, Workshop &amp; World Rally</h3>
+              <p>Use LOCK THE LAND, DRAFT preview, custom photo billboards, LOAD REVERSE Workshop boards, 12-stage World Rally rounds, and Endless Road seeds.</p>
+            </div>
+          </a>
+          <a class="hr-entry-small" href="/hardpack-rally/stage-studio-and-workshop/#world-rally-endless">
+            <div class="hr-entry-small-media"><img src="/assets/hardpack-rally/promo/thumb-night.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+            <div class="hr-entry-small-body">
+              <span class="hr-entry-kicker">Stage 06 · Leaderboards</span>
+              <h3>World Rally &amp; Endless Road</h3>
+              <p>Two-week 12-stage World Rally rounds, checkpoint rules, and Endless Road 24/48/96-minute day cycles.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section id="platform-snapshot" class="hr-hub-section">
+        <div class="hr-hub-head">
+          <h2>Platform &amp; Feature Snapshot</h2>
+          <p>Check Windows, Steam Deck, Mac, mobile, and console limits before downloading.</p>
+        </div>
+        <div class="hr-table-wrap">
+          <table class="hr-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Availability</th>
+                <th>Online &amp; Split-Screen</th>
+                <th>Steering Wheel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Windows PC (10 / 11 64-bit)</strong></td>
+                <td>Available (Steam EA)</td>
+                <td>Supported (Online PvP, Split-Screen, Online &amp; Phone Co-Driver)</td>
+                <td>Native (wheels, USB handbrake, pedals, H-shifter)</td>
+              </tr>
+              <tr>
+                <td><strong>Steam Deck / Linux (64-bit)</strong></td>
+                <td>Available (Native Linux build)</td>
+                <td>Supported (Online PvP &amp; Split-Screen)</td>
+                <td>Via Proton (Windows build) for now</td>
+              </tr>
+              <tr>
+                <td><strong>Mac (Apple Silicon &amp; Intel)</strong></td>
+                <td>Available (macOS 13 Ventura+)</td>
+                <td>Not yet (Windows &amp; Steam Deck only for now)</td>
+                <td>Not listed (keyboard &amp; controller)</td>
+              </tr>
+              <tr>
+                <td><strong>Android / iOS (Mobile)</strong></td>
+                <td>No game app or APK</td>
+                <td>Same Wi-Fi QR companion for a PC host</td>
+                <td>Not applicable</td>
+              </tr>
+              <tr>
+                <td><strong>PS5 / PS4 / Xbox / Nintendo Switch</strong></td>
+                <td>Not released</td>
+                <td>Not applicable</td>
+                <td>DualSense &amp; DualShock controllers work on Steam PC</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Need full system requirements, Steam Cloud sync boundaries, or what is inside the <a href="https://store.steampowered.com/app/5499620/" target="_blank" rel="noopener noreferrer">free Steam Demo</a>? Open the <a href="/hardpack-rally/platforms-and-demo/">Platforms, Price &amp; Free Demo Guide</a>.</p>
+      </section>
+
+      <section id="latest-updates" class="hr-hub-section">
+        <div class="hr-hub-head">
+          <h2>Latest Updates (v2026.12.21)</h2>
+          <p>Synced with the December 16–21 Early Access patches from Andre Gomes.</p>
+        </div>
+        <div class="hr-updates-grid">
+          <a class="hr-update-card" href="/hardpack-rally/controls-and-fixes/">
+            <span class="hr-update-meta">2026-12-24 · v2026.12.21</span>
+            <strong class="hr-update-title">Center Smoothing &amp; Main Thread Stutter Fix</strong>
+          </a>
+          <a class="hr-update-card" href="/hardpack-rally/cars-and-career/">
+            <span class="hr-update-meta">2026-12-24 · v2026.12.21</span>
+            <strong class="hr-update-title">All 4 Career Cars &amp; One-Finish Unlock Guide</strong>
+          </a>
+          <a class="hr-update-card" href="/hardpack-rally/platforms-and-demo/">
+            <span class="hr-update-meta">2026-12-24 · v2026.12.21</span>
+            <strong class="hr-update-title">PC, Mac, Steam Deck &amp; Free Demo Matrix</strong>
+          </a>
+        </div>
+      </section>
+
+      <section class="hr-hub-section">
+        <div class="hr-hub-head">
+          <h2>About Hardpack Rally</h2>
+          <p>Solo-built arcade rally racing focused on sliding rhythm and stage times.</p>
+        </div>
+        <div class="hr-prose">
+          <p>Developed by solo creator Andre Gomes and published by Little Top Creations, Hardpack Rally launched into Steam Early Access on December 16, 2026. You start outside a barn with keys to Vern&rsquo;s rear-wheel-drive Dimmer 1990cc and progress across 121 stages in 28 rallies spanning woodland, mountain passes, desert canyons, snow roads, and coastal tarmac. There are no ads and no in-game purchases.</p>
+        </div>
+      </section>
+
+      <section id="faq" class="hr-section">
+        <h2>Hardpack Rally Quick FAQ</h2>
+        <div class="hr-faq-list">
+        <article class="hr-faq-item">
+          <h3>Is Hardpack Rally on Android, iOS, PS5, or Nintendo Switch?</h3>
+          <p>No. Hardpack Rally is only available on Steam for Windows, Mac (macOS 13+), and Steam Deck (native Linux). There is no official Android APK, mobile game app, or console version; phones and tablets only connect over Wi-Fi as a browser-based Phone Co-Driver.</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>How do you unlock all 4 cars in Hardpack Rally?</h3>
+          <p>In Career mode, clear 12 stages in your current car to pull the tarp off the next one: Dimmer 1990cc unlocks Montara 92, Montara 92 unlocks Atlas Raid, and Atlas Raid unlocks Hayai Turbo. Since v2026.12.21, finishing a stage once clears it, and all 4 cars are unlocked from the start in Endless Road, Single Stage, and Steam Workshop.</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>How do you fix Windows stuttering after the December 2026 update?</h3>
+          <p>Open OPTIONS &gt; DISPLAY &gt; DRAWING, switch from SEPARATE THREAD to MAIN THREAD, and restart the game. You can also add --render-thread safe in Steam Launch Options under Properties &gt; General.</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>Why does steering feel different after Patch v2026.12.21?</h3>
+          <p>Patch v2026.12.21 added CENTER SMOOTHING under OPTIONS &gt; DRIVING and enabled it at MEDIUM by default for controllers and keyboards. Set CENTER SMOOTHING to OFF to bring back the sharper pre-update response, or test LOW.</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>Does Hardpack Rally use AI voices or AI-generated content?</h3>
+          <p>Early demo builds used temporary AI placeholder voice callouts, but the Early Access release replaced the default pace notes with human voice actor Bob Baker and removed the Steam AI disclosure. The older voice remains selectable under OPTIONS &gt; CALLOUTS.</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>Does Hardpack Rally have a free demo and how much is the full game?</h3>
+          <p>Yes, the free Steam demo (AppID 5499620) lets you try two career stages in each of the 4 cars, one ranked World Rally stage (Koivula Road), plus Endless Road and Single Stage in the Dimmer. The full Early Access game is $24.99 USD with a 20% launch discount ($19.99) running until December 30, 2026.</p>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-reg>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand-name">Hardpack Rally Guide Hub</p>
+        <p>Independent Hardpack Rally car guide, steering &amp; wheel setup, platform breakdown, co-driver manual, and Stage Studio hub.</p>
+        <p>Unofficial fan guide hosted on mywintercar.com. Not affiliated with Andre Gomes or Little Top Creations.</p>
+        <p class="footer-version">Checked 2026-12-24 · Steam Early Access v2026.12.21</p>
+      </div>
+      <div class="footer-col">
+        <h2>Hardpack Rally Guides</h2>
+          <a href="/hardpack-rally/">Overview</a>
+          <a href="/hardpack-rally/cars-and-career/">Cars &amp; Career</a>
+          <a href="/hardpack-rally/controls-and-fixes/">Controls &amp; Fixes</a>
+          <a href="/hardpack-rally/platforms-and-demo/">Platforms &amp; Demo</a>
+          <a href="/hardpack-rally/multiplayer-and-codriver/">Co-Driver &amp; Online</a>
+          <a href="/hardpack-rally/stage-studio-and-workshop/">Stage Studio &amp; Mods</a>
+      </div>
+      <div class="footer-col">
+        <h2>Latest Updates</h2>
+          <a href="/hardpack-rally/controls-and-fixes/">Center Smoothing &amp; Main Thread Stutter Fix (2026-12-24)</a>
+          <a href="/hardpack-rally/cars-and-career/">All 4 Career Cars &amp; One-Finish Unlock Guide (2026-12-24)</a>
+          <a href="/hardpack-rally/platforms-and-demo/">PC, Mac, Steam Deck &amp; Free Demo Matrix (2026-12-24)</a>
+      </div>
+      <div class="footer-col">
+        <h2>Official Links</h2>
+          <a href="https://store.steampowered.com/app/5337420/Hardpack_Rally/" target="_blank" rel="noopener noreferrer">Hardpack Rally on Steam</a>
+          <a href="https://store.steampowered.com/app/5499620/" target="_blank" rel="noopener noreferrer">Free Steam Demo</a>
+          <a href="https://hardpackrally.com/" target="_blank" rel="noopener noreferrer">Official Website &amp; Rankings</a>
+      </div>
+    </div>
+    <div class="footer-info">
+      <span>Hosted on mywintercar.com</span>
+      <div class="footer-info-links">
+        <a href="/hardpack-rally/about/">About</a>
+        <a href="/hardpack-rally/contact/">Contact</a>
+        <a href="/privacy#hardpack-rally">Privacy</a>
+        <a href="/#more-games">More games</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/assets/hardpack-rally/hardpack-rally.js?v=b85cce3e32"></script>
+</body>
+</html>
