@@ -14,7 +14,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PAGES = ROOT / "data" / "drift-boss-pages.json"
 DATA_GAME = ROOT / "data" / "drift-boss-data.json"
-ASSETS_DIR = ROOT / "assets" / "drift-boss"
 
 GA_INLINE_SCRIPT = (
     "window.dataLayer = window.dataLayer || [];\n"
@@ -30,6 +29,13 @@ def lf_hash(rel_path: str) -> str:
         raise FileNotFoundError(f"Missing required asset for hashing: {p}")
     raw = p.read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha256(raw).hexdigest()[:10]
+
+
+def raw_sha256(rel_path: str) -> str:
+    p = ROOT / rel_path.lstrip("/")
+    if not p.is_file():
+        raise FileNotFoundError(f"Missing required asset for integrity digest: {p}")
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def webp_size(rel_path: str) -> tuple[int, int]:
@@ -60,9 +66,10 @@ def esc(text: object) -> str:
     return html.escape(str(text), quote=True)
 
 
-def json_ld_script(obj: dict) -> str:
+def json_script(obj: dict, script_type: str = "application/ld+json", elem_id: str | None = None) -> str:
     raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return f'<script type="application/ld+json">{raw}</script>'
+    id_attr = f' id="{esc(elem_id)}"' if elem_id else ""
+    return f'<script type="{esc(script_type)}"{id_attr}>{raw}</script>'
 
 
 def write_lf(path: Path, text: str) -> None:
@@ -101,9 +108,25 @@ def compute_metrics(game: dict) -> dict:
     direct_savings = total_car_cost - best_car["price"]
     cs = game["card_system"]
     cards_for_lv5 = cs["copies_per_merge"] ** (cs["unlock_level"] - 1)
-    daily_slots = game["daily_rewards"]
-    daily_avg_value = sum(r["coin_value"] for r in daily_slots) / len(daily_slots)
-    boosters = {b["id"]: b for b in game["boosters"]}
+
+    boosters_by_id = {b["id"]: b for b in game["boosters"]}
+    boosters_by_key = {b["reward_key"]: b for b in game["boosters"]}
+
+    # Derive every reward slot's coin-equivalent value dynamically from booster prices (single source of truth)
+    derived_rewards = []
+    cash_total = 0
+    for slot in game["daily_rewards"]:
+        if slot["type"] == "coins":
+            val = slot["qty"]
+            cash_total += slot["qty"]
+        else:
+            val = slot["qty"] * boosters_by_key[slot["type"]]["price"]
+        derived_rewards.append({**slot, "coin_value": val})
+
+    daily_total_value = sum(r["coin_value"] for r in derived_rewards)
+    daily_avg_value = daily_total_value / len(derived_rewards)
+    daily_cash_avg = cash_total / len(derived_rewards)
+
     return {
         "car_count": car_count,
         "total_car_cost": total_car_cost,
@@ -112,12 +135,15 @@ def compute_metrics(game: dict) -> dict:
         "grip_gain_pct": grip_gain_pct,
         "direct_savings": direct_savings,
         "cards_for_lv5": cards_for_lv5,
-        "daily_slot_count": len(daily_slots),
+        "derived_rewards": derived_rewards,
+        "daily_slot_count": len(derived_rewards),
+        "daily_total_value": daily_total_value,
         "daily_avg_value": daily_avg_value,
+        "daily_cash_avg": daily_cash_avg,
         "track_pattern_count": len(game["track_patterns"]),
         "minigame_count": len(game["minigames"]),
         "platform_count": len(game["platforms"]),
-        "boosters": boosters,
+        "boosters": boosters_by_id,
     }
 
 
@@ -129,6 +155,7 @@ def render_shell(
     is_hub: bool,
     extra_ld: list[dict],
     asset_hashes: dict[str, str],
+    calc_config: dict | None = None,
 ) -> str:
     origin = pages_cfg["site_origin"].rstrip("/")
     canonical = origin + page["url"]
@@ -169,7 +196,8 @@ def render_shell(
             'crossorigin="anonymous"></script>'
         )
 
-    ld_blocks = "\n  ".join(json_ld_script(item) for item in extra_ld)
+    ld_blocks = "\n  ".join(json_script(item, "application/ld+json") for item in extra_ld)
+    cfg_block = ("\n  " + json_script(calc_config, "application/json", "db-calc-config")) if calc_config else ""
     body_cls = "drift-boss-theme drift-boss-hub" if is_hub else "drift-boss-theme drift-boss-guide"
     main_cls = "db-hub-main" if is_hub else "db-main"
 
@@ -253,7 +281,7 @@ def render_shell(
         <a href="/#more-games">More games</a>
       </div>
     </div>
-  </footer>
+  </footer>{cfg_block}
   <script defer src="/assets/drift-boss/drift-boss.js?v={asset_hashes["js"]}"></script>
 </body>
 </html>
@@ -352,7 +380,6 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
 
     platform_rows = []
     for idx, plat in enumerate(game["platforms"]):
-        # Keep hub body external links <= 3 (Poki, Coolmath Games, CrazyGames; Math Playground stays plain text)
         if idx < 3:
             name_cell = f'<a href="{esc(plat["url"])}" target="_blank" rel="noopener noreferrer">{esc(plat["name"])}</a>'
         else:
@@ -401,7 +428,7 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
             <span class="db-hero-status">Web &amp; Mobile · Free HTML5 · Updated {esc(pages_cfg["updated"])}</span>
           </div>
           <h1>{esc(page["h1"])}</h1>
-          <p class="db-hero-lead">Verified classic client numbers and portal differences for MarketJS&rsquo;s one-button drifter: all {m["car_count"]} car grip values, booster ROI math, {m["track_pattern_count"]} endless track patterns, and Poki vs Coolmath vs CrazyGames builds.</p>
+          <p class="db-hero-lead">Verified classic client numbers and portal differences for MarketJS&rsquo;s one-button drifter: all {m["car_count"]} car grip values, booster break-even math, {m["track_pattern_count"]} endless track patterns, and Poki vs Coolmath vs CrazyGames builds.</p>
           <div class="db-stat-strip db-preview" aria-label="Key Drift Boss data snapshot">
             <div class="db-stat-box">
               <span class="k">Best Classic Car</span>
@@ -422,7 +449,7 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
           </div>
         </div>
         <div class="db-hero-visual">
-          {img_tag("/assets/drift-boss/frames/drift-corner-action.webp", "Fire Truck drifting cleanly around a sharp right-hand corner on the striped Drift Boss track", eager=True)}
+          {img_tag("/assets/drift-boss/frames/drift-zigzag-track.webp", "Fire Truck staying centered on the striped Drift Boss track after clearing a 90-degree zigzag bend", eager=True)}
           <div class="db-hero-caption">
             <span>Fire Truck ({best["price"]}c · +{m["grip_gain_pct"]}% grip)</span>
             <span>All cars share {best["speed"]} base speed</span>
@@ -455,7 +482,8 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
 
     <section id="platforms" class="db-section" aria-labelledby="platforms-title">
       <h2 id="platforms-title">Poki vs CrazyGames vs Coolmath Games vs Math Playground</h2>
-      <p>Players often see conflicting advice about cards, chests, and minigames because Drift Boss runs two distinct builds across major web portals. Use this table to pick the host that matches how you want to play:</p>
+      <p>Players often see conflicting advice about cards, chests, and minigames because Drift Boss hosts different feature builds across major web portals. Use this table to pick the host that matches what each portal documents:</p>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -464,7 +492,7 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
               <th>Hosted Edition</th>
               <th>Cars &amp; Unlock System</th>
               <th>Daily Minigames</th>
-              <th>Save Sync</th>
+              <th>Save Behavior</th>
               <th>Best For</th>
             </tr>
           </thead>
@@ -484,7 +512,7 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
 
     <section class="db-section" aria-labelledby="about-game-title">
       <h2 id="about-game-title">How Drift Boss Works</h2>
-      <p>Created by MarketJS in HTML5, Drift Boss places your car automatically in forward motion along a floating, guardrail-free zigzag platform. Hold the Spacebar, left mouse button, or touchscreen to drift right; release to steer left. Survival adds {game["speed_scaling"]["score_per_sec_base"]} points per second ({game["speed_scaling"]["score_per_sec_double"]} with Double Score), while coins along the path fund higher-grip cars and single-run boosters.</p>
+      <p>Created by MarketJS in HTML5, Drift Boss moves your car forward automatically along a floating, guardrail-free zigzag platform. Hold the Spacebar, left mouse button, or touchscreen to drift right; release to steer left. In the classic client, survival after the start gate adds {game["speed_scaling"]["score_per_sec_base"]} points per second ({game["speed_scaling"]["score_per_sec_double"]} with Double Score), while coins along the track fund higher-grip cars and single-run boosters.</p>
     </section>
 
     <section id="faq" class="db-section" aria-labelledby="faq-title">
@@ -494,13 +522,7 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
       </div>
     </section>"""
 
-    ld = [
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faq_ld_entities,
-        }
-    ]
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_ld_entities}]
     return render_shell(page, pages_cfg, body, is_hub=True, extra_ld=ld, asset_hashes=asset_hashes)
 
 
@@ -509,6 +531,7 @@ def build_cars(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
     cars = game["cars"]
     best = m["best_car"]
     starter_grip = m["starter_grip"]
+    cs = game["card_system"]
 
     rows = []
     for c in cars:
@@ -541,14 +564,14 @@ def build_cars(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
 
     <div class="db-answer">
       <p class="db-answer-label">Quick Verdict</p>
-      <p><strong>Skip every mid-tier car and buy the {esc(best["name"])} ({best["price"]} coins) first.</strong> All {m["car_count"]} classic vehicles share the exact same base speed ({best["speed"]}), while tire friction rises linearly from {starter_grip:.3f} on the starter Green Car to {best["grip"]:.3f} on the {esc(best["name"])} (+{m["grip_gain_pct"]}% grip). Going straight to {best["price"]} coins saves {m["direct_savings"]:,} coins compared to buying the entire garage ({m["total_car_cost"]:,} coins).</p>
+      <p><strong>Skip every mid-tier car and buy the {esc(best["name"])} ({best["price"]} coins) first.</strong> All {m["car_count"]} classic vehicles share the exact same base speed ({best["speed"]}), while tire friction climbs stepwise per vehicle from {starter_grip:.3f} on the starter Green Car to {best["grip"]:.3f} on the {esc(best["name"])} (+{m["grip_gain_pct"]}% grip). Going straight to {best["price"]} coins saves {m["direct_savings"]:,} coins compared to buying the entire garage ({m["total_car_cost"]:,} coins).</p>
     </div>
 
     <nav class="db-toc" aria-label="On this page">
       <a href="#car-table">All {m["car_count"]} Cars Table</a>
       <a href="#upgrade-route">Fastest Unlock Order</a>
       <a href="#myth-check">Speed &amp; Fake Name Clarifications</a>
-      <a href="#card-calculator">Level 5 Card Calculator</a>
+      <a href="#card-calculator">Coolmath Level 5 Card Calculator</a>
     </nav>
 
     <section aria-labelledby="cars-db-title">
@@ -581,6 +604,7 @@ def build_cars(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
         <button id="car-reset" type="button" class="db-btn db-btn-secondary">Reset</button>
       </div>
       <p id="car-count" class="db-count-bar" aria-live="polite">Showing {m["car_count"]} of {m["car_count"]} classic vehicles.</p>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table id="car-table" class="db-table">
           <thead>
@@ -606,15 +630,15 @@ def build_cars(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
 
     <section id="upgrade-route" class="db-prose" aria-labelledby="route-title">
       <h2 id="route-title">Fastest Unlock Route (Save {m["direct_savings"]:,} Coins)</h2>
-      <p>The classic garage does not require sequential unlocking—you can purchase the {esc(best["name"])} immediately as soon as your balance reaches {best["price"]} coins. Buying intermediate vehicles adds only +0.003 friction per step while draining coins needed for boosters.</p>
+      <p>The classic garage does not require sequential unlocking—you can purchase the {esc(best["name"])} immediately as soon as your balance reaches {best["price"]} coins. Intermediate cars raise friction by only +0.002 to +0.003 per tier while draining coins needed for boosters.</p>
       <ol>
-        <li><strong>0 to 500 coins:</strong> Drive the starter Green Car, claim Daily Rewards every day, and spin Spin-to-Win popups (each spin averages {m["daily_avg_value"]:.2f} coins in value).</li>
+        <li><strong>0 to 500 coins:</strong> Drive the starter Green Car, claim sequential Daily Rewards, and spin Spin-to-Win wheels (each spin averages {m["daily_avg_value"]:.2f} coins in shop value, including {m["daily_cash_avg"]:.2f} direct coins).</li>
         <li><strong>At 500 coins:</strong> Buy the <strong>{esc(best["name"])}</strong> directly for maximum {best["grip"]:.3f} friction.</li>
         <li><strong>After 500 coins:</strong> Invest surplus coins into <a href="/drift-boss/boosters-and-coins/">Car Insurance and Coin Rush</a> rather than cosmetic mid-tier cars, unless you want to collect all {m["car_count"]} vehicles ({m["total_car_cost"]:,} coins total).</li>
       </ol>
       <figure class="db-figure">
-        {img_tag("/assets/drift-boss/frames/garage-firetruck-hero.webp", "Unlocked Fire Truck displayed in the Drift Boss main garage menu on the striped track")}
-        <figcaption>The Fire Truck costs 500 coins in the classic garage and delivers the highest friction stat (0.055) without reducing forward speed.</figcaption>
+        {img_tag("/assets/drift-boss/frames/garage-firetruck-hero.webp", "Fire Truck displayed on the striped track in the Drift Boss classic v3 garage menu preview")}
+        <figcaption>Garage preview capture of the Fire Truck (500 coins in the classic shop, 0.055 friction, identical 30 base speed).</figcaption>
       </figure>
     </section>
 
@@ -633,38 +657,39 @@ def build_cars(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
     </section>
 
     <section id="card-calculator" class="db-prose" aria-labelledby="card-calc-title">
-      <h2 id="card-calc-title">How to Get Cards &amp; Level 5 Special Cars (Coolmath / CrazyGames)</h2>
-      <p>On the expanded edition hosted by Coolmath Games (updated Dec 14, 2026) and CrazyGames, additional specialty cars unlock through treasure chests and card merges instead of direct coins. Open a free chest every {game["card_system"]["chest_cooldown_minutes"]} minute for a Level 1 card, or watch an ad on Coolmath for {game["card_system"]["ad_bonus_cards"]} cards at once. Merging {game["card_system"]["copies_per_merge"]} identical cards advances one level, so reaching Level {game["card_system"]["unlock_level"]} requires exactly <strong>3<sup>4</sup> = {m["cards_for_lv5"]} Level 1 cards</strong> of the same car.</p>
+      <h2 id="card-calc-title">How to Get Cards &amp; Level 5 Special Cars (Coolmath Games)</h2>
+      <p>On the expanded edition hosted by <strong>Coolmath Games</strong> (updated Dec 14, 2026), additional specialty cars unlock through treasure chests and card merges. Open a free chest every {cs["chest_cooldown_minutes"]} minute for a Level 1 card, or watch an ad on Coolmath for {cs["ad_bonus_cards"]} cards at once. Merging {cs["copies_per_merge"]} identical cards of the same car and level upgrades them one tier, so reaching Level {cs["unlock_level"]} requires exactly <strong>{cs["copies_per_merge"]}<sup>{cs["unlock_level"] - 1}</sup> = {m["cards_for_lv5"]} Level 1 cards</strong> of that vehicle.</p>
 
       <div class="db-calc-panel">
-        <h3>Level 5 Card Merge Progress Calculator</h3>
+        <h3>Level {cs["unlock_level"]} Card Merge Progress Calculator</h3>
         <div class="db-calc-grid">
           <div class="db-field">
             <label for="calc-l1">Level 1 Cards (1x)</label>
-            <input id="calc-l1" type="number" min="0" max="81" value="6">
+            <input id="calc-l1" type="number" min="0" max="{m["cards_for_lv5"]}" value="6">
           </div>
           <div class="db-field">
-            <label for="calc-l2">Level 2 Cards (3x)</label>
-            <input id="calc-l2" type="number" min="0" max="27" value="2">
+            <label for="calc-l2">Level 2 Cards ({cs["copies_per_merge"]}x)</label>
+            <input id="calc-l2" type="number" min="0" max="{m["cards_for_lv5"] // cs["copies_per_merge"]}" value="2">
           </div>
           <div class="db-field">
-            <label for="calc-l3">Level 3 Cards (9x)</label>
-            <input id="calc-l3" type="number" min="0" max="9" value="1">
+            <label for="calc-l3">Level 3 Cards ({cs["copies_per_merge"] ** 2}x)</label>
+            <input id="calc-l3" type="number" min="0" max="{m["cards_for_lv5"] // (cs["copies_per_merge"] ** 2)}" value="1">
           </div>
           <div class="db-field">
-            <label for="calc-l4">Level 4 Cards (27x)</label>
-            <input id="calc-l4" type="number" min="0" max="3" value="0">
+            <label for="calc-l4">Level 4 Cards ({cs["copies_per_merge"] ** 3}x)</label>
+            <input id="calc-l4" type="number" min="0" max="{cs["copies_per_merge"]}" value="0">
           </div>
         </div>
         <div id="card-calc-output" class="db-calc-out" aria-live="polite">
-          <p><strong>Still needed: 60 Level 1 cards (21 / 81 collected).</strong></p>
+          <p><strong>Still needed: 60 Level 1 cards (21 / {m["cards_for_lv5"]} collected).</strong></p>
         </div>
       </div>
     </section>
 
     {render_related(page, pages_cfg)}"""
 
-    return render_shell(page, pages_cfg, body, is_hub=False, extra_ld=[bc_ld], asset_hashes=asset_hashes)
+    calc_cfg = {"card_system": cs}
+    return render_shell(page, pages_cfg, body, is_hub=False, extra_ld=[bc_ld], asset_hashes=asset_hashes, calc_config=calc_cfg)
 
 
 def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: dict[str, str]) -> str:
@@ -689,12 +714,13 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
         )
 
     daily_rows = []
-    for r in game["daily_rewards"]:
+    for r in m["derived_rewards"]:
         daily_rows.append(
             f'<tr data-slot="{r["slot"]}" data-value="{r["coin_value"]}">'
-            f'<td class="db-num">Slot {r["slot"]}</td>'
+            f'<td class="db-num">Day / Slot {r["slot"]}</td>'
             f'<td><strong>{esc(r["reward"])}</strong></td>'
             f'<td class="db-num">{r["coin_value"]} coins</td>'
+            f'<td>Day {r["slot"]} in 8-day cycle</td>'
             '<td class="db-num">12.5% (1/8)</td>'
             "</tr>"
         )
@@ -715,24 +741,25 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
     <p class="db-meta-line">
       <span>{esc(pages_cfg["site_name"])} · Updated {esc(page["updated"])}</span>
       <span class="db-pill db-pill-gold">Prices: {b_ds["price"]} / {b_ci["price"]} / {b_cr["price"]} Coins</span>
-      <span class="db-pill db-pill-lime">Daily Wheel Avg: {m["daily_avg_value"]:.2f}c Value</span>
+      <span class="db-pill db-pill-lime">8-Slot Avg Value: {m["daily_avg_value"]:.2f}c</span>
     </p>
 
     <div class="db-answer">
       <p class="db-answer-label">Best Booster Loadouts</p>
-      <p>Every new save starts with <strong>1 free copy of each booster</strong>. After unlocking the <a href="/drift-boss/cars/">Fire Truck (500 coins)</a>, use <strong>Double Score ({b_ds["price"]}c) + Car Insurance ({b_ci["price"]}c)</strong> for high-score pushes, or <strong>Coin Rush ({b_cr["price"]}c) + Car Insurance ({b_ci["price"]}c)</strong> for coin farming once you survive past 350–400 points consistently.</p>
+      <p>Every classic save starts with <strong>1 free copy of each booster</strong>. After unlocking the <a href="/drift-boss/cars/">Fire Truck (500 coins)</a>, use <strong>Double Score ({b_ds["price"]}c) + Car Insurance ({b_ci["price"]}c)</strong> for high-score runs. For coin farming, only buy <strong>Coin Rush ({b_cr["price"]}c)</strong>—or pair it with Car Insurance ({b_cr["price"] + b_ci["price"]}c total)—when your extra coins collected reliably exceed the upfront cost (use the calculator below).</p>
     </div>
 
     <nav class="db-toc" aria-label="On this page">
       <a href="#booster-table">All 3 Boosters</a>
-      <a href="#roi-calculator">Coin Rush ROI Calculator</a>
+      <a href="#roi-calculator">Coin Rush Calculator</a>
       <a href="#car-insurance">How Car Insurance Works</a>
-      <a href="#daily-rewards">Daily Wheel Odds</a>
+      <a href="#daily-rewards">Daily Cycle vs Spin-to-Win</a>
       <a href="#minigames">4 Daily Minigames</a>
     </nav>
 
     <section id="booster-table" aria-labelledby="boosters-title">
       <h2 id="boosters-title">All 3 Drift Boss Boosters &amp; Exact Mechanics</h2>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -740,7 +767,7 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
               <th>Booster</th>
               <th>Shop Price</th>
               <th>Starter Stock</th>
-              <th>Exact In-Game Mechanic</th>
+              <th>Exact Classic Client Mechanic</th>
               <th>When to Equip</th>
             </tr>
           </thead>
@@ -751,61 +778,82 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
       </div>
       <figure class="db-figure">
         {img_tag("/assets/drift-boss/frames/boosters-select-ui.webp", "Drift Boss Select Boosters popup displaying Double Score for 25 coins, Car Insurance for 50 coins, and Coin Rush for 75 coins", eager=True)}
-        <figcaption>Pre-run Select Boosters screen showing actual shop prices (25 / 50 / 75 coins) and starter stock of 1 each.</figcaption>
+        <figcaption>Classic v3 Select Boosters menu preview showing shop prices ({b_ds["price"]} / {b_ci["price"]} / {b_cr["price"]} coins) and starter stock of 1 each.</figcaption>
       </figure>
     </section>
 
     <section id="roi-calculator" aria-labelledby="roi-title">
       <h2 id="roi-title">Booster &amp; Coin Rush Break-Even Calculator</h2>
-      <p>Normal tracks spawn coins randomly every 4 to 7 tiles; <strong>Coin Rush forces a coin spawn onto every newly generated tile</strong>. Enter your typical unboosted score and coin pickup to check whether paying {b_cr["price"]} coins turns a net profit:</p>
+      <p>Normally, coin flags trigger every 4–7 tiles with random and ramp branches. <strong>Coin Rush marks every newly generated tile with <code>hasCoin=true</code></strong>; whenever three consecutive tiles align on the same axis, 3 coins spawn along that line. Because realized pickup depends on track RNG and survival, adjust your unboosted coins, expected multiplier estimate, and whether you pair Car Insurance ({b_cr["price"] + b_ci["price"]}c total):</p>
       <div class="db-calc-panel">
         <div class="db-calc-grid">
           <div class="db-field">
             <label for="roi-score">Average unboosted score</label>
-            <input id="roi-score" type="number" min="0" max="100000" step="25" value="450">
+            <input id="roi-score" type="number" min="0" max="1000000" step="25" value="450">
           </div>
           <div class="db-field">
-            <label for="roi-coins">Average coins collected (no booster)</label>
-            <input id="roi-coins" type="number" min="0" max="5000" step="5" value="30">
+            <label for="roi-coins">Average unboosted coins / run</label>
+            <input id="roi-coins" type="number" min="0" max="50000" step="5" value="40">
+          </div>
+          <div class="db-field">
+            <label for="roi-mult">Estimated Coin Rush pickup multiplier</label>
+            <select id="roi-mult">
+              <option value="2.5">2.5x (Conservative)</option>
+              <option value="3.0" selected>3.0x (Moderate estimate)</option>
+              <option value="4.0">4.0x (Aggressive straightaway luck)</option>
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="roi-pair">Booster loadout cost</label>
+            <select id="roi-pair">
+              <option value="rush-only">Coin Rush only ({b_cr["price"]}c)</option>
+              <option value="rush-insurance">Coin Rush + Car Insurance ({b_cr["price"] + b_ci["price"]}c)</option>
+            </select>
           </div>
         </div>
         <div id="roi-calc-output" class="db-calc-out" aria-live="polite">
-          <p><strong>Coin Rush (75 coins):</strong> Enter your run averages above to estimate net profit.</p>
+          <p><strong>Coin Rush only ({b_cr["price"]}c):</strong> Enter your run averages above to estimate break-even coins.</p>
         </div>
       </div>
     </section>
 
     <section id="car-insurance" class="db-prose" aria-labelledby="insurance-title">
       <h2 id="insurance-title">How Car Insurance Respawns Work</h2>
-      <p>Car Insurance ({b_ci["price"]} coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. Instead of ending the run, the game locates the nearest flat left-heading tile flagged as safe, places your car 3 units above the surface, and plays a <strong>2-second countdown</strong> before handing control back.</p>
+      <p>Car Insurance ({b_ci["price"]} coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The client locates the nearest safe flat platform contacted earlier in the run, resets your car 3 units above that tile, and runs a <strong>2-second countdown</strong> before handing input back.</p>
       <ul>
-        <li><strong>Release the button during countdown:</strong> Because you respawn on a left-heading flat tile, holding Spacebar or mouse click at the end of the 2-second timer will immediately whip you off the right edge.</li>
-        <li><strong>One save per run:</strong> Even if you own multiple Car Insurance charges in your inventory, only one can be equipped and triggered per run.</li>
+        <li><strong>Check exit direction during the 2-second countdown:</strong> The respawn aligns your nose toward the next connected tile. Avoid holding Spacebar blindly until you see whether the upcoming bend turns left or right.</li>
+        <li><strong>One trigger per run:</strong> Even if you hold multiple Car Insurance charges in your stock, only one charge can be activated per run.</li>
       </ul>
     </section>
 
     <section id="daily-rewards" aria-labelledby="daily-title">
-      <h2 id="daily-title">Daily Rewards &amp; Spin-to-Win Prize Table</h2>
-      <p>Both Daily Rewards and random post-crash Spin-to-Win wheels draw from an {m["daily_slot_count"]}-slot equal-odds table (12.5% per slot). Valuing boosters at shop prices gives an average payout of <strong>{m["daily_avg_value"]:.2f} coins per spin</strong>—making daily logins the fastest zero-risk way to fund your garage:</p>
+      <h2 id="daily-title">Daily Rewards Cycle vs Spin-to-Win Prize Table</h2>
+      <p>Both systems share the same {m["daily_slot_count"]}-reward prize table (total shop value <strong>{m["daily_total_value"]:,} coins</strong>, averaging <strong>{m["daily_avg_value"]:.2f} coins</strong> per claim including <strong>{m["daily_cash_avg"]:.2f}</strong> direct coins), but they work differently in the classic client:</p>
+      <ul>
+        <li><strong>Daily Rewards (Sequential 8-Day Cycle):</strong> Claims advance in fixed order via <code>dayCount % 8</code> (the popup displays {game["daily_visible_boxes"]} visible day boxes at a time). Returning across all 8 days guarantees every prize once.</li>
+        <li><strong>Spin-to-Win (Random Wheel):</strong> Triggers every <strong>{game["spin_trigger_kos"]} crashes</strong> in the classic client and picks one of the {m["daily_slot_count"]} slots uniformly at random (<strong>12.5% / 1 in 8</strong> per spin).</li>
+      </ul>
       <div class="db-controls" style="grid-template-columns:minmax(0,1fr) auto;">
         <div class="db-field">
           <label for="daily-sort">Sort reward slots</label>
           <select id="daily-sort" data-sort="daily-rewards">
             <option value="value-desc">Shop Value: Highest first</option>
-            <option value="slot-asc">Wheel Slot Order (1–8)</option>
+            <option value="slot-asc">Cycle Order (Slots 1–8)</option>
             <option value="value-asc">Shop Value: Lowest first</option>
           </select>
         </div>
-        <p id="daily-count" class="db-count-bar" aria-live="polite" style="margin:0;">Showing all {m["daily_slot_count"]} wheel slots.</p>
+        <p id="daily-count" class="db-count-bar" aria-live="polite" style="margin:0;">Showing all {m["daily_slot_count"]} reward slots.</p>
       </div>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table id="daily-table" class="db-table">
           <thead>
             <tr>
-              <th>Wheel Slot</th>
+              <th>Slot</th>
               <th>Reward Granted</th>
               <th>Shop Coin Value</th>
-              <th>Drop Odds</th>
+              <th>Daily Rewards Order</th>
+              <th>Spin-to-Win Odds</th>
             </tr>
           </thead>
           <tbody>
@@ -817,7 +865,7 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
 
     <section id="minigames" aria-labelledby="minigames-title">
       <h2 id="minigames-title">Extra Coins via {m["minigame_count"]} Daily Minigames (Coolmath &amp; CrazyGames)</h2>
-      <p>If you play the expanded build on Coolmath Games or CrazyGames, open the right-hand menu each day to clear {m["minigame_count"]} quick bonus puzzles for free coins:</p>
+      <p>On the expanded portal builds hosted by Coolmath Games and CrazyGames, open the side menu each day to clear {m["minigame_count"]} quick bonus puzzles for extra rewards:</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -837,7 +885,14 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
 
     {render_related(page, pages_cfg)}"""
 
-    return render_shell(page, pages_cfg, body, is_hub=False, extra_ld=[bc_ld], asset_hashes=asset_hashes)
+    calc_cfg = {
+        "booster_prices": {
+            "double-score": b_ds["price"],
+            "car-insurance": b_ci["price"],
+            "coin-rush": b_cr["price"],
+        }
+    }
+    return render_shell(page, pages_cfg, body, is_hub=False, extra_ld=[bc_ld], asset_hashes=asset_hashes, calc_config=calc_cfg)
 
 
 def build_tips(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: dict[str, str]) -> str:
@@ -863,7 +918,7 @@ def build_tips(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
     <p class="db-meta-line">
       <span>{esc(pages_cfg["site_name"])} · Updated {esc(page["updated"])}</span>
       <span class="db-pill db-pill-dark">{m["track_pattern_count"]} Track Patterns</span>
-      <span class="db-pill db-pill-lime">Speed Cap: {ss["max_factor"]:.1f}x (Diff {ss["cap_difficulty"]})</span>
+      <span class="db-pill db-pill-lime">Physics Cap: {ss["max_factor"]:.1f}x (Diff {ss["cap_difficulty"]})</span>
     </p>
 
     <div class="db-answer">
@@ -873,30 +928,31 @@ def build_tips(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
         <li><strong>Read two corners ahead</strong> as a tap/hold rhythm instead of staring at the hood.</li>
         <li><strong>Center-tap on straightaways</strong> before narrow HalfLine bridges.</li>
         <li><strong>Steer mid-air off ramps</strong> to align your wheels before landing.</li>
-        <li><strong>Skip outer-edge bait coins</strong>; survival pays {ss["score_per_sec_base"]} pts/sec ({ss["score_per_sec_double"]} with Double Score).</li>
+        <li><strong>Skip outer-edge bait coins</strong>; classic survival pays {ss["score_per_sec_base"]} pts/sec ({ss["score_per_sec_double"]} with Double Score).</li>
         <li><strong>Buy the {esc(best["name"])} ({best["price"]}c) first</strong> for {best["grip"]:.3f} grip (+{m["grip_gain_pct"]}%).</li>
       </ol>
     </div>
 
     <nav class="db-toc" aria-label="On this page">
-      <a href="#speed-cap">Speed Scaling &amp; Endless Rules</a>
+      <a href="#speed-cap">Physics Time Scaling</a>
       <a href="#track-patterns">All {m["track_pattern_count"]} Track Patterns</a>
       <a href="#controls-setup">Desktop vs Mobile Setup</a>
     </nav>
 
     <section id="speed-cap" class="db-prose" aria-labelledby="speed-title">
-      <h2 id="speed-title">Speed Cap Formula &amp; Endless Track Truth</h2>
-      <p>There is <strong>no final level or finish line</strong> in Drift Boss. Every run starts at a physics time factor of <strong>{ss["start_factor"]:.1f}x</strong> and increases by <strong>+{ss["step_per_difficulty"]:.2f}x</strong> every {ss["segments_per_step"]} generated track segments. Once difficulty reaches level <strong>{ss["cap_difficulty"]}</strong>, speed locks permanently at <strong>{ss["max_factor"]:.1f}x</strong> (about 1.43x starting tempo).</p>
-      <p>That ceiling is why high-score players settle into a steady rhythm after the first minute: survive until difficulty {ss["cap_difficulty"]} and the game never accelerates past your reaction window again.</p>
+      <h2 id="speed-title">Physics Time Scaling &amp; Endless Track Truth</h2>
+      <p>There is <strong>no final level or finish line</strong> in Drift Boss. In the classic client, every run starts at a physics time factor of <strong>{ss["start_factor"]:.1f}x</strong> and increases by <strong>+{ss["step_per_difficulty"]:.2f}x</strong> every {ss["segments_per_step"]} generated track modules. Once difficulty reaches level <strong>{ss["cap_difficulty"]}</strong>, the physics time factor locks permanently at <strong>{ss["max_factor"]:.1f}x</strong> (about 1.43x starting tempo).</p>
+      <p>Because acceleration stops once difficulty hits {ss["cap_difficulty"]}, deep runs become a pure consistency test—your corner timing cadence stays fixed for the rest of the session.</p>
       <figure class="db-figure">
-        {img_tag("/assets/drift-boss/frames/drift-start-line.webp", "Fire Truck crossing the Drift Boss start gate with Car Insurance ready", eager=True)}
-        <figcaption>Score counting starts the moment your car crosses the start gate (+10 pts/sec base, +20 pts/sec with Double Score).</figcaption>
+        {img_tag("/assets/drift-boss/frames/drift-start-line.webp", "Fire Truck crossing the Drift Boss start gate with Car Insurance icon displayed at the bottom", eager=True)}
+        <figcaption>Classic gameplay capture at the start gate where timed scoring begins (+10 pts/sec base, +20 pts/sec with Double Score).</figcaption>
       </figure>
     </section>
 
     <section id="track-patterns" aria-labelledby="patterns-title">
       <h2 id="patterns-title">All {m["track_pattern_count"]} Procedural Track Patterns &amp; How to Clear Them</h2>
-      <p>As difficulty climbs from 0 to 9, the track generator unlocks {m["track_pattern_count"]} distinct geometry modules. Above difficulty 9, the easiest flat modules gradually phase out of the minimum random floor (capping at pattern #3), making narrow and split tiles appear more frequently:</p>
+      <p>As difficulty climbs from 0 to 9, the track generator unlocks {m["track_pattern_count"]} distinct geometry modules. Above difficulty 9, the minimum random floor rises up to pattern #3, making narrower and split modules appear more frequently:</p>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -915,12 +971,12 @@ def build_tips(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
         </table>
       </div>
       <figure class="db-figure">
-        {img_tag("/assets/drift-boss/frames/drift-zigzag-track.webp", "High-angle Drift Boss view showing consecutive 90-degree zigzag bends and curved tire skid marks")}
-        <figcaption>ZigZag sequences demand rhythmic short presses rather than sustained holds; release just before the car nose aligns with the left rail.</figcaption>
+        {img_tag("/assets/drift-boss/frames/drift-zigzag-track.webp", "Fire Truck centered cleanly on the striped Drift Boss track after clearing consecutive 90-degree zigzag bends")}
+        <figcaption>Clean corner line: releasing early keeps the Fire Truck centered inside the lane through consecutive 90-degree bends.</figcaption>
       </figure>
       <figure class="db-figure">
-        {img_tag("/assets/drift-boss/frames/drift-corner-action.webp", "Fire Truck executing a tight right drift with smoke trails on an elevated corner")}
-        <figcaption>Entering corners from the middle stripe leaves maximum error margin if a HalfLine or SplitLine follows immediately.</figcaption>
+        {img_tag("/assets/drift-boss/frames/drift-corner-action.webp", "Fire Truck sliding off the outer edge of a right-hand corner due to holding the drift input too long")}
+        <figcaption>Common mistake: holding the button a fraction of a second too late sends the chassis past the outer track edge into the void.</figcaption>
       </figure>
     </section>
 
@@ -929,7 +985,7 @@ def build_tips(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
       <div class="db-card-grid">
         <div class="db-card">
           <h3>Desktop: Prefer Spacebar Over Mouse</h3>
-          <p>Both Left-Click and Spacebar trigger the exact same right-turn input, but a mechanical or laptop Spacebar delivers steadier timing on rapid ZigZag taps without accidental mouse cursor drift off the canvas.</p>
+          <p>Both Left-Click and Spacebar trigger the exact same right-turn input, but Spacebar avoids accidental cursor drift outside the game canvas during rapid ZigZag taps.</p>
         </div>
         <div class="db-card">
           <h3>Mobile &amp; Tablet: Play in Portrait Mode</h3>
@@ -958,20 +1014,21 @@ def build_records(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes
       <p class="db-answer-label">Quick Fixes for Common Drift Boss Issues</p>
       <ol>
         <li><strong>No sound:</strong> Open main menu <em>Settings</em> (gear icon) and raise Music/SFX sliders.</li>
-        <li><strong>Lag or stutter:</strong> Enable browser hardware acceleration; shadows auto-disable below <strong>40 FPS</strong>.</li>
+        <li><strong>Lag or stutter:</strong> Enable hardware acceleration; classic builds auto-reduce effects if entry FPS averages under <strong>40 FPS</strong> (or stays under <strong>57 FPS</strong> once already reduced).</li>
         <li><strong>Spacebar stuck:</strong> Click once inside the game canvas to refocus keyboard input.</li>
-        <li><strong>Lost progress:</strong> Browser wipes clear local saves; sign into CrazyGames for cloud sync.</li>
+        <li><strong>Lost progress:</strong> Browser wipes clear local saves; sign into CrazyGames for account progress saving.</li>
       </ol>
     </div>
 
     <nav class="db-toc" aria-label="On this page">
       <a href="#troubleshooting-table">Symptom &amp; Fix Table</a>
-      <a href="#world-record">World Record Benchmarks</a>
+      <a href="#world-record">World Record Context</a>
       <a href="#glitches">Glitches &amp; Infinite Score Myths</a>
     </nav>
 
     <section id="troubleshooting-table" aria-labelledby="fix-table-title">
       <h2 id="fix-table-title">Drift Boss Troubleshooting Matrix</h2>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -989,59 +1046,53 @@ def build_records(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes
             </tr>
             <tr>
               <td><strong>Stuttering / input delay</strong></td>
-              <td>Software WebGL rendering or low frame rate triggering physics jitter.</td>
-              <td>Turn on hardware acceleration in Chrome/Edge settings; keep frame rate above 40 FPS so shadows and physics tick cleanly.</td>
+              <td>Software WebGL rendering or low frame rate when starting a run.</td>
+              <td>Turn on hardware acceleration in Chrome/Edge. On run start, the classic client samples average FPS and enables low-effect mode below <strong>40 FPS</strong> (requiring <strong>57+ FPS</strong> to restore full effects).</td>
             </tr>
             <tr>
               <td><strong>Missing cards or minigames</strong></td>
-              <td>Playing Classic 8-car build (Poki / Math Playground) instead of Expanded build.</td>
-              <td>Switch to Coolmath Games or CrazyGames for the 4 daily minigames and Level 5 card chests.</td>
+              <td>Playing a classic 8-car build (such as Math Playground v3 or Poki) instead of an expanded portal build.</td>
+              <td>Play on Coolmath Games for both the 4 daily minigames and Level 5 card chests, or CrazyGames for the 4 bonus minigames.</td>
             </tr>
             <tr>
               <td><strong>High score reset after restart</strong></td>
               <td>Incognito mode, school Chromebook profile wipe, or cleared browser cookies/localStorage.</td>
-              <td>Use a normal browser profile or log into CrazyGames to bind your score and coins to an account.</td>
+              <td>Use a persistent browser profile or sign into a CrazyGames account to save your high score and coin balance.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <figure class="db-figure">
         {img_tag("/assets/drift-boss/frames/settings-audio-ui.webp", "Drift Boss Settings menu showing separate sliders for background music and sound effects", eager=True)}
-        <figcaption>In-game Settings popup accessed from the main menu gear button—adjust Music (top) and SFX (bottom) independently.</figcaption>
+        <figcaption>Classic v3 Settings popup accessed from the main menu gear button—adjust Music (top) and SFX (bottom) independently.</figcaption>
       </figure>
     </section>
 
     <section id="world-record" class="db-prose" aria-labelledby="wr-title">
       <h2 id="wr-title">Drift Boss World Record Status</h2>
-      <p>MarketJS does <strong>not operate an official global leaderboard</strong> for Drift Boss (confirmed in Poki&rsquo;s official FAQ). Score claims are tracked independently across YouTube endurance recordings and individual portal leaderboards such as Lagged.</p>
+      <p>MarketJS does <strong>not operate an official global leaderboard</strong> for Drift Boss (explicitly confirmed in Poki&rsquo;s FAQ). Because portals host slightly different builds and independent scoreboards, all high-score figures below are <strong>community-reported benchmarks</strong> rather than developer-certified world records:</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
             <tr>
               <th>Category</th>
-              <th>Documented Benchmark</th>
-              <th>Evidence Basis</th>
-              <th>Notes</th>
+              <th>Community-Reported Benchmark</th>
+              <th>Source &amp; Evidence Scope</th>
+              <th>Comparison Caveat</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Community Endurance Run (Unassisted)</strong></td>
+              <td><strong>Documented Full YouTube Run</strong></td>
               <td class="db-num">63,257 points</td>
-              <td>Full 53-minute uncut YouTube run (Vampyro111)</td>
-              <td>Widely cited clean endurance reference; requires over 50 minutes at 2.0x capped speed with Double Score.</td>
+              <td>53:17 full-length YouTube upload by Vampyro111 (community-reported)</td>
+              <td>Recorded on a browser portal run; check booster usage (such as Double Score / Car Insurance) and portal build before comparing directly against unboosted classic runs.</td>
             </tr>
             <tr>
-              <td><strong>Extended Portal / Community Claims</strong></td>
-              <td class="db-num">74,501+ points</td>
-              <td>Portal leaderboards &amp; individual uploads</td>
-              <td>Portal builds differ slightly in ad pauses and booster availability, so compare runs within the same host.</td>
-            </tr>
-            <tr>
-              <td><strong>Lowest Possible Score Challenge</strong></td>
-              <td class="db-num">8 points</td>
-              <td>Community challenge recordings</td>
-              <td>Driven immediately off the first tile past the start gate once scoring activates.</td>
+              <td><strong>Portal-Specific Leaderboards</strong></td>
+              <td>Varies by host</td>
+              <td>Independent host scoreboards (such as Lagged)</td>
+              <td>Not synced across Poki, CrazyGames, Coolmath Games, or Math Playground; compare scores within the same host and booster ruleset.</td>
             </tr>
           </tbody>
         </table>
@@ -1050,11 +1101,11 @@ def build_records(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes
 
     <section id="glitches" class="db-prose" aria-labelledby="glitches-title">
       <h2 id="glitches-title">Glitches, Flying Bugs &amp; &ldquo;Infinite Score&rdquo; Reality</h2>
-      <p>Searches for <em>drift boss infinite score glitch</em> and <em>flying glitch</em> largely point to older browser exploits or script edits rather than repeatable gameplay tricks:</p>
+      <p>Searches for <em>drift boss infinite score glitch</em> and <em>flying glitch</em> mainly reference older browser bugs or local console edits rather than reliable gameplay techniques:</p>
       <ul>
-        <li><strong>Old Math Playground glitches:</strong> Several viral 2020–2021 ledge-clip and pause glitches on Math Playground were patched in v3, and most physics-break states freeze the camera or crash the tab before recording a valid high score.</li>
-        <li><strong>DevTools / console edits:</strong> Videos demonstrating &ldquo;infinite coins&rdquo; modify local browser variables in DevTools rather than exploiting an in-game mechanic; these scores are rejected on every community leaderboard.</li>
-        <li><strong>No secret promo codes:</strong> Neither classic nor expanded builds contain a promo code screen. To earn legitimate coins rapidly, stack <a href="/drift-boss/boosters-and-coins/#daily-rewards">Daily Rewards</a> with <a href="/drift-boss/boosters-and-coins/#roi-calculator">Coin Rush</a> after buying the <a href="/drift-boss/cars/">Fire Truck</a>.</li>
+        <li><strong>Older ledge &amp; pause glitches:</strong> Viral browser glitches vary by portal build and are widely patched in newer v3 builds, or freeze the game camera before registering a normal end-of-run score screen.</li>
+        <li><strong>DevTools / storage edits:</strong> Videos demonstrating &ldquo;infinite coins&rdquo; modify local browser variables in DevTools rather than using an in-game mechanic; competitive community challenges separate edited or glitched runs from clean play.</li>
+        <li><strong>No secret promo codes:</strong> Neither classic nor expanded builds contain a promo code screen. To earn coins cleanly, combine <a href="/drift-boss/boosters-and-coins/#daily-rewards">Daily Rewards &amp; Spin-to-Win</a> with <a href="/drift-boss/boosters-and-coins/#roi-calculator">Coin Rush</a> after buying the <a href="/drift-boss/cars/">Fire Truck</a>.</li>
       </ul>
     </section>
 
@@ -1076,14 +1127,14 @@ def build_about(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: 
 
       <h2>What This Section Covers</h2>
       <ul>
-        <li><strong>Platform Comparison:</strong> Feature differences between Poki, CrazyGames, Coolmath Games, and Math Playground builds.</li>
-        <li><strong>Vehicles &amp; Cards:</strong> Exact shop costs, base speed, tire friction values for all {m["car_count"]} classic cars, plus Level 5 card merge math ({m["cards_for_lv5"]} Level 1 cards).</li>
-        <li><strong>Boosters &amp; Economy:</strong> Double Score, Car Insurance, Coin Rush mechanics, break-even ROI calculator, {m["daily_slot_count"]}-slot daily wheel odds, and {m["minigame_count"]} daily minigames.</li>
-        <li><strong>Track Strategy &amp; Troubleshooting:</strong> Speed cap scaling, all {m["track_pattern_count"]} procedural track modules, endurance record context, and browser audio/FPS fixes.</li>
+        <li><strong>Platform Comparison:</strong> Feature differences documented across Poki, CrazyGames, Coolmath Games, and Math Playground builds.</li>
+        <li><strong>Vehicles &amp; Cards:</strong> Exact shop costs, base speed, tire friction values for all {m["car_count"]} classic cars, plus Coolmath Level 5 card merge math ({m["cards_for_lv5"]} Level 1 cards).</li>
+        <li><strong>Boosters &amp; Economy:</strong> Double Score, Car Insurance, Coin Rush mechanics, break-even estimator, the {m["daily_slot_count"]}-reward Daily cycle and Spin-to-Win random wheel, and {m["minigame_count"]} daily minigames.</li>
+        <li><strong>Track Strategy &amp; Troubleshooting:</strong> Physics time scaling cap, all {m["track_pattern_count"]} procedural track modules, community endurance record context, and browser audio/FPS fixes.</li>
       </ul>
 
       <h2>How Data Is Verified</h2>
-      <p>Vehicle friction values, booster prices, reward slot tables, and speed scaling caps are cross-checked against the publicly served HTML5 client build alongside official portal pages on Coolmath Games, CrazyGames, Poki, and MarketJS. All in-game screenshots and vehicle thumbnails on this section are captured directly from the live browser build. Last full check: <strong>{esc(pages_cfg["updated"])}</strong> ({esc(pages_cfg["version_label"])}).</p>
+      <p>Vehicle friction values, booster prices, reward slot tables, and physics scaling caps are verified against the publicly served classic v3 HTML5 client build alongside official portal pages on Coolmath Games, CrazyGames, Poki, and MarketJS. All in-game screenshots and vehicle thumbnails on this section are captured directly from the live browser build. Last full check: <strong>{esc(pages_cfg["updated"])}</strong> ({esc(pages_cfg["version_label"])}).</p>
 
       <h2>Corrections &amp; Updates</h2>
       <p>If a web portal updates its Drift Boss build, changes booster costs, or adds new vehicles, send the platform URL and details via our <a href="/drift-boss/contact/">Drift Boss Contact page</a>.</p>
@@ -1148,7 +1199,7 @@ def update_privacy_html(pages_cfg: dict) -> None:
 def update_home_more_games(pages_cfg: dict, m: dict) -> None:
     p = ROOT / "index.html"
     txt = p.read_text(encoding="utf-8")
-    w, h = webp_size("/assets/drift-boss/frames/drift-corner-action.webp")
+    w, h = webp_size("/assets/drift-boss/frames/drift-zigzag-track.webp")
     block = f"""    <!-- MORE_GAMES_START -->
     <section id="more-games" class="more-games-section" style="padding:3rem 0;border-top:1px solid var(--border-color);background:var(--bg-secondary);scroll-margin-top:90px;">
         <div class="container">
@@ -1157,10 +1208,10 @@ def update_home_more_games(pages_cfg: dict, m: dict) -> None:
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:1.25rem;">
                 <article style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;">
                     <a href="/drift-boss/" style="display:block;text-decoration:none;color:inherit;">
-                        <img src="/assets/drift-boss/frames/drift-corner-action.webp" alt="Fire Truck drifting on the striped Drift Boss track" width="{w}" height="{h}" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;">
+                        <img src="/assets/drift-boss/frames/drift-zigzag-track.webp" alt="Fire Truck staying centered on the striped Drift Boss zigzag track" width="{w}" height="{h}" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;">
                         <div style="padding:1rem 1.15rem;">
                             <h3 style="font-size:1.2rem;color:var(--text-primary);margin:0 0 0.4rem;">Drift Boss Guide Hub</h3>
-                            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 0.75rem;">Verified grip stats for all {m["car_count"]} cars, booster ROI calculator, {m["track_pattern_count"]} track patterns, and Poki vs Coolmath vs CrazyGames builds.</p>
+                            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 0.75rem;">Verified grip stats for all {m["car_count"]} cars, booster break-even tool, {m["track_pattern_count"]} track patterns, and Poki vs Coolmath vs CrazyGames builds.</p>
                             <span style="display:inline-block;font-weight:600;color:var(--accent-ice);font-size:0.9rem;">Open Drift Boss Hub &rarr;</span>
                         </div>
                     </a>
@@ -1184,7 +1235,6 @@ def update_home_more_games(pages_cfg: dict, m: dict) -> None:
 
 def update_sitemap(pages_cfg: dict) -> None:
     p = ROOT / "sitemap.xml"
-    raw = p.read_text(encoding="utf-8")
     tree = ET.parse(p)
     root = tree.getroot()
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -1209,7 +1259,6 @@ def update_sitemap(pages_cfg: dict) -> None:
         new_entries.append({"loc": loc, "lastmod": pg["updated"], "changefreq": freq, "priority": prio})
 
     new_locs = {e["loc"] for e in new_entries}
-    # Preserve original insertion index of first /drift-boss/ entry if present
     first_idx = None
     kept = []
     for item in existing:
@@ -1217,7 +1266,6 @@ def update_sitemap(pages_cfg: dict) -> None:
             if first_idx is None:
                 first_idx = len(kept)
             continue
-        # Bump homepage & privacy lastmod monotonically when modified
         if item["loc"] in (origin + "/", origin + "/privacy") and item["lastmod"] < pages_cfg["updated"]:
             item["lastmod"] = pages_cfg["updated"]
         kept.append(item)
@@ -1256,7 +1304,7 @@ def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) ->
     return kept
 
 
-def update_integrations(pages_cfg: dict, js_hash: str) -> None:
+def update_integrations(pages_cfg: dict, js_hash: str, js_full_sha: str) -> None:
     p = ROOT / "config" / "integrations.json"
     cfg = json.loads(p.read_text(encoding="utf-8-sig"))
     all_files = [pg["file"] for pg in pages_cfg["pages"]]
@@ -1277,7 +1325,7 @@ def update_integrations(pages_cfg: dict, js_hash: str) -> None:
         "enabled": True,
         "include": all_files,
         "exclude": [],
-        "authorization": "2026-12-23 /yanjiu Drift Boss GAME_HUB local UI script (mobile nav toggle, car filter, card & booster calculators); zero third-party network calls.",
+        "authorization": "2026-12-23 /yanjiu Drift Boss GAME_HUB local UI script (mobile nav toggle, car filter, card & booster calculators); full 64-hex file_sha256 verified.",
         "checks": [
             {
                 "tag": "script",
@@ -1285,6 +1333,7 @@ def update_integrations(pages_cfg: dict, js_hash: str) -> None:
                 "count": 1,
                 "attrs": {"src": f"/assets/drift-boss/drift-boss.js?v={js_hash}"},
                 "boolean_attrs": ["defer"],
+                "file_sha256": js_full_sha,
             }
         ],
     }
@@ -1307,14 +1356,20 @@ def verify_outputs(pages_cfg: dict, game: dict, m: dict) -> None:
         raise RuntimeError("Cars page coin totals missing")
     if f"= {m['cards_for_lv5']} Level 1 cards" not in cars_html:
         raise RuntimeError("Cars page Level 5 card formula mismatch")
+    if 'id="db-calc-config"' not in cars_html:
+        raise RuntimeError("Cars page missing embedded calculator config")
 
     boosters_html = (ROOT / "drift-boss" / "boosters-and-coins" / "index.html").read_text(encoding="utf-8")
-    if f"{m['daily_avg_value']:.2f}" not in boosters_html:
-        raise RuntimeError("Boosters page daily wheel average value mismatch")
+    if f"{m['daily_avg_value']:.2f}" not in boosters_html or f"{m['daily_cash_avg']:.2f}" not in boosters_html:
+        raise RuntimeError("Boosters page derived reward averages mismatch")
+    if 'id="db-calc-config"' not in boosters_html:
+        raise RuntimeError("Boosters page missing embedded calculator config")
 
     hub_html = (ROOT / "drift-boss" / "index.html").read_text(encoding="utf-8")
     if 'id="faq"' not in hub_html or "FAQPage" not in hub_html:
         raise RuntimeError("Hub page missing visible #faq or FAQPage JSON-LD")
+    if "/assets/drift-boss/frames/drift-zigzag-track.webp" not in hub_html:
+        raise RuntimeError("Hub hero image must use on-track drift-zigzag-track.webp")
 
     for pg in pages_cfg["pages"]:
         fp = ROOT / pg["file"]
@@ -1336,6 +1391,7 @@ def main() -> int:
         "hub": lf_hash("/assets/drift-boss/hub.css"),
         "js": lf_hash("/assets/drift-boss/drift-boss.js"),
     }
+    js_full_sha = raw_sha256("/assets/drift-boss/drift-boss.js")
 
     builders = {
         "hub": build_hub,
@@ -1355,7 +1411,7 @@ def main() -> int:
     update_privacy_html(pages_cfg)
     update_home_more_games(pages_cfg, m)
     update_sitemap(pages_cfg)
-    update_integrations(pages_cfg, asset_hashes["js"])
+    update_integrations(pages_cfg, asset_hashes["js"], js_full_sha)
     verify_outputs(pages_cfg, game, m)
     print(f"Built {len(pages_cfg['pages'])} Drift Boss pages + synced privacy, index More Games, sitemap, and integrations.")
     return 0

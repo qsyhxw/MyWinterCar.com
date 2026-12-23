@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://mywintercar.com/drift-boss/world-record-and-glitches/">
   <meta property="og:image" content="https://mywintercar.com/assets/drift-boss/frames/settings-audio-ui.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/drift-boss/theme.css?v=6ca26a5d34">
+  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/drift-boss/theme.css?v=54f69949b2">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0QRC4NKKP"></script>
   <script>
       window.dataLayer = window.dataLayer || [];
@@ -59,20 +59,21 @@
       <p class="db-answer-label">Quick Fixes for Common Drift Boss Issues</p>
       <ol>
         <li><strong>No sound:</strong> Open main menu <em>Settings</em> (gear icon) and raise Music/SFX sliders.</li>
-        <li><strong>Lag or stutter:</strong> Enable browser hardware acceleration; shadows auto-disable below <strong>40 FPS</strong>.</li>
+        <li><strong>Lag or stutter:</strong> Enable hardware acceleration; classic builds auto-reduce effects if entry FPS averages under <strong>40 FPS</strong> (or stays under <strong>57 FPS</strong> once already reduced).</li>
         <li><strong>Spacebar stuck:</strong> Click once inside the game canvas to refocus keyboard input.</li>
-        <li><strong>Lost progress:</strong> Browser wipes clear local saves; sign into CrazyGames for cloud sync.</li>
+        <li><strong>Lost progress:</strong> Browser wipes clear local saves; sign into CrazyGames for account progress saving.</li>
       </ol>
     </div>
 
     <nav class="db-toc" aria-label="On this page">
       <a href="#troubleshooting-table">Symptom &amp; Fix Table</a>
-      <a href="#world-record">World Record Benchmarks</a>
+      <a href="#world-record">World Record Context</a>
       <a href="#glitches">Glitches &amp; Infinite Score Myths</a>
     </nav>
 
     <section id="troubleshooting-table" aria-labelledby="fix-table-title">
       <h2 id="fix-table-title">Drift Boss Troubleshooting Matrix</h2>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -90,59 +91,53 @@
             </tr>
             <tr>
               <td><strong>Stuttering / input delay</strong></td>
-              <td>Software WebGL rendering or low frame rate triggering physics jitter.</td>
-              <td>Turn on hardware acceleration in Chrome/Edge settings; keep frame rate above 40 FPS so shadows and physics tick cleanly.</td>
+              <td>Software WebGL rendering or low frame rate when starting a run.</td>
+              <td>Turn on hardware acceleration in Chrome/Edge. On run start, the classic client samples average FPS and enables low-effect mode below <strong>40 FPS</strong> (requiring <strong>57+ FPS</strong> to restore full effects).</td>
             </tr>
             <tr>
               <td><strong>Missing cards or minigames</strong></td>
-              <td>Playing Classic 8-car build (Poki / Math Playground) instead of Expanded build.</td>
-              <td>Switch to Coolmath Games or CrazyGames for the 4 daily minigames and Level 5 card chests.</td>
+              <td>Playing a classic 8-car build (such as Math Playground v3 or Poki) instead of an expanded portal build.</td>
+              <td>Play on Coolmath Games for both the 4 daily minigames and Level 5 card chests, or CrazyGames for the 4 bonus minigames.</td>
             </tr>
             <tr>
               <td><strong>High score reset after restart</strong></td>
               <td>Incognito mode, school Chromebook profile wipe, or cleared browser cookies/localStorage.</td>
-              <td>Use a normal browser profile or log into CrazyGames to bind your score and coins to an account.</td>
+              <td>Use a persistent browser profile or sign into a CrazyGames account to save your high score and coin balance.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <figure class="db-figure">
         <img src="/assets/drift-boss/frames/settings-audio-ui.webp" alt="Drift Boss Settings menu showing separate sliders for background music and sound effects" width="672" height="480" loading="eager" decoding="async">
-        <figcaption>In-game Settings popup accessed from the main menu gear button—adjust Music (top) and SFX (bottom) independently.</figcaption>
+        <figcaption>Classic v3 Settings popup accessed from the main menu gear button—adjust Music (top) and SFX (bottom) independently.</figcaption>
       </figure>
     </section>
 
     <section id="world-record" class="db-prose" aria-labelledby="wr-title">
       <h2 id="wr-title">Drift Boss World Record Status</h2>
-      <p>MarketJS does <strong>not operate an official global leaderboard</strong> for Drift Boss (confirmed in Poki&rsquo;s official FAQ). Score claims are tracked independently across YouTube endurance recordings and individual portal leaderboards such as Lagged.</p>
+      <p>MarketJS does <strong>not operate an official global leaderboard</strong> for Drift Boss (explicitly confirmed in Poki&rsquo;s FAQ). Because portals host slightly different builds and independent scoreboards, all high-score figures below are <strong>community-reported benchmarks</strong> rather than developer-certified world records:</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
             <tr>
               <th>Category</th>
-              <th>Documented Benchmark</th>
-              <th>Evidence Basis</th>
-              <th>Notes</th>
+              <th>Community-Reported Benchmark</th>
+              <th>Source &amp; Evidence Scope</th>
+              <th>Comparison Caveat</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Community Endurance Run (Unassisted)</strong></td>
+              <td><strong>Documented Full YouTube Run</strong></td>
               <td class="db-num">63,257 points</td>
-              <td>Full 53-minute uncut YouTube run (Vampyro111)</td>
-              <td>Widely cited clean endurance reference; requires over 50 minutes at 2.0x capped speed with Double Score.</td>
+              <td>53:17 full-length YouTube upload by Vampyro111 (community-reported)</td>
+              <td>Recorded on a browser portal run; check booster usage (such as Double Score / Car Insurance) and portal build before comparing directly against unboosted classic runs.</td>
             </tr>
             <tr>
-              <td><strong>Extended Portal / Community Claims</strong></td>
-              <td class="db-num">74,501+ points</td>
-              <td>Portal leaderboards &amp; individual uploads</td>
-              <td>Portal builds differ slightly in ad pauses and booster availability, so compare runs within the same host.</td>
-            </tr>
-            <tr>
-              <td><strong>Lowest Possible Score Challenge</strong></td>
-              <td class="db-num">8 points</td>
-              <td>Community challenge recordings</td>
-              <td>Driven immediately off the first tile past the start gate once scoring activates.</td>
+              <td><strong>Portal-Specific Leaderboards</strong></td>
+              <td>Varies by host</td>
+              <td>Independent host scoreboards (such as Lagged)</td>
+              <td>Not synced across Poki, CrazyGames, Coolmath Games, or Math Playground; compare scores within the same host and booster ruleset.</td>
             </tr>
           </tbody>
         </table>
@@ -151,11 +146,11 @@
 
     <section id="glitches" class="db-prose" aria-labelledby="glitches-title">
       <h2 id="glitches-title">Glitches, Flying Bugs &amp; &ldquo;Infinite Score&rdquo; Reality</h2>
-      <p>Searches for <em>drift boss infinite score glitch</em> and <em>flying glitch</em> largely point to older browser exploits or script edits rather than repeatable gameplay tricks:</p>
+      <p>Searches for <em>drift boss infinite score glitch</em> and <em>flying glitch</em> mainly reference older browser bugs or local console edits rather than reliable gameplay techniques:</p>
       <ul>
-        <li><strong>Old Math Playground glitches:</strong> Several viral 2020–2021 ledge-clip and pause glitches on Math Playground were patched in v3, and most physics-break states freeze the camera or crash the tab before recording a valid high score.</li>
-        <li><strong>DevTools / console edits:</strong> Videos demonstrating &ldquo;infinite coins&rdquo; modify local browser variables in DevTools rather than exploiting an in-game mechanic; these scores are rejected on every community leaderboard.</li>
-        <li><strong>No secret promo codes:</strong> Neither classic nor expanded builds contain a promo code screen. To earn legitimate coins rapidly, stack <a href="/drift-boss/boosters-and-coins/#daily-rewards">Daily Rewards</a> with <a href="/drift-boss/boosters-and-coins/#roi-calculator">Coin Rush</a> after buying the <a href="/drift-boss/cars/">Fire Truck</a>.</li>
+        <li><strong>Older ledge &amp; pause glitches:</strong> Viral browser glitches vary by portal build and are widely patched in newer v3 builds, or freeze the game camera before registering a normal end-of-run score screen.</li>
+        <li><strong>DevTools / storage edits:</strong> Videos demonstrating &ldquo;infinite coins&rdquo; modify local browser variables in DevTools rather than using an in-game mechanic; competitive community challenges separate edited or glitched runs from clean play.</li>
+        <li><strong>No secret promo codes:</strong> Neither classic nor expanded builds contain a promo code screen. To earn coins cleanly, combine <a href="/drift-boss/boosters-and-coins/#daily-rewards">Daily Rewards &amp; Spin-to-Win</a> with <a href="/drift-boss/boosters-and-coins/#roi-calculator">Coin Rush</a> after buying the <a href="/drift-boss/cars/">Fire Truck</a>.</li>
       </ul>
     </section>
 
@@ -201,6 +196,6 @@
       </div>
     </div>
   </footer>
-  <script defer src="/assets/drift-boss/drift-boss.js?v=b398f04738"></script>
+  <script defer src="/assets/drift-boss/drift-boss.js?v=a90076c82a"></script>
 </body>
 </html>

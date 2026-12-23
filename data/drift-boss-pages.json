@@ -26,7 +26,7 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-23",
-      "og_image": "/assets/drift-boss/frames/drift-corner-action.webp"
+      "og_image": "/assets/drift-boss/frames/drift-zigzag-track.webp"
     },
     {
       "id": "cars",
@@ -139,7 +139,7 @@
       "footer": false,
       "plain": true,
       "updated": "2026-12-23",
-      "og_image": "/assets/drift-boss/frames/drift-corner-action.webp"
+      "og_image": "/assets/drift-boss/frames/drift-zigzag-track.webp"
     },
     {
       "id": "contact",
@@ -156,7 +156,7 @@
       "footer": false,
       "plain": true,
       "updated": "2026-12-23",
-      "og_image": "/assets/drift-boss/frames/drift-corner-action.webp"
+      "og_image": "/assets/drift-boss/frames/drift-zigzag-track.webp"
     }
   ],
   "hub_extra_cards": [

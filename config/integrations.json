@@ -536,18 +536,19 @@
         "drift-boss/contact/index.html"
       ],
       "exclude": [],
-      "authorization": "2026-12-23 /yanjiu Drift Boss GAME_HUB local UI script (mobile nav toggle, car filter, card & booster calculators); zero third-party network calls.",
+      "authorization": "2026-12-23 /yanjiu Drift Boss GAME_HUB local UI script (mobile nav toggle, car filter, card & booster calculators); full 64-hex file_sha256 verified.",
       "checks": [
         {
           "tag": "script",
           "location": "body",
           "count": 1,
           "attrs": {
-            "src": "/assets/drift-boss/drift-boss.js?v=b398f04738"
+            "src": "/assets/drift-boss/drift-boss.js?v=a90076c82a"
           },
           "boolean_attrs": [
             "defer"
-          ]
+          ],
+          "file_sha256": "a90076c82a90d09c559cb6bf08eaef097792b9ada34bae0f94b9ec96f5c08d02"
         }
       ]
     }

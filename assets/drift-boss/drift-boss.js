@@ -2,6 +2,27 @@
 (function () {
   'use strict';
 
+  function parseNonNegInt(raw, maxVal) {
+    var trimmed = String(raw == null ? '' : raw).trim();
+    if (!trimmed) return 0;
+    var num = Number(trimmed);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    var floored = Math.floor(num);
+    return typeof maxVal === 'number' ? Math.min(floored, maxVal) : floored;
+  }
+
+  function readCalcConfig() {
+    var el = document.getElementById('db-calc-config');
+    if (!el) return {};
+    try {
+      return JSON.parse(el.textContent || '{}');
+    } catch (_err) {
+      return {};
+    }
+  }
+
+  var calcCfg = readCalcConfig();
+
   /* 1. Mobile Navigation Toggle */
   var menuBtn = document.querySelector('[data-db-menu-btn]');
   var navEl = document.querySelector('[data-db-nav]');
@@ -94,9 +115,7 @@
       });
     }
     if (tierSelect) {
-      tierSelect.addEventListener('change', function () {
-        applyCars();
-      });
+      tierSelect.addEventListener('change', applyCars);
     }
     if (sortSelect) {
       sortSelect.addEventListener('change', applyCars);
@@ -113,9 +132,18 @@
     applyCars();
   }
 
-  /* 3. Coolmath / CrazyGames Level 5 Card Merge Calculator (3^4 = 81 L1 cards) */
+  /* 3. Coolmath Level 5 Card Merge Calculator (parameters sourced from page JSON config) */
   var cardCalc = document.getElementById('card-calculator');
-  if (cardCalc) {
+  if (cardCalc && calcCfg.card_system) {
+    var cs = calcCfg.card_system;
+    var mergeN = Number(cs.copies_per_merge);
+    var unlockLv = Number(cs.unlock_level);
+    var adBonus = Number(cs.ad_bonus_cards);
+    var totalTarget = Math.pow(mergeN, unlockLv - 1);
+    var w2 = mergeN;
+    var w3 = mergeN * mergeN;
+    var w4 = mergeN * mergeN * mergeN;
+
     var l1 = document.getElementById('calc-l1');
     var l2 = document.getElementById('calc-l2');
     var l3 = document.getElementById('calc-l3');
@@ -123,27 +151,26 @@
     var cardOut = document.getElementById('card-calc-output');
 
     function updateCardCalc() {
-      var n1 = Math.max(0, parseInt(l1.value, 10) || 0);
-      var n2 = Math.max(0, parseInt(l2.value, 10) || 0);
-      var n3 = Math.max(0, parseInt(l3.value, 10) || 0);
-      var n4 = Math.max(0, parseInt(l4.value, 10) || 0);
-      var totalTarget = 81;
-      var currentEquiv = n1 + n2 * 3 + n3 * 9 + n4 * 27;
+      var n1 = parseNonNegInt(l1 ? l1.value : 0, totalTarget);
+      var n2 = parseNonNegInt(l2 ? l2.value : 0, Math.ceil(totalTarget / w2));
+      var n3 = parseNonNegInt(l3 ? l3.value : 0, Math.ceil(totalTarget / w3));
+      var n4 = parseNonNegInt(l4 ? l4.value : 0, Math.ceil(totalTarget / w4));
+      var currentEquiv = n1 + n2 * w2 + n3 * w3 + n4 * w4;
       var remaining = Math.max(0, totalTarget - currentEquiv);
-      var adPacks = Math.ceil(remaining / 10);
+      var adPacksMin = Math.ceil(remaining / adBonus);
 
       cardOut.textContent = '';
       var p1 = document.createElement('p');
       var strong1 = document.createElement('strong');
       strong1.textContent = remaining === 0
-        ? 'Unlock ready: you already hold ' + currentEquiv + ' / 81 Level 1 card equivalents.'
-        : 'Still needed: ' + remaining + ' Level 1 cards (' + currentEquiv + ' / 81 collected).';
+        ? 'Unlock ready: you already hold ' + currentEquiv + ' / ' + totalTarget + ' Level 1 card equivalents.'
+        : 'Still needed: ' + remaining + ' Level 1 cards (' + currentEquiv + ' / ' + totalTarget + ' collected).';
       p1.appendChild(strong1);
 
       var p2 = document.createElement('p');
       p2.textContent = remaining === 0
-        ? 'Merge triples up to Level 5 in your card garage to unlock the special vehicle.'
-        : 'At 1 card per minute chest (assuming matching drops), that takes at least ' + remaining + ' matching chest pulls, or ' + adPacks + ' ad-bonus 10-card packs.';
+        ? 'Merge triples up to Level ' + unlockLv + ' in your Coolmath card garage to unlock the vehicle.'
+        : 'Theoretical minimum (assuming every drop matches the target car): ' + remaining + ' minute-chest pulls, or ' + adPacksMin + ' ad-bonus ' + adBonus + '-card packs. Random pool drops increase actual pulls required.';
 
       cardOut.appendChild(p1);
       cardOut.appendChild(p2);
@@ -155,56 +182,67 @@
     updateCardCalc();
   }
 
-  /* 4. Booster & Coin Rush ROI Calculator */
+  /* 4. Booster & Coin Rush Break-Even Calculator (parameters sourced from page JSON config) */
   var roiCalc = document.getElementById('roi-calculator');
-  if (roiCalc) {
+  if (roiCalc && calcCfg.booster_prices) {
+    var pDS = Number(calcCfg.booster_prices['double-score']);
+    var pCI = Number(calcCfg.booster_prices['car-insurance']);
+    var pCR = Number(calcCfg.booster_prices['coin-rush']);
+
     var scoreIn = document.getElementById('roi-score');
     var coinsIn = document.getElementById('roi-coins');
+    var multSel = document.getElementById('roi-mult');
+    var pairSel = document.getElementById('roi-pair');
     var roiOut = document.getElementById('roi-calc-output');
 
     function updateRoiCalc() {
-      var avgScore = Math.max(0, parseInt(scoreIn.value, 10) || 0);
-      var normalCoins = Math.max(0, parseInt(coinsIn.value, 10) || 0);
-      /* Source rule: normal spawns 1 coin tile every 4-7 tiles (avg 5.5); Coin Rush sets hasCoin=true on every tile (~4.5x-5.5x density, conservative 4x realized pickup) */
-      var estRushCoins = Math.round(normalCoins * 4.0);
-      var rushNet = estRushCoins - 75 - normalCoins;
+      var avgScore = parseNonNegInt(scoreIn ? scoreIn.value : 0, 1000000);
+      var normalCoins = parseNonNegInt(coinsIn ? coinsIn.value : 0, 50000);
+      var mult = Number(multSel ? multSel.value : 3.0);
+      if (!Number.isFinite(mult) || mult <= 1) mult = 3.0;
+      var pairMode = pairSel ? pairSel.value : 'rush-only';
+      var bundleCost = pairMode === 'rush-insurance' ? (pCR + pCI) : pCR;
+      var bundleLabel = pairMode === 'rush-insurance'
+        ? 'Coin Rush (' + pCR + 'c) + Car Insurance (' + pCI + 'c) = ' + bundleCost + 'c total'
+        : 'Coin Rush only (' + pCR + 'c)';
+
+      var estTotalCoins = Math.round(normalCoins * mult);
+      var extraCoins = estTotalCoins - normalCoins;
+      var netVsUnboosted = extraCoins - bundleCost;
+      var breakEvenNormal = Math.ceil(bundleCost / (mult - 1));
       var doubleScoreOut = avgScore * 2;
 
       roiOut.textContent = '';
       var p1 = document.createElement('p');
       var s1 = document.createElement('strong');
-      s1.textContent = 'Coin Rush (75 coins): ';
+      s1.textContent = bundleLabel + ': ';
       p1.appendChild(s1);
-      if (rushNet > 0) {
-        p1.appendChild(document.createTextNode('Estimated ~' + estRushCoins + ' coins collected (about +' + rushNet + ' extra net profit vs running unboosted). Worth activating for coin farming.'));
+      if (netVsUnboosted > 0) {
+        p1.appendChild(document.createTextNode('At ' + mult.toFixed(1) + 'x pickup, estimated ' + estTotalCoins + ' total coins (+' + extraCoins + ' extra vs unboosted, +' + netVsUnboosted + ' net profit after ' + bundleCost + 'c cost). Break-even requires at least ' + breakEvenNormal + ' unboosted coins per run.'));
       } else {
-        p1.appendChild(document.createTextNode('Estimated ~' + estRushCoins + ' coins collected (' + rushNet + ' net vs running unboosted). Skip Coin Rush until your unboosted runs average at least 26+ coins (~350+ score).'));
+        p1.appendChild(document.createTextNode('At ' + mult.toFixed(1) + 'x pickup, estimated ' + estTotalCoins + ' total coins (+' + extraCoins + ' extra vs unboosted, ' + netVsUnboosted + ' net after ' + bundleCost + 'c cost). Break-even needs at least ' + breakEvenNormal + ' unboosted coins per run at this multiplier.'));
       }
 
       var p2 = document.createElement('p');
       var s2 = document.createElement('strong');
-      s2.textContent = 'Double Score (25 coins): ';
+      s2.textContent = 'Double Score (' + pDS + 'c): ';
       p2.appendChild(s2);
-      p2.appendChild(document.createTextNode('Projects ~' + doubleScoreOut + ' points on this run (score only, no extra coins). ' + (avgScore >= 500 ? 'Strong pick for personal-best attempts.' : 'Save coins for the Fire Truck first; activate once you pass 500 base points reliably.')));
-
-      var p3 = document.createElement('p');
-      var s3 = document.createElement('strong');
-      s3.textContent = 'Car Insurance (50 coins): ';
-      p3.appendChild(s3);
-      p3.appendChild(document.createTextNode(avgScore >= 400 ? 'Recommended paired with Double Score or Coin Rush to protect deep runs.' : 'Hold off until you consistently survive past early zigzags.'));
+      p2.appendChild(document.createTextNode('Projects ' + doubleScoreOut + ' points from a ' + avgScore + '-point base run (score only, 0 extra coins). Score does not affect Coin Rush coin profit.'));
 
       roiOut.appendChild(p1);
       roiOut.appendChild(p2);
-      roiOut.appendChild(p3);
     }
 
-    [scoreIn, coinsIn].forEach(function (el) {
-      if (el) el.addEventListener('input', updateRoiCalc);
+    [scoreIn, coinsIn, multSel, pairSel].forEach(function (el) {
+      if (el) {
+        el.addEventListener('input', updateRoiCalc);
+        el.addEventListener('change', updateRoiCalc);
+      }
     });
     updateRoiCalc();
   }
 
-  /* 5. Daily Rewards Table Sorter */
+  /* 5. Daily & Spin Rewards Table Sorter */
   var dailyTable = document.getElementById('daily-table');
   var dailySort = document.getElementById('daily-sort');
   if (dailyTable && dailySort) {

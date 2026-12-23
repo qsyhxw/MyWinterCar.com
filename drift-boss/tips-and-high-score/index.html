@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://mywintercar.com/drift-boss/tips-and-high-score/">
   <meta property="og:image" content="https://mywintercar.com/assets/drift-boss/frames/drift-zigzag-track.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/drift-boss/theme.css?v=6ca26a5d34">
+  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/drift-boss/theme.css?v=54f69949b2">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0QRC4NKKP"></script>
   <script>
       window.dataLayer = window.dataLayer || [];
@@ -52,7 +52,7 @@
     <p class="db-meta-line">
       <span>Drift Boss Guide Hub · Updated 2026-12-23</span>
       <span class="db-pill db-pill-dark">10 Track Patterns</span>
-      <span class="db-pill db-pill-lime">Speed Cap: 2.0x (Diff 12)</span>
+      <span class="db-pill db-pill-lime">Physics Cap: 2.0x (Diff 12)</span>
     </p>
 
     <div class="db-answer">
@@ -62,30 +62,31 @@
         <li><strong>Read two corners ahead</strong> as a tap/hold rhythm instead of staring at the hood.</li>
         <li><strong>Center-tap on straightaways</strong> before narrow HalfLine bridges.</li>
         <li><strong>Steer mid-air off ramps</strong> to align your wheels before landing.</li>
-        <li><strong>Skip outer-edge bait coins</strong>; survival pays 10 pts/sec (20 with Double Score).</li>
+        <li><strong>Skip outer-edge bait coins</strong>; classic survival pays 10 pts/sec (20 with Double Score).</li>
         <li><strong>Buy the Fire Truck (500c) first</strong> for 0.055 grip (+57.1%).</li>
       </ol>
     </div>
 
     <nav class="db-toc" aria-label="On this page">
-      <a href="#speed-cap">Speed Scaling &amp; Endless Rules</a>
+      <a href="#speed-cap">Physics Time Scaling</a>
       <a href="#track-patterns">All 10 Track Patterns</a>
       <a href="#controls-setup">Desktop vs Mobile Setup</a>
     </nav>
 
     <section id="speed-cap" class="db-prose" aria-labelledby="speed-title">
-      <h2 id="speed-title">Speed Cap Formula &amp; Endless Track Truth</h2>
-      <p>There is <strong>no final level or finish line</strong> in Drift Boss. Every run starts at a physics time factor of <strong>1.4x</strong> and increases by <strong>+0.05x</strong> every 3 generated track segments. Once difficulty reaches level <strong>12</strong>, speed locks permanently at <strong>2.0x</strong> (about 1.43x starting tempo).</p>
-      <p>That ceiling is why high-score players settle into a steady rhythm after the first minute: survive until difficulty 12 and the game never accelerates past your reaction window again.</p>
+      <h2 id="speed-title">Physics Time Scaling &amp; Endless Track Truth</h2>
+      <p>There is <strong>no final level or finish line</strong> in Drift Boss. In the classic client, every run starts at a physics time factor of <strong>1.4x</strong> and increases by <strong>+0.05x</strong> every 3 generated track modules. Once difficulty reaches level <strong>12</strong>, the physics time factor locks permanently at <strong>2.0x</strong> (about 1.43x starting tempo).</p>
+      <p>Because acceleration stops once difficulty hits 12, deep runs become a pure consistency test—your corner timing cadence stays fixed for the rest of the session.</p>
       <figure class="db-figure">
-        <img src="/assets/drift-boss/frames/drift-start-line.webp" alt="Fire Truck crossing the Drift Boss start gate with Car Insurance ready" width="960" height="540" loading="eager" decoding="async">
-        <figcaption>Score counting starts the moment your car crosses the start gate (+10 pts/sec base, +20 pts/sec with Double Score).</figcaption>
+        <img src="/assets/drift-boss/frames/drift-start-line.webp" alt="Fire Truck crossing the Drift Boss start gate with Car Insurance icon displayed at the bottom" width="960" height="540" loading="eager" decoding="async">
+        <figcaption>Classic gameplay capture at the start gate where timed scoring begins (+10 pts/sec base, +20 pts/sec with Double Score).</figcaption>
       </figure>
     </section>
 
     <section id="track-patterns" aria-labelledby="patterns-title">
       <h2 id="patterns-title">All 10 Procedural Track Patterns &amp; How to Clear Them</h2>
-      <p>As difficulty climbs from 0 to 9, the track generator unlocks 10 distinct geometry modules. Above difficulty 9, the easiest flat modules gradually phase out of the minimum random floor (capping at pattern #3), making narrow and split tiles appear more frequently:</p>
+      <p>As difficulty climbs from 0 to 9, the track generator unlocks 10 distinct geometry modules. Above difficulty 9, the minimum random floor rises up to pattern #3, making narrower and split modules appear more frequently:</p>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -104,12 +105,12 @@
         </table>
       </div>
       <figure class="db-figure">
-        <img src="/assets/drift-boss/frames/drift-zigzag-track.webp" alt="High-angle Drift Boss view showing consecutive 90-degree zigzag bends and curved tire skid marks" width="960" height="540" loading="lazy" decoding="async">
-        <figcaption>ZigZag sequences demand rhythmic short presses rather than sustained holds; release just before the car nose aligns with the left rail.</figcaption>
+        <img src="/assets/drift-boss/frames/drift-zigzag-track.webp" alt="Fire Truck centered cleanly on the striped Drift Boss track after clearing consecutive 90-degree zigzag bends" width="960" height="540" loading="lazy" decoding="async">
+        <figcaption>Clean corner line: releasing early keeps the Fire Truck centered inside the lane through consecutive 90-degree bends.</figcaption>
       </figure>
       <figure class="db-figure">
-        <img src="/assets/drift-boss/frames/drift-corner-action.webp" alt="Fire Truck executing a tight right drift with smoke trails on an elevated corner" width="960" height="540" loading="lazy" decoding="async">
-        <figcaption>Entering corners from the middle stripe leaves maximum error margin if a HalfLine or SplitLine follows immediately.</figcaption>
+        <img src="/assets/drift-boss/frames/drift-corner-action.webp" alt="Fire Truck sliding off the outer edge of a right-hand corner due to holding the drift input too long" width="960" height="540" loading="lazy" decoding="async">
+        <figcaption>Common mistake: holding the button a fraction of a second too late sends the chassis past the outer track edge into the void.</figcaption>
       </figure>
     </section>
 
@@ -118,7 +119,7 @@
       <div class="db-card-grid">
         <div class="db-card">
           <h3>Desktop: Prefer Spacebar Over Mouse</h3>
-          <p>Both Left-Click and Spacebar trigger the exact same right-turn input, but a mechanical or laptop Spacebar delivers steadier timing on rapid ZigZag taps without accidental mouse cursor drift off the canvas.</p>
+          <p>Both Left-Click and Spacebar trigger the exact same right-turn input, but Spacebar avoids accidental cursor drift outside the game canvas during rapid ZigZag taps.</p>
         </div>
         <div class="db-card">
           <h3>Mobile &amp; Tablet: Play in Portrait Mode</h3>
@@ -169,6 +170,6 @@
       </div>
     </div>
   </footer>
-  <script defer src="/assets/drift-boss/drift-boss.js?v=b398f04738"></script>
+  <script defer src="/assets/drift-boss/drift-boss.js?v=a90076c82a"></script>
 </body>
 </html>

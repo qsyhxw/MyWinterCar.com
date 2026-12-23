@@ -10,5 +10,13 @@
   "/save-editor-guide": {
     "max_external": 4,
     "reason": "Tool download entries (v3.20 review 2026-11-12)"
+  },
+  "/drift-boss/about/": {
+    "min_images": 0,
+    "reason": "Section About trust page (02 §5.1 plain trust page)"
+  },
+  "/drift-boss/contact/": {
+    "min_images": 0,
+    "reason": "Section Contact trust page (02 §5.1 plain trust page)"
   }
 }

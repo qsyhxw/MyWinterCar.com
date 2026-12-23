@@ -176,5 +176,44 @@ class GuardTests(unittest.TestCase):
         self.assertIn('BASELINE_NOT_CHECKED', first.stdout)
 
 
+    def test_file_sha256_detects_tampered_local_script(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            js_path = root / 'assets' / 'local.js'
+            js_path.parent.mkdir(parents=True, exist_ok=True)
+            js_bytes = b"console.log('ok');\n"
+            js_path.write_bytes(js_bytes)
+            good_sha = hashlib.sha256(js_bytes).hexdigest()
+            (root / 'index.html').write_text(
+                '<!doctype html><html><head></head><body><script defer src="/assets/local.js?v=123"></script></body></html>',
+                encoding='utf-8'
+            )
+            cfg = {
+                'version': 1,
+                'site': 'example.test',
+                'reviewed': True,
+                'integrations': [{
+                    'id': 'local-ui',
+                    'enabled': True,
+                    'include': ['index.html'],
+                    'exclude': [],
+                    'authorization': 'test local script integrity',
+                    'checks': [{
+                        'tag': 'script',
+                        'location': 'body',
+                        'count': 1,
+                        'attrs': {'src': '/assets/local.js?v=123'},
+                        'boolean_attrs': ['defer'],
+                        'file_sha256': good_sha
+                    }]
+                }]
+            }
+            errors, count = guard.check(root, cfg)
+            self.assertEqual((errors, count), ([], 1))
+            js_path.write_bytes(b"console.log('tampered');\n")
+            errors2, _ = guard.check(root, cfg)
+            self.assertTrue(any('file_sha256 mismatch' in e for e in errors2))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

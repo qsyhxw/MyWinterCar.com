@@ -98,6 +98,11 @@ def validate(config):
             digest = rule.get('text_sha256')
             if digest is not None and (not isinstance(digest, str) or len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest)):
                 raise ValueError('text_sha256 must be a lowercase SHA-256 digest')
+            file_digest = rule.get('file_sha256')
+            if file_digest is not None and (not isinstance(file_digest, str) or len(file_digest) != 64 or any(c not in '0123456789abcdef' for c in file_digest)):
+                raise ValueError('file_sha256 must be a lowercase SHA-256 digest')
+            if file_digest is not None and not attrs.get('src'):
+                raise ValueError('file_sha256 requires an explicit src attribute')
             # A generic script matcher would silently approve arbitrary scripts.
             if rule['tag'] == 'script' and not attrs.get('src') and not digest:
                 raise ValueError('script checks require an exact src or text_sha256')
@@ -125,6 +130,21 @@ def check(root, config):
                 expected = rule['count'] if active else 0
                 if len(found) != expected:
                     errors.append(f"{path}: {item['id']} {rule['tag']} expected={expected} actual={len(found)}")
+                if active and rule.get('file_sha256'):
+                    src_val = rule.get('attrs', {}).get('src', '')
+                    clean_src = src_val.split('?', 1)[0].split('#', 1)[0].lstrip('/')
+                    asset_path = (root / clean_src).resolve()
+                    try:
+                        asset_path.relative_to(root.resolve())
+                    except ValueError:
+                        errors.append(f"{path}: {item['id']} file_sha256 path escapes root: {src_val}")
+                    else:
+                        if not asset_path.is_file():
+                            errors.append(f"{path}: {item['id']} file_sha256 target missing: {clean_src}")
+                        else:
+                            actual_sha = hashlib.sha256(asset_path.read_bytes()).hexdigest()
+                            if actual_sha != rule['file_sha256']:
+                                errors.append(f"{path}: {item['id']} file_sha256 mismatch for {clean_src}: expected={rule['file_sha256']} actual={actual_sha}")
                 if active:
                     approved.extend(found)
         for node in doc.nodes:

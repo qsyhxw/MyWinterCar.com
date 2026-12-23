@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://mywintercar.com/drift-boss/boosters-and-coins/">
   <meta property="og:image" content="https://mywintercar.com/assets/drift-boss/frames/boosters-select-ui.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/drift-boss/theme.css?v=6ca26a5d34">
+  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/drift-boss/theme.css?v=54f69949b2">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0QRC4NKKP"></script>
   <script>
       window.dataLayer = window.dataLayer || [];
@@ -52,24 +52,25 @@
     <p class="db-meta-line">
       <span>Drift Boss Guide Hub · Updated 2026-12-23</span>
       <span class="db-pill db-pill-gold">Prices: 25 / 50 / 75 Coins</span>
-      <span class="db-pill db-pill-lime">Daily Wheel Avg: 168.75c Value</span>
+      <span class="db-pill db-pill-lime">8-Slot Avg Value: 168.75c</span>
     </p>
 
     <div class="db-answer">
       <p class="db-answer-label">Best Booster Loadouts</p>
-      <p>Every new save starts with <strong>1 free copy of each booster</strong>. After unlocking the <a href="/drift-boss/cars/">Fire Truck (500 coins)</a>, use <strong>Double Score (25c) + Car Insurance (50c)</strong> for high-score pushes, or <strong>Coin Rush (75c) + Car Insurance (50c)</strong> for coin farming once you survive past 350–400 points consistently.</p>
+      <p>Every classic save starts with <strong>1 free copy of each booster</strong>. After unlocking the <a href="/drift-boss/cars/">Fire Truck (500 coins)</a>, use <strong>Double Score (25c) + Car Insurance (50c)</strong> for high-score runs. For coin farming, only buy <strong>Coin Rush (75c)</strong>—or pair it with Car Insurance (125c total)—when your extra coins collected reliably exceed the upfront cost (use the calculator below).</p>
     </div>
 
     <nav class="db-toc" aria-label="On this page">
       <a href="#booster-table">All 3 Boosters</a>
-      <a href="#roi-calculator">Coin Rush ROI Calculator</a>
+      <a href="#roi-calculator">Coin Rush Calculator</a>
       <a href="#car-insurance">How Car Insurance Works</a>
-      <a href="#daily-rewards">Daily Wheel Odds</a>
+      <a href="#daily-rewards">Daily Cycle vs Spin-to-Win</a>
       <a href="#minigames">4 Daily Minigames</a>
     </nav>
 
     <section id="booster-table" aria-labelledby="boosters-title">
       <h2 id="boosters-title">All 3 Drift Boss Boosters &amp; Exact Mechanics</h2>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -77,76 +78,97 @@
               <th>Booster</th>
               <th>Shop Price</th>
               <th>Starter Stock</th>
-              <th>Exact In-Game Mechanic</th>
+              <th>Exact Classic Client Mechanic</th>
               <th>When to Equip</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-double-score.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Double Score</strong></div></td><td class="db-num">25 coins</td><td class="db-num">1 free</td><td>Doubles distance score gain from +10 pts/sec to +20 pts/sec for the entire run. Does not double coins.</td><td>Personal-best and high-score pushes once you survive past 500 base points consistently.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-car-insurance.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Car Insurance</strong></div></td><td class="db-num">50 coins</td><td class="db-num">1 free</td><td>Triggers when you fall off the ledge; teleports your car back onto the nearest safe flat left-heading tile with a 2-second countdown before resuming control.</td><td>Protecting Double Score record attempts or deep Coin Rush farming runs.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-coin-rush.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Coin Rush</strong></div></td><td class="db-num">75 coins</td><td class="db-num">1 free</td><td>Overrides the normal random 4–7 tile coin spacing and forces coins to spawn on every newly generated track tile.</td><td>Fast coin farming once you consistently reach 400+ score (enough tiles to clear the 75-coin entry cost with profit).</td></tr>
+            <tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-double-score.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Double Score</strong></div></td><td class="db-num">25 coins</td><td class="db-num">1 free</td><td>In the classic client, doubles timed score gain after crossing the start line from +10 pts/sec to +20 pts/sec. Does not double coins.</td><td>Personal-best score pushes once you consistently survive deep runs.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-car-insurance.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Car Insurance</strong></div></td><td class="db-num">50 coins</td><td class="db-num">1 free</td><td>Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted previously, followed by a 2-second countdown before resuming input.</td><td>Protecting Double Score record attempts or deep Coin Rush farming runs.</td></tr><tr><td><div class="db-entity-cell"><span class="db-icon-slot"><img src="/assets/drift-boss/icons/booster-coin-rush.webp" alt="" width="122" height="122" loading="eager" decoding="async"></span><strong>Coin Rush</strong></div></td><td class="db-num">75 coins</td><td class="db-num">1 free</td><td>Marks every newly generated track tile with hasCoin=true instead of normal 4–7 tile spacing; coins spawn in 3-coin lines whenever three consecutive tiles align on the same axis.</td><td>Coin farming only when your extra coins collected exceed the 75-coin cost (or 125 coins if paired with Car Insurance).</td></tr>
           </tbody>
         </table>
       </div>
       <figure class="db-figure">
         <img src="/assets/drift-boss/frames/boosters-select-ui.webp" alt="Drift Boss Select Boosters popup displaying Double Score for 25 coins, Car Insurance for 50 coins, and Coin Rush for 75 coins" width="760" height="606" loading="eager" decoding="async">
-        <figcaption>Pre-run Select Boosters screen showing actual shop prices (25 / 50 / 75 coins) and starter stock of 1 each.</figcaption>
+        <figcaption>Classic v3 Select Boosters menu preview showing shop prices (25 / 50 / 75 coins) and starter stock of 1 each.</figcaption>
       </figure>
     </section>
 
     <section id="roi-calculator" aria-labelledby="roi-title">
       <h2 id="roi-title">Booster &amp; Coin Rush Break-Even Calculator</h2>
-      <p>Normal tracks spawn coins randomly every 4 to 7 tiles; <strong>Coin Rush forces a coin spawn onto every newly generated tile</strong>. Enter your typical unboosted score and coin pickup to check whether paying 75 coins turns a net profit:</p>
+      <p>Normally, coin flags trigger every 4–7 tiles with random and ramp branches. <strong>Coin Rush marks every newly generated tile with <code>hasCoin=true</code></strong>; whenever three consecutive tiles align on the same axis, 3 coins spawn along that line. Because realized pickup depends on track RNG and survival, adjust your unboosted coins, expected multiplier estimate, and whether you pair Car Insurance (125c total):</p>
       <div class="db-calc-panel">
         <div class="db-calc-grid">
           <div class="db-field">
             <label for="roi-score">Average unboosted score</label>
-            <input id="roi-score" type="number" min="0" max="100000" step="25" value="450">
+            <input id="roi-score" type="number" min="0" max="1000000" step="25" value="450">
           </div>
           <div class="db-field">
-            <label for="roi-coins">Average coins collected (no booster)</label>
-            <input id="roi-coins" type="number" min="0" max="5000" step="5" value="30">
+            <label for="roi-coins">Average unboosted coins / run</label>
+            <input id="roi-coins" type="number" min="0" max="50000" step="5" value="40">
+          </div>
+          <div class="db-field">
+            <label for="roi-mult">Estimated Coin Rush pickup multiplier</label>
+            <select id="roi-mult">
+              <option value="2.5">2.5x (Conservative)</option>
+              <option value="3.0" selected>3.0x (Moderate estimate)</option>
+              <option value="4.0">4.0x (Aggressive straightaway luck)</option>
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="roi-pair">Booster loadout cost</label>
+            <select id="roi-pair">
+              <option value="rush-only">Coin Rush only (75c)</option>
+              <option value="rush-insurance">Coin Rush + Car Insurance (125c)</option>
+            </select>
           </div>
         </div>
         <div id="roi-calc-output" class="db-calc-out" aria-live="polite">
-          <p><strong>Coin Rush (75 coins):</strong> Enter your run averages above to estimate net profit.</p>
+          <p><strong>Coin Rush only (75c):</strong> Enter your run averages above to estimate break-even coins.</p>
         </div>
       </div>
     </section>
 
     <section id="car-insurance" class="db-prose" aria-labelledby="insurance-title">
       <h2 id="insurance-title">How Car Insurance Respawns Work</h2>
-      <p>Car Insurance (50 coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. Instead of ending the run, the game locates the nearest flat left-heading tile flagged as safe, places your car 3 units above the surface, and plays a <strong>2-second countdown</strong> before handing control back.</p>
+      <p>Car Insurance (50 coins) is a single-use safety net consumed automatically when your vehicle drops more than 20 vertical units below the active track platform. The client locates the nearest safe flat platform contacted earlier in the run, resets your car 3 units above that tile, and runs a <strong>2-second countdown</strong> before handing input back.</p>
       <ul>
-        <li><strong>Release the button during countdown:</strong> Because you respawn on a left-heading flat tile, holding Spacebar or mouse click at the end of the 2-second timer will immediately whip you off the right edge.</li>
-        <li><strong>One save per run:</strong> Even if you own multiple Car Insurance charges in your inventory, only one can be equipped and triggered per run.</li>
+        <li><strong>Check exit direction during the 2-second countdown:</strong> The respawn aligns your nose toward the next connected tile. Avoid holding Spacebar blindly until you see whether the upcoming bend turns left or right.</li>
+        <li><strong>One trigger per run:</strong> Even if you hold multiple Car Insurance charges in your stock, only one charge can be activated per run.</li>
       </ul>
     </section>
 
     <section id="daily-rewards" aria-labelledby="daily-title">
-      <h2 id="daily-title">Daily Rewards &amp; Spin-to-Win Prize Table</h2>
-      <p>Both Daily Rewards and random post-crash Spin-to-Win wheels draw from an 8-slot equal-odds table (12.5% per slot). Valuing boosters at shop prices gives an average payout of <strong>168.75 coins per spin</strong>—making daily logins the fastest zero-risk way to fund your garage:</p>
+      <h2 id="daily-title">Daily Rewards Cycle vs Spin-to-Win Prize Table</h2>
+      <p>Both systems share the same 8-reward prize table (total shop value <strong>1,350 coins</strong>, averaging <strong>168.75 coins</strong> per claim including <strong>18.75</strong> direct coins), but they work differently in the classic client:</p>
+      <ul>
+        <li><strong>Daily Rewards (Sequential 8-Day Cycle):</strong> Claims advance in fixed order via <code>dayCount % 8</code> (the popup displays 5 visible day boxes at a time). Returning across all 8 days guarantees every prize once.</li>
+        <li><strong>Spin-to-Win (Random Wheel):</strong> Triggers every <strong>10 crashes</strong> in the classic client and picks one of the 8 slots uniformly at random (<strong>12.5% / 1 in 8</strong> per spin).</li>
+      </ul>
       <div class="db-controls" style="grid-template-columns:minmax(0,1fr) auto;">
         <div class="db-field">
           <label for="daily-sort">Sort reward slots</label>
           <select id="daily-sort" data-sort="daily-rewards">
             <option value="value-desc">Shop Value: Highest first</option>
-            <option value="slot-asc">Wheel Slot Order (1–8)</option>
+            <option value="slot-asc">Cycle Order (Slots 1–8)</option>
             <option value="value-asc">Shop Value: Lowest first</option>
           </select>
         </div>
-        <p id="daily-count" class="db-count-bar" aria-live="polite" style="margin:0;">Showing all 8 wheel slots.</p>
+        <p id="daily-count" class="db-count-bar" aria-live="polite" style="margin:0;">Showing all 8 reward slots.</p>
       </div>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
       <div class="db-table-wrap">
         <table id="daily-table" class="db-table">
           <thead>
             <tr>
-              <th>Wheel Slot</th>
+              <th>Slot</th>
               <th>Reward Granted</th>
               <th>Shop Coin Value</th>
-              <th>Drop Odds</th>
+              <th>Daily Rewards Order</th>
+              <th>Spin-to-Win Odds</th>
             </tr>
           </thead>
           <tbody>
-            <tr data-slot="1" data-value="50"><td class="db-num">Slot 1</td><td><strong>50 Coins</strong></td><td class="db-num">50 coins</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="2" data-value="75"><td class="db-num">Slot 2</td><td><strong>3x Double Score</strong></td><td class="db-num">75 coins</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="3" data-value="150"><td class="db-num">Slot 3</td><td><strong>3x Car Insurance</strong></td><td class="db-num">150 coins</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="4" data-value="225"><td class="db-num">Slot 4</td><td><strong>3x Coin Rush</strong></td><td class="db-num">225 coins</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="5" data-value="100"><td class="db-num">Slot 5</td><td><strong>100 Coins</strong></td><td class="db-num">100 coins</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="6" data-value="125"><td class="db-num">Slot 6</td><td><strong>5x Double Score</strong></td><td class="db-num">125 coins</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="7" data-value="250"><td class="db-num">Slot 7</td><td><strong>5x Car Insurance</strong></td><td class="db-num">250 coins</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="8" data-value="375"><td class="db-num">Slot 8</td><td><strong>5x Coin Rush</strong></td><td class="db-num">375 coins</td><td class="db-num">12.5% (1/8)</td></tr>
+            <tr data-slot="1" data-value="50"><td class="db-num">Day / Slot 1</td><td><strong>50 Coins</strong></td><td class="db-num">50 coins</td><td>Day 1 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="2" data-value="75"><td class="db-num">Day / Slot 2</td><td><strong>3x Double Score</strong></td><td class="db-num">75 coins</td><td>Day 2 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="3" data-value="150"><td class="db-num">Day / Slot 3</td><td><strong>3x Car Insurance</strong></td><td class="db-num">150 coins</td><td>Day 3 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="4" data-value="225"><td class="db-num">Day / Slot 4</td><td><strong>3x Coin Rush</strong></td><td class="db-num">225 coins</td><td>Day 4 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="5" data-value="100"><td class="db-num">Day / Slot 5</td><td><strong>100 Coins</strong></td><td class="db-num">100 coins</td><td>Day 5 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="6" data-value="125"><td class="db-num">Day / Slot 6</td><td><strong>5x Double Score</strong></td><td class="db-num">125 coins</td><td>Day 6 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="7" data-value="250"><td class="db-num">Day / Slot 7</td><td><strong>5x Car Insurance</strong></td><td class="db-num">250 coins</td><td>Day 7 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr><tr data-slot="8" data-value="375"><td class="db-num">Day / Slot 8</td><td><strong>5x Coin Rush</strong></td><td class="db-num">375 coins</td><td>Day 8 in 8-day cycle</td><td class="db-num">12.5% (1/8)</td></tr>
           </tbody>
         </table>
       </div>
@@ -154,7 +176,7 @@
 
     <section id="minigames" aria-labelledby="minigames-title">
       <h2 id="minigames-title">Extra Coins via 4 Daily Minigames (Coolmath &amp; CrazyGames)</h2>
-      <p>If you play the expanded build on Coolmath Games or CrazyGames, open the right-hand menu each day to clear 4 quick bonus puzzles for free coins:</p>
+      <p>On the expanded portal builds hosted by Coolmath Games and CrazyGames, open the side menu each day to clear 4 quick bonus puzzles for extra rewards:</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -166,7 +188,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Guess the Number</strong></td><td>Coolmath Games, CrazyGames</td><td>Crack a 3-digit code on the on-screen keypad using feedback hints.</td><td>Fast daily bonus coins without risking a run.</td></tr><tr><td><strong>Match the Cards</strong></td><td>Coolmath Games, CrazyGames</td><td>Flip memory tiles to pair identical icons before attempts run out.</td><td>Reliable daily coin top-up between drift sessions.</td></tr><tr><td><strong>Simon Says</strong></td><td>Coolmath Games, CrazyGames</td><td>Repeat an expanding sequence of colored shapes accurately.</td><td>Quick rhythm warm-up that pays extra coins.</td></tr><tr><td><strong>Maze Challenge</strong></td><td>Coolmath Games, CrazyGames</td><td>Steer a marker to the heart goal using directional arrows.</td><td>Guaranteed low-stress reward source for new garages.</td></tr>
+            <tr><td><strong>Guess the Number</strong></td><td>Coolmath Games, CrazyGames</td><td>Crack a 3-digit code on the on-screen keypad using feedback hints.</td><td>Daily bonus coins without risking a drift run.</td></tr><tr><td><strong>Match the Cards</strong></td><td>Coolmath Games, CrazyGames</td><td>Flip memory tiles to pair identical icons before attempts run out.</td><td>Quick daily coin top-up between runs.</td></tr><tr><td><strong>Simon Says</strong></td><td>Coolmath Games, CrazyGames</td><td>Repeat an expanding sequence of colored shapes accurately.</td><td>Short rhythm warm-up that pays extra rewards.</td></tr><tr><td><strong>Maze Challenge</strong></td><td>Coolmath Games, CrazyGames</td><td>Steer a marker to the heart goal using directional arrows.</td><td>Low-stress extra reward source for new garages.</td></tr>
           </tbody>
         </table>
       </div>
@@ -214,6 +236,7 @@
       </div>
     </div>
   </footer>
-  <script defer src="/assets/drift-boss/drift-boss.js?v=b398f04738"></script>
+  <script type="application/json" id="db-calc-config">{"booster_prices":{"double-score":25,"car-insurance":50,"coin-rush":75}}</script>
+  <script defer src="/assets/drift-boss/drift-boss.js?v=a90076c82a"></script>
 </body>
 </html>

@@ -52,7 +52,7 @@
       "tier": "Mid",
       "recommended": "Budget stepping stone",
       "image": "/assets/drift-boss/cars/car-3-police.webp",
-      "notes": "First noticeable grip jump (+25.7% over starter). Identical 30 base speed despite its snappy visual silhouette."
+      "notes": "First noticeable grip jump (+25.7% over starter). Identical 30 base speed despite its compact visual silhouette."
     },
     {
       "index": 4,
@@ -116,89 +116,94 @@
   "boosters": [
     {
       "id": "double-score",
+      "reward_key": "booster1",
       "name": "Double Score",
       "price": 25,
       "starting_free": 1,
       "icon": "/assets/drift-boss/icons/booster-double-score.webp",
-      "effect": "Doubles distance score gain from +10 pts/sec to +20 pts/sec for the entire run. Does not double coins.",
-      "best_for": "Personal-best and high-score pushes once you survive past 500 base points consistently.",
-      "avoid_when": "Coin farming or early learning runs where you fall before 300 points."
+      "effect": "In the classic client, doubles timed score gain after crossing the start line from +10 pts/sec to +20 pts/sec. Does not double coins.",
+      "best_for": "Personal-best score pushes once you consistently survive deep runs.",
+      "avoid_when": "Coin farming or early learning runs before unlocking the Fire Truck."
     },
     {
       "id": "car-insurance",
+      "reward_key": "booster2",
       "name": "Car Insurance",
       "price": 50,
       "starting_free": 1,
       "icon": "/assets/drift-boss/icons/booster-car-insurance.webp",
-      "effect": "Triggers when you fall off the ledge; teleports your car back onto the nearest safe flat left-heading tile with a 2-second countdown before resuming control.",
+      "effect": "Triggers when you fall off the ledge; respawns your car onto the nearest safe flat platform contacted previously, followed by a 2-second countdown before resuming input.",
       "best_for": "Protecting Double Score record attempts or deep Coin Rush farming runs.",
       "avoid_when": "Short warm-up runs before you have unlocked the Fire Truck."
     },
     {
       "id": "coin-rush",
+      "reward_key": "booster3",
       "name": "Coin Rush",
       "price": 75,
       "starting_free": 1,
       "icon": "/assets/drift-boss/icons/booster-coin-rush.webp",
-      "effect": "Overrides the normal random 4–7 tile coin spacing and forces coins to spawn on every newly generated track tile.",
-      "best_for": "Fast coin farming once you consistently reach 400+ score (enough tiles to clear the 75-coin entry cost with profit).",
-      "avoid_when": "Runs ending under ~250–300 points, where you collect fewer than 75 extra coins and lose money."
+      "effect": "Marks every newly generated track tile with hasCoin=true instead of normal 4–7 tile spacing; coins spawn in 3-coin lines whenever three consecutive tiles align on the same axis.",
+      "best_for": "Coin farming only when your extra coins collected exceed the 75-coin cost (or 125 coins if paired with Car Insurance).",
+      "avoid_when": "Short runs where extra coins collected do not clear the upfront booster cost."
     }
   ],
   "daily_rewards": [
-    { "slot": 1, "reward": "50 Coins", "type": "coins", "qty": 50, "coin_value": 50 },
-    { "slot": 2, "reward": "3x Double Score", "type": "booster1", "qty": 3, "coin_value": 75 },
-    { "slot": 3, "reward": "3x Car Insurance", "type": "booster2", "qty": 3, "coin_value": 150 },
-    { "slot": 4, "reward": "3x Coin Rush", "type": "booster3", "qty": 3, "coin_value": 225 },
-    { "slot": 5, "reward": "100 Coins", "type": "coins", "qty": 100, "coin_value": 100 },
-    { "slot": 6, "reward": "5x Double Score", "type": "booster1", "qty": 5, "coin_value": 125 },
-    { "slot": 7, "reward": "5x Car Insurance", "type": "booster2", "qty": 5, "coin_value": 250 },
-    { "slot": 8, "reward": "5x Coin Rush", "type": "booster3", "qty": 5, "coin_value": 375 }
+    { "slot": 1, "reward": "50 Coins", "type": "coins", "qty": 50 },
+    { "slot": 2, "reward": "3x Double Score", "type": "booster1", "qty": 3 },
+    { "slot": 3, "reward": "3x Car Insurance", "type": "booster2", "qty": 3 },
+    { "slot": 4, "reward": "3x Coin Rush", "type": "booster3", "qty": 3 },
+    { "slot": 5, "reward": "100 Coins", "type": "coins", "qty": 100 },
+    { "slot": 6, "reward": "5x Double Score", "type": "booster1", "qty": 5 },
+    { "slot": 7, "reward": "5x Car Insurance", "type": "booster2", "qty": 5 },
+    { "slot": 8, "reward": "5x Coin Rush", "type": "booster3", "qty": 5 }
   ],
+  "spin_trigger_kos": 10,
+  "daily_visible_boxes": 5,
   "minigames": [
-    { "name": "Guess the Number", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Crack a 3-digit code on the on-screen keypad using feedback hints.", "reward_role": "Fast daily bonus coins without risking a run." },
-    { "name": "Match the Cards", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Flip memory tiles to pair identical icons before attempts run out.", "reward_role": "Reliable daily coin top-up between drift sessions." },
-    { "name": "Simon Says", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Repeat an expanding sequence of colored shapes accurately.", "reward_role": "Quick rhythm warm-up that pays extra coins." },
-    { "name": "Maze Challenge", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Steer a marker to the heart goal using directional arrows.", "reward_role": "Guaranteed low-stress reward source for new garages." }
+    { "name": "Guess the Number", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Crack a 3-digit code on the on-screen keypad using feedback hints.", "reward_role": "Daily bonus coins without risking a drift run." },
+    { "name": "Match the Cards", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Flip memory tiles to pair identical icons before attempts run out.", "reward_role": "Quick daily coin top-up between runs." },
+    { "name": "Simon Says", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Repeat an expanding sequence of colored shapes accurately.", "reward_role": "Short rhythm warm-up that pays extra rewards." },
+    { "name": "Maze Challenge", "platforms": "Coolmath Games, CrazyGames", "mechanic": "Steer a marker to the heart goal using directional arrows.", "reward_role": "Low-stress extra reward source for new garages." }
   ],
   "platforms": [
     {
       "name": "Coolmath Games",
       "edition": "Expanded Edition (Updated Dec 14, 2026)",
-      "cars_system": "Classic shop + minute chests & Level 5 card merges",
-      "minigames": "Yes (4 daily minigames)",
-      "save_sync": "Browser storage (mobile shortcut supported)",
-      "best_for": "Unlocking extra card vehicles and earning free coins via minigames",
+      "cars_system": "Classic shop + minute treasure chests & Level 5 card merges (3-to-1)",
+      "minigames": "Yes (4 daily minigames documented)",
+      "save_sync": "Browser storage (mobile home-screen shortcut documented)",
+      "best_for": "Unlocking extra card vehicles via chests/ads and playing daily minigames",
       "rating": "4.7 / 5 (316,922 votes)",
       "url": "https://www.coolmathgames.com/0-drift-boss"
     },
     {
       "name": "CrazyGames",
-      "edition": "Expanded Edition (Web + App)",
-      "cars_system": "Classic shop + upgrades & bonus rewards",
-      "minigames": "Yes (4 daily minigames on right sidebar)",
-      "save_sync": "Cloud save when logged into CrazyGames account",
-      "best_for": "Cross-device cloud progress sync and CrazyGames mobile app",
+      "edition": "Expanded Edition (Web + CrazyGames App)",
+      "cars_system": "Classic coin shop + garage upgrades (Level 5 card system not documented on page)",
+      "minigames": "Yes (4 bonus minigames on right sidebar)",
+      "save_sync": "CrazyGames account saves best score & coin balance when logged in",
+      "best_for": "Saving score/coins to an account and playing bonus minigames",
       "rating": "9.1 / 10 (265,971 votes)",
       "url": "https://www.crazygames.com/game/drift-boss"
     },
     {
       "name": "Poki",
       "edition": "Classic 8-Car Edition (Released Dec 2024)",
-      "cars_system": "8 classic coin-unlock vehicles only",
-      "minigames": "No",
-      "save_sync": "Local browser storage",
-      "best_for": "Fast zero-clutter desktop & mobile browser sessions",
+      "cars_system": "8 coin-unlock vehicles documented (0–500 coins) + Daily Rewards & Spin-to-Win",
+      "minigames": "Not listed on Poki page",
+      "save_sync": "Browser play without download (account cloud save not listed)",
+      "best_for": "Fast desktop & mobile browser sessions focused on the core 8-car loop",
       "rating": "4.5 / 5 (44,589 votes)",
       "url": "https://poki.com/en/g/drift-boss"
     },
     {
       "name": "Math Playground",
-      "edition": "Classic v3 Edition",
-      "cars_system": "8 classic coin-unlock vehicles (0–500 coins)",
-      "minigames": "No",
-      "save_sync": "Local browser storage",
-      "best_for": "School-friendly classic rules and baseline speed/grip reference",
+      "edition": "Classic v3 HTML5 Build",
+      "cars_system": "8 classic coin-unlock vehicles (0–500 coins), 3 boosters (25/50/75), Daily & Spin rewards",
+      "minigames": "Not in classic v3 client",
+      "save_sync": "Browser local save (classic client sessionData)",
+      "best_for": "Classic v3 rules and reference speed/grip baseline",
       "rating": "Widely used classroom host",
       "url": "https://www.mathplayground.com/drift-boss-v3/index.html"
     }
@@ -235,11 +240,11 @@
     },
     {
       "q": "Is there an end or final level in Drift Boss?",
-      "a": "No. Drift Boss is an endless procedural game with 10 cycling track patterns and no finish line. Speed stops increasing once difficulty reaches level 12 (2.0x physics factor), after which survival is purely about endurance and corner rhythm."
+      "a": "No. Drift Boss is an endless procedural game with 10 cycling track patterns and no finish line. Its physics time factor caps at 2.0x once difficulty reaches level 12, after which survival is purely about endurance and corner rhythm."
     },
     {
-      "q": "Why do Coolmath Games and CrazyGames have cards and minigames while Poki does not?",
-      "a": "Portals host different builds. Coolmath Games and CrazyGames run the expanded edition featuring 4 daily minigames and Level 5 card unlocks, whereas Poki and Math Playground v3 run the streamlined classic 8-car edition."
+      "q": "Why do Coolmath Games, CrazyGames, Poki, and Math Playground have different features?",
+      "a": "Portals host different feature builds. Coolmath Games documents 4 daily minigames plus minute treasure chests and Level 5 card merges; CrazyGames documents 4 bonus minigames and account save login; Poki and Math Playground v3 focus on the streamlined 8-car coin shop."
     },
     {
       "q": "Does Drift Boss have a 2-player or multiplayer mode?",
@@ -247,7 +252,7 @@
     },
     {
       "q": "What is the official Drift Boss world record?",
-      "a": "There is no official global leaderboard hosted by MarketJS. Community endurance benchmarks documented on YouTube reach past 63,257 points in full recorded runs, while glitched runs are tracked separately from clean attempts."
+      "a": "There is no official global leaderboard hosted by MarketJS (confirmed on Poki). Community-reported endurance videos on YouTube document runs past 63,257 points, while portal leaderboards and modded or glitched sessions are tracked separately."
     }
   ]
 }
