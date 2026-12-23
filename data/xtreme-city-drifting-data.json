@@ -1,0 +1,228 @@
+{
+  "game": {
+    "name": "Xtreme City Drifting",
+    "slug": "xtreme-city-drifting",
+    "developer": "Kraken Ink Studio",
+    "music_by": "Falxce",
+    "platform_label": "CrazyGames Originals",
+    "official_url": "https://www.crazygames.com/game/xtreme-city-drifting",
+    "crazygames_id": "23867",
+    "release_date": "2024-09-20",
+    "build_updated": "2026-11-26",
+    "build_version": "Unity 6 (v100)",
+    "download_size_mb": 40,
+    "rating_score": 9.1,
+    "upvotes": 142167,
+    "downvotes": 14244,
+    "allow_embed": false,
+    "cloud_save": true,
+    "updated": "2026-12-23",
+    "updated_display": "December 23, 2026",
+    "starter_car": "GT-96",
+    "starter_upgrade_blueprints": 50,
+    "ad_cash_bonus": 100000,
+    "black_market_reset_hours": 4,
+    "black_market_pack_size": 5,
+    "black_market_pack_limit": 5
+  },
+  "platforms": [
+    {
+      "platform": "Windows / macOS Desktop Browser",
+      "availability": "Playable free in browser",
+      "download_needed": "No installer (40 MB WebGL load)",
+      "controls_and_saves": "Full keyboard (WASD + Space + Shift + R/X/T); CrazyGames cloud save"
+    },
+    {
+      "platform": "Chromebook",
+      "availability": "Supported in Chrome",
+      "download_needed": "No installer",
+      "controls_and_saves": "Keyboard controls; switch Graphics to Performance and lower Resolution slider if frame rate dips"
+    },
+    {
+      "platform": "Android & iOS Mobile Browser",
+      "availability": "Supported in mobile browsers",
+      "download_needed": "No App Store / Google Play download",
+      "controls_and_saves": "On-screen touch controls; sign in to CrazyGames to keep garage progress across devices"
+    },
+    {
+      "platform": "Google Play / App Store / Steam / Microsoft Store",
+      "availability": "No official standalone release",
+      "download_needed": "Avoid lookalike apps",
+      "controls_and_saves": "Similarly named store apps (such as Extreme City Drifting Car Game) are separate third-party titles, not Kraken Ink Studio's CrazyGames Originals build"
+    }
+  ],
+  "controls": [
+    {
+      "key": "W",
+      "action": "Accelerate",
+      "notes": "Hold through drift exits to keep momentum; feather throttle on sharp corners to avoid spinning out."
+    },
+    {
+      "key": "S",
+      "action": "Brake / Reverse",
+      "notes": "Tap before corner entry to shift weight forward, or hold to back out of dead-end alleys during police chases."
+    },
+    {
+      "key": "A / D",
+      "action": "Steer Left / Right",
+      "notes": "Counter-steer in short taps once the rear kicks out to hold a continuous angle and build the drift multiplier."
+    },
+    {
+      "key": "Space",
+      "action": "Handbrake",
+      "notes": "Tap briefly while turning into wide avenues to initiate long slides without scrubbing all speed."
+    },
+    {
+      "key": "Shift",
+      "action": "Nitro (N2O)",
+      "notes": "Drains the bottom-right N2O gauge for dual-flame bursts; save it for breaking police pursuit lines and highway straightaways."
+    },
+    {
+      "key": "R",
+      "action": "Repair / Flip Car",
+      "notes": "In-game HUD lists an ad-supported instant repair and flip shortcut; for free repairs, drive to the wrench icon on the minimap."
+    },
+    {
+      "key": "X",
+      "action": "Show / Hide Controls",
+      "notes": "Toggles the left-hand keybind overlay while driving without pausing the session."
+    },
+    {
+      "key": "T",
+      "action": "Remove Wanted Level",
+      "notes": "Appears under the top-right Total Fine readout when cops chase you, letting you clear heat before an arrest timer drains your run."
+    },
+    {
+      "key": "Tab",
+      "action": "Pause Menu",
+      "notes": "Pauses the city session and opens access back to Settings or Garage."
+    }
+  ],
+  "black_market_tiers": [
+    {
+      "tier": "Stock",
+      "badge_class": "tier-stock",
+      "price_per_pack": 10000,
+      "sample_cars": "GT-96 (starter), 811 Classic ($50,000), XR-7 ($50,000)"
+    },
+    {
+      "tier": "Street",
+      "badge_class": "tier-street",
+      "price_per_pack": 25000,
+      "sample_cars": "S-Type, Monster RTR (Week 1 Day 7 reward)"
+    },
+    {
+      "tier": "Sport",
+      "badge_class": "tier-sport",
+      "price_per_pack": 35000,
+      "sample_cars": "811 Turbo-S, Stingray C7 (Week 2 Day 7 reward)"
+    },
+    {
+      "tier": "Racing",
+      "badge_class": "tier-racing",
+      "price_per_pack": 50000,
+      "sample_cars": "S-Line GTR (Week 3 Day 7 reward)"
+    },
+    {
+      "tier": "Extreme",
+      "badge_class": "tier-extreme",
+      "price_per_pack": 85000,
+      "sample_cars": "S80 Turbo, Hurricane GT (Week 4 Day 7 reward), F588 ($5,000,000)"
+    },
+    {
+      "tier": "Legendary",
+      "badge_class": "tier-legendary",
+      "price_per_pack": 125000,
+      "sample_cars": "Top-tier Legendary hypercars rotating in the Black Market slot"
+    }
+  ],
+  "daily_rewards": [
+    {
+      "week": 1,
+      "days": [10000, 15000, 25000, 40000, 60000, 100000],
+      "day7_car": "Monster RTR",
+      "day7_tier": "Street"
+    },
+    {
+      "week": 2,
+      "days": [20000, 30000, 50000, 80000, 120000, 200000],
+      "day7_car": "Stingray C7",
+      "day7_tier": "Sport"
+    },
+    {
+      "week": 3,
+      "days": [30000, 45000, 75000, 120000, 180000, 300000],
+      "day7_car": "S-Line GTR",
+      "day7_tier": "Racing"
+    },
+    {
+      "week": 4,
+      "days": [40000, 60000, 100000, 160000, 240000, 400000],
+      "day7_car": "Hurricane GT",
+      "day7_tier": "Extreme"
+    }
+  ],
+  "settings": [
+    {
+      "option": "Language",
+      "default_value": "English",
+      "advice": "Switch UI menus without resetting your cloud garage."
+    },
+    {
+      "option": "Graphics",
+      "default_value": "Performance",
+      "advice": "Keep on Performance on Chromebooks or integrated GPUs so drift inputs stay responsive."
+    },
+    {
+      "option": "Resolution",
+      "default_value": "50",
+      "advice": "Lower below 50 to eliminate stutter in heavy rain reflections; raise above 50 on dedicated GPUs for sharper HUD text."
+    },
+    {
+      "option": "Speed Units",
+      "default_value": "KM/H",
+      "advice": "Toggle between KM/H and MPH on the bottom-right digital speedometer."
+    },
+    {
+      "option": "Mouse Sensitivity",
+      "default_value": "20",
+      "advice": "Controls free-camera orbit speed around your car."
+    },
+    {
+      "option": "Master Game Volume",
+      "default_value": "100",
+      "advice": "Scales engine, tire screech, and police siren audio together."
+    },
+    {
+      "option": "Music Volume",
+      "default_value": "100",
+      "advice": "Controls the soundtrack by Falxce independently from engine and siren sound effects."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I download Xtreme City Drifting for PC, Android, or iOS?",
+      "a": "No. Xtreme City Drifting by Kraken Ink Studio is a CrazyGames Originals browser game built on Unity 6 WebGL. It loads roughly {download_size_mb} MB directly inside Chrome, Safari, Edge, or Chromebook browsers with no installer. Similarly named apps on Google Play or the App Store are unrelated third-party titles."
+    },
+    {
+      "q": "How do you keep your drift cash without losing it to the police?",
+      "a": "Money earned on the streets stays unbanked until you drive back to the garage icon on the bottom-left minimap. If cops pin your car and finish the arrest countdown, you lose unbanked cash and incur the wanted fine—bank early after big drift chains or press T to clear your wanted level."
+    },
+    {
+      "q": "Why does the Upgrade button say Not Enough Blueprints in the garage?",
+      "a": "The November 2026 (v100) build uses car-specific blueprints to unlock upgrades (for example, {starter_upgrade_blueprints} blueprints for the starter {starter_car}). Collect blueprints by buying {black_market_pack_size}x packs in the Black Market every {black_market_reset_hours} hours or opening rewarded Containers on the right side of the garage."
+    },
+    {
+      "q": "Does Xtreme City Drifting have redeem codes?",
+      "a": "No. There is no promo or redeem code menu in the CrazyGames build. The fastest legitimate cash sources are the daily login calendar ({total_login_cash} base total across {week_count} weeks, or up to {total_login_cash_2x} with Claim x2), the optional +{ad_cash_bonus} garage bonus button, and banking street drift chains."
+    },
+    {
+      "q": "Can I test a car before spending cash in Buy Car?",
+      "a": "Yes. Open Buy Car from the left garage menu, select any locked vehicle along the bottom strip, and use the Test Drive button above Purchase to try its handling before spending cash."
+    },
+    {
+      "q": "How do I save progress across devices?",
+      "a": "Sign in to a free CrazyGames account before closing the tab. Xtreme City Drifting supports CrazyGames cloud saves, keeping your unlocked cars, cash, blueprints, and daily login streak synced across desktop and mobile browsers."
+    }
+  ]
+}
