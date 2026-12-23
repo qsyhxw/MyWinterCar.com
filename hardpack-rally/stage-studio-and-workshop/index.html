@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Hardpack Rally Stage Studio, Workshop &amp; World Rally</title>
+  <meta name="description" content="Build and share custom tracks in Stage Studio, use Workshop Load Reverse and custom billboards, and climb two-week World Rally and Endless Road boards.">
+  <link rel="canonical" href="https://mywintercar.com/hardpack-rally/stage-studio-and-workshop/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hardpack Rally Stage Studio, Workshop &amp; World Rally">
+  <meta property="og:description" content="Build and share custom tracks in Stage Studio, use Workshop Load Reverse and custom billboards, and climb two-week World Rally and Endless Road boards.">
+  <meta property="og:url" content="https://mywintercar.com/hardpack-rally/stage-studio-and-workshop/">
+  <meta property="og:image" content="https://mywintercar.com/assets/hardpack-rally/frames/workshop-twin-summit-bend.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/guide-article-layout.css?v=19210e55dc"> <link rel="stylesheet" href="/assets/hardpack-rally/theme.css?v=736680792d">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0QRC4NKKP"></script>
+  <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-G0QRC4NKKP');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hardpack Rally Hub","item":"https://mywintercar.com/hardpack-rally/"},{"@type":"ListItem","position":2,"name":"Hardpack Rally Stage Studio, Workshop & Modes Guide","item":"https://mywintercar.com/hardpack-rally/stage-studio-and-workshop/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Hardpack Rally support mods or Steam Workshop tracks?","acceptedAnswer":{"@type":"Answer","text":"Yes for custom stages, circuits, and custom in-stage billboards via Steam Workshop. Every shared Workshop map gets its own Steam leaderboard, rival ghosts, and a Load Reverse option with a separate reverse leaderboard."}},{"@type":"Question","name":"How do you hide other players' custom billboard images on Workshop maps?","acceptedAnswer":{"@type":"Answer","text":"Open OPTIONS > DISPLAY > WORKSHOP PICTURES and toggle it off. Your own billboards still save inside your stage files and sync through Steam Cloud."}},{"@type":"Question","name":"How long does each World Rally round last?","acceptedAnswer":{"@type":"Answer","text":"Since Patch v2026.12.20, World Rally runs in two-week rounds of 12 stages (three stages for each of the 4 cars). Round 2 runs through Sunday, January 3, 2027 before Round 1's twelve stages return on fresh boards."}}]}</script>
+</head>
+<body class="hardpack-rally-theme hardpack-rally-guide" data-format="beginner">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="hr-header">
+    <div class="hr-header-inner">
+      <a class="hr-brand" href="/hardpack-rally/">
+        <span class="hr-brand-badge" aria-hidden="true"><img src="/assets/hardpack-rally/cars/car-dimmer.webp" alt="" width="640" height="360" loading="eager" decoding="async"></span>
+        <span class="hr-brand-text">
+          <span class="hr-brand-title">Hardpack Rally</span>
+          <span class="hr-brand-sub">Roadbook &amp; Patch Hub</span>
+        </span>
+      </a>
+      <button type="button" class="hr-menu-btn" data-hr-menu-btn aria-expanded="false" aria-controls="hr-primary-nav">Menu</button>
+      <nav id="hr-primary-nav" class="hr-nav" data-hr-nav aria-label="Hardpack Rally navigation">
+        <a href="/hardpack-rally/">Overview</a><a href="/hardpack-rally/cars-and-career/">Cars &amp; Career</a><a href="/hardpack-rally/controls-and-fixes/">Controls &amp; Fixes</a><a href="/hardpack-rally/platforms-and-demo/">Platforms &amp; Demo</a><a href="/hardpack-rally/multiplayer-and-codriver/">Co-Driver &amp; Online</a><a href="/hardpack-rally/stage-studio-and-workshop/" aria-current="page">Stage Studio &amp; Mods</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="hr-main">
+    <nav class="hr-breadcrumb" aria-label="Breadcrumb"><a href="/hardpack-rally/">Hardpack Rally Hub</a><span aria-hidden="true">/</span><span aria-current="page">Stage Studio &amp; Mods</span></nav>
+    <h1>Hardpack Rally Stage Studio, Workshop &amp; Modes Guide</h1>
+    <p class="hr-meta-line">
+      <span>Hardpack Rally Guide Hub · Updated 2026-12-24 · Patch v2026.12.21</span>
+      <span class="hr-pill hr-pill-pine">Stage Studio · Workshop · World Rally</span>
+    </p>
+
+    <div class="hr-answer">
+      <p class="hr-answer-kicker">Stage Studio Quick Workflow (Mouse + Keyboard)</p>
+      <ol>
+        <li>Open <strong>Stage Studio</strong>, enable <strong>DRAFT</strong> for fast redraws, and click <strong>LOCK THE LAND</strong> once hills look right.</li>
+        <li>Shape hairpins (down to <strong>4 m</strong> width) and paint gravel, tarmac, <code>SAND</code>, or <code>SNOW</code>.</li>
+        <li>Place props or custom image <code>BILLBOARD</code> items, then run <strong>STAGE CHECK</strong> and test-drive.</li>
+        <li>Click <strong>SHARE ON STEAM WORKSHOP</strong> to publish with a leaderboard and <code>LOAD REVERSE</code> support.</li>
+      </ol>
+    </div>
+
+    <section id="stage-studio-tools" class="hr-section">
+      <h2>Stage Studio Key Tools &amp; Shortcuts (v2026.12.21)</h2>
+      <nav class="hr-toc" aria-label="On this page">
+        <a href="#stage-studio-tools">Stage Studio Tools</a>
+        <a href="#steam-workshop">Workshop &amp; Load Reverse</a>
+        <a href="#world-rally-endless">World Rally &amp; Endless Road</a>
+        <a href="#replay-drone">Replay Drone</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="hr-table-wrap">
+        <table class="hr-table">
+          <thead>
+            <tr>
+              <th>Tool / Setting</th>
+              <th>Where to Find It</th>
+              <th>What It Does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>LOCK THE LAND</strong></td><td>Top of <code>LAND</code> step</td><td>Freezes terrain settings so modifying road curves does not overwrite your hills.</td></tr>
+            <tr><td><strong>DRAFT &amp; STAGE CHECK</strong></td><td>Editor toolbar</td><td>DRAFT speeds up real-time geometry redraws; STAGE CHECK flags tall roadside cliffs.</td></tr>
+            <tr><td><strong>WIDTH / STRETCH / WHOLE ROAD</strong></td><td>Road editor panel</td><td>Narrow roads down to 4 m; paint <code>SAND</code> or <code>SNOW</code> per stretch or across the entire road (works on every circuit lap).</td></tr>
+            <tr><td><strong>BILLBOARD &amp; Prop Rotate</strong></td><td><code>PROPS</code> (21 groups)</td><td>Embed local pictures inside custom billboards (synced via Steam Cloud &amp; Workshop). Rotate props with mouse wheel (<code>Shift</code> for big steps) and nudge with arrow keys.</td></tr>
+            <tr><td><strong>FIND A SETTING</strong></td><td>Editor search bar</td><td>Type any keyword (such as <em>berm</em>, <em>rhythm</em>, or <em>asphalt</em>) to jump straight to that slider; use <code>−</code> and <code>+</code> for exact numbers.</td></tr>
+            <tr><td><strong>PUDDLES</strong></td><td><code>WEATHER</code> panel</td><td>Toggle standing water puddles on or off for your stage.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="hr-figure">
+        <img src="/assets/hardpack-rally/frames/workshop-twin-summit-bend.webp" alt="Custom Steam Workshop stage Twin Summit at dusk showing Gate 1 of 24 and 85 km/h 3rd-gear cornering" width="960" height="540" loading="eager" decoding="async">
+      </figure>
+    </section>
+
+    <section id="steam-workshop" class="hr-section hr-prose">
+      <h2>Steam Workshop Maps, Rival Ghosts &amp; Load Reverse</h2>
+      <p>Hardpack Rally handles community &ldquo;mods&rdquo; natively through Steam Workshop tracks—no manual folder unpacking required. All 4 career cars are available immediately on every Workshop track.</p>
+      <ul>
+        <li><strong>First-run rival ghost:</strong> Even on your very first attempt on a Workshop map, a rival ghost (the next fastest time above yours on that map&rsquo;s Steam board) races alongside you.</li>
+        <li><strong>LOAD REVERSE (v2026.12.21):</strong> Flip any Workshop stage to drive from finish back to start, complete with its own separate Steam leaderboard and reverse rival ghosts.</li>
+        <li><strong>Instant leaderboard access:</strong> Click <code>STEAM BOARD</code> from the Pause or Results screen without leaving the stage, or open <code>BOARD</code> next to your creations in <code>MY STAGES</code>.</li>
+        <li><strong>Custom billboard privacy filter:</strong> Prefer clean tracks without player-uploaded images? Disable <code>OPTIONS &gt; DISPLAY &gt; WORKSHOP PICTURES</code>.</li>
+      </ul>
+      <figure class="hr-figure">
+        <img src="/assets/hardpack-rally/frames/workshop-pine-straight.webp" alt="Workshop pine forest straightaway at 120 km/h in 4th gear showing Gate 6 of 24 and lined roadside trees" width="960" height="540" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section id="world-rally-endless" class="hr-section hr-prose">
+      <h2>World Rally Leaderboards &amp; The Endless Road</h2>
+      <p><strong>World Rally (Server-Verified Competition):</strong> Since v2026.12.20, World Rally runs in <strong>two-week rounds of 12 stages</strong> (three stages per car) instead of the launch 6-stage format. Every submitted time is re-driven by the game&rsquo;s server before ranking on the <a href="https://hardpackrally.com/rankings/" target="_blank" rel="noopener noreferrer">official Hardpack Rally World Rankings</a>, backed by 48 anti-cut gates across 13 stages. Round 1 times are archived permanently while Round 2 runs through Sunday, January 3, 2027.</p>
+      <p><strong>The Endless Road &amp; Single Stage (<code>ROAD SETTINGS</code>):</strong> Built for relaxed cruising with no timer and no finish line, Endless Road generates roads dynamically and lets you save a <strong>Road Seed</strong> to revisit favorite routes. Both Endless Road and Single Stage share unified <code>ROAD SETTINGS</code>:</p>
+      <ul>
+        <li><strong>Time of Day &amp; Day Cycle:</strong> Pick <code>DAWN</code>, <code>MIDDAY</code>, <code>SUNSET</code>, or <code>NIGHT</code>, or turn on <code>DAY CYCLE</code> for a full 24-minute loop (extendable to <strong>48</strong> or <strong>96 minutes</strong> via <code>DAY LENGTH</code>).</li>
+        <li><strong>5 Weather States:</strong> Choose <code>CLEAR</code>, <code>CLOUDY</code>, <code>FOG</code>, <code>RAIN</code> (makes surfaces slippery), or <code>AFTER RAIN</code>—plus <code>SNOW</code> on winter stages.</li>
+        <li><strong>Endless Road Leaderboard Styles:</strong> Longest drives are tracked by total gates threaded across <code>Flowing</code>, <code>Classic</code>, <code>Tight</code>, and <code>Custom</code> (roads made easier; dynamically changing roads count as Flowing).</li>
+      </ul>
+      <figure class="hr-figure">
+        <img src="/assets/hardpack-rally/frames/world-rally-start-gantry.webp" alt="Dimmer 1990cc waiting under the START gantry with World Rally leaderboard rank and next rival split time" width="480" height="270" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section id="replay-drone" class="hr-section hr-prose">
+      <h2>Replay Free Camera &amp; Drone Shortcuts</h2>
+      <p>Every finished run can be scrubbed in Replay mode with number keys switching camera angles. Press <strong><code>P</code> (PAUSED FLIGHT)</strong> to pause mid-jump while continuing to fly the replay drone for photos, toggle <code>DRONE SOUND</code> to mute motor noise, adjust <code>TOP SPEED</code> up to 200 mph (with <code>THROTTLE MID</code> and <code>EXPO</code> for FPV radios), and press <code>B / Circle</code> on a controller to exit drone control back to the replay bar.</p>
+    </section>
+
+      <section id="faq" class="hr-section">
+        <h2>Stage Studio &amp; Modes FAQ</h2>
+        <div class="hr-faq-list">
+        <article class="hr-faq-item">
+          <h3>Does Hardpack Rally support mods or Steam Workshop tracks?</h3>
+          <p>Yes for custom stages, circuits, and custom in-stage billboards via Steam Workshop. Every shared Workshop map gets its own Steam leaderboard, rival ghosts, and a Load Reverse option with a separate reverse leaderboard.</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>How do you hide other players&#x27; custom billboard images on Workshop maps?</h3>
+          <p>Open OPTIONS &gt; DISPLAY &gt; WORKSHOP PICTURES and toggle it off. Your own billboards still save inside your stage files and sync through Steam Cloud.</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>How long does each World Rally round last?</h3>
+          <p>Since Patch v2026.12.20, World Rally runs in two-week rounds of 12 stages (three stages for each of the 4 cars). Round 2 runs through Sunday, January 3, 2027 before Round 1&#x27;s twelve stages return on fresh boards.</p>
+        </article>
+        </div>
+      </section>
+      <section class="hr-related" aria-label="Related Hardpack Rally guides">
+        <h2>Next Hardpack Rally Guides</h2>
+        <div class="hr-related-grid">
+          <a class="hr-related-card" href="/hardpack-rally/cars-and-career/"><strong>All 4 Cars &amp; Career Unlocks</strong><span>Filter all 4 cars by drivetrain, see exact 12-stage chapter unlocks, and test every car right away in Endless Road or Workshop.</span></a>
+          <a class="hr-related-card" href="/hardpack-rally/controls-and-fixes/"><strong>Controls, Wheels &amp; Stutter Fixes</strong><span>Stop Windows stuttering with MAIN THREAD or --render-thread safe, tune Center Smoothing, and bind wheels, USB handbrakes, or Proton.</span></a>
+          <a class="hr-related-card" href="/hardpack-rally/multiplayer-and-codriver/"><strong>Phone Co-Driver &amp; Multiplayer</strong><span>Find the Pause &gt; Play Together QR menu, adjust 4/6/8 phone pace-note calls, host Steam Online Races, and check Mac multiplayer limits.</span></a>
+          <a class="hr-related-card" href="/hardpack-rally/"><strong>Hardpack Rally Guide &amp; Wiki</strong><span>Hardpack Rally Early Access hub for Patch v2026.12.21: all 4 cars and unlocks, Center Smoothing and stutter fixes, PC/Mac/Deck matrix, and Co-Driver setup.</span></a>
+        </div>
+      </section>
+  </main>
+
+  <footer class="site-footer" data-reg>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand-name">Hardpack Rally Guide Hub</p>
+        <p>Independent Hardpack Rally car guide, steering &amp; wheel setup, platform breakdown, co-driver manual, and Stage Studio hub.</p>
+        <p>Unofficial fan guide hosted on mywintercar.com. Not affiliated with Andre Gomes or Little Top Creations.</p>
+        <p class="footer-version">Checked 2026-12-24 · Steam Early Access v2026.12.21</p>
+      </div>
+      <div class="footer-col">
+        <h2>Hardpack Rally Guides</h2>
+          <a href="/hardpack-rally/">Overview</a>
+          <a href="/hardpack-rally/cars-and-career/">Cars &amp; Career</a>
+          <a href="/hardpack-rally/controls-and-fixes/">Controls &amp; Fixes</a>
+          <a href="/hardpack-rally/platforms-and-demo/">Platforms &amp; Demo</a>
+          <a href="/hardpack-rally/multiplayer-and-codriver/">Co-Driver &amp; Online</a>
+          <a href="/hardpack-rally/stage-studio-and-workshop/">Stage Studio &amp; Mods</a>
+      </div>
+      <div class="footer-col">
+        <h2>Latest Updates</h2>
+          <a href="/hardpack-rally/controls-and-fixes/">Center Smoothing &amp; Main Thread Stutter Fix (2026-12-24)</a>
+          <a href="/hardpack-rally/cars-and-career/">All 4 Career Cars &amp; One-Finish Unlock Guide (2026-12-24)</a>
+          <a href="/hardpack-rally/platforms-and-demo/">PC, Mac, Steam Deck &amp; Free Demo Matrix (2026-12-24)</a>
+      </div>
+      <div class="footer-col">
+        <h2>Official Links</h2>
+          <a href="https://store.steampowered.com/app/5337420/Hardpack_Rally/" target="_blank" rel="noopener noreferrer">Hardpack Rally on Steam</a>
+          <a href="https://store.steampowered.com/app/5499620/" target="_blank" rel="noopener noreferrer">Free Steam Demo</a>
+          <a href="https://hardpackrally.com/" target="_blank" rel="noopener noreferrer">Official Website &amp; Rankings</a>
+      </div>
+    </div>
+    <div class="footer-info">
+      <span>Hosted on mywintercar.com</span>
+      <div class="footer-info-links">
+        <a href="/hardpack-rally/about/">About</a>
+        <a href="/hardpack-rally/contact/">Contact</a>
+        <a href="/privacy#hardpack-rally">Privacy</a>
+        <a href="/#more-games">More games</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/assets/hardpack-rally/hardpack-rally.js?v=b85cce3e32"></script>
+</body>
+</html>
