@@ -67,7 +67,14 @@
         "tires-guide.html",
         "kekmet-firewood-guide.html",
         "steam-deck-guide.html",
-        "multiplayer-mod-setup-guide.html"
+        "multiplayer-mod-setup-guide.html",
+        "drift-boss/index.html",
+        "drift-boss/cars/index.html",
+        "drift-boss/boosters-and-coins/index.html",
+        "drift-boss/tips-and-high-score/index.html",
+        "drift-boss/world-record-and-glitches/index.html",
+        "drift-boss/about/index.html",
+        "drift-boss/contact/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -113,7 +120,14 @@
         "tires-guide.html",
         "kekmet-firewood-guide.html",
         "steam-deck-guide.html",
-        "multiplayer-mod-setup-guide.html"
+        "multiplayer-mod-setup-guide.html",
+        "drift-boss/index.html",
+        "drift-boss/cars/index.html",
+        "drift-boss/boosters-and-coins/index.html",
+        "drift-boss/tips-and-high-score/index.html",
+        "drift-boss/world-record-and-glitches/index.html",
+        "drift-boss/about/index.html",
+        "drift-boss/contact/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -189,13 +203,20 @@
         "tires-guide.html",
         "kekmet-firewood-guide.html",
         "steam-deck-guide.html",
-        "multiplayer-mod-setup-guide.html"
+        "multiplayer-mod-setup-guide.html",
+        "drift-boss/index.html",
+        "drift-boss/cars/index.html",
+        "drift-boss/boosters-and-coins/index.html",
+        "drift-boss/tips-and-high-score/index.html",
+        "drift-boss/world-record-and-glitches/index.html"
       ],
       "exclude": [
         "about.html",
         "contact.html",
         "privacy.html",
-        "404.html"
+        "404.html",
+        "drift-boss/about/index.html",
+        "drift-boss/contact/index.html"
       ],
       "authorization": "Retain existing publisher on content pages; trust/404 exclusion per 00 §2.1 and integration protection.",
       "checks": [
@@ -499,6 +520,34 @@
           "location": "head",
           "count": 1,
           "text_sha256": "6540faa1a8926d0690175df2b22bb01e1103a34738687dd9dbefe3e50ca9b03e"
+        }
+      ]
+    },
+    {
+      "id": "drift-boss-ui",
+      "enabled": true,
+      "include": [
+        "drift-boss/index.html",
+        "drift-boss/cars/index.html",
+        "drift-boss/boosters-and-coins/index.html",
+        "drift-boss/tips-and-high-score/index.html",
+        "drift-boss/world-record-and-glitches/index.html",
+        "drift-boss/about/index.html",
+        "drift-boss/contact/index.html"
+      ],
+      "exclude": [],
+      "authorization": "2026-12-23 /yanjiu Drift Boss GAME_HUB local UI script (mobile nav toggle, car filter, card & booster calculators); zero third-party network calls.",
+      "checks": [
+        {
+          "tag": "script",
+          "location": "body",
+          "count": 1,
+          "attrs": {
+            "src": "/assets/drift-boss/drift-boss.js?v=b398f04738"
+          },
+          "boolean_attrs": [
+            "defer"
+          ]
         }
       ]
     }
