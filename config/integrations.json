@@ -74,7 +74,8 @@
         "drift-boss/tips-and-high-score/index.html",
         "drift-boss/world-record-and-glitches/index.html",
         "drift-boss/about/index.html",
-        "drift-boss/contact/index.html"
+        "drift-boss/contact/index.html",
+        "xtreme-city-drifting/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -127,7 +128,8 @@
         "drift-boss/tips-and-high-score/index.html",
         "drift-boss/world-record-and-glitches/index.html",
         "drift-boss/about/index.html",
-        "drift-boss/contact/index.html"
+        "drift-boss/contact/index.html",
+        "xtreme-city-drifting/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -208,7 +210,8 @@
         "drift-boss/cars/index.html",
         "drift-boss/boosters-and-coins/index.html",
         "drift-boss/tips-and-high-score/index.html",
-        "drift-boss/world-record-and-glitches/index.html"
+        "drift-boss/world-record-and-glitches/index.html",
+        "xtreme-city-drifting/index.html"
       ],
       "exclude": [
         "about.html",

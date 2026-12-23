@@ -46,8 +46,8 @@ for file in sorted(os.listdir(root_path)):
             'priority': priority
         })
 
-# Include directory-style hub subpages (e.g. drift-boss/**/index.html)
-for sub_dir in ['drift-boss']:
+# Include directory-style hub subpages (e.g. drift-boss/**/index.html, xtreme-city-drifting/**/index.html)
+for sub_dir in ['drift-boss', 'xtreme-city-drifting']:
     hub_root = root_path / sub_dir
     if hub_root.is_dir():
         for idx_file in sorted(hub_root.rglob('index.html')):
