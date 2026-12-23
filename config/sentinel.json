@@ -28,6 +28,21 @@
         "/corris-rivett-gt (GT 套件与原厂选装)",
         "/parts-list (原厂零件列表)"
       ]
+    },
+    {
+      "id": "hr-steam-patch",
+      "name": "Hardpack Rally Steam 官方补丁与公告",
+      "type": "steam_news",
+      "appid": 5337420,
+      "count": 10,
+      "affected": [
+        "/hardpack-rally/ (专区首页与 Patch Dispatch)",
+        "/hardpack-rally/cars-and-career/ (车辆与生涯解锁)",
+        "/hardpack-rally/controls-and-fixes/ (转向、方向盘与卡顿修复)",
+        "/hardpack-rally/platforms-and-demo/ (平台、价格与免费 Demo)",
+        "/hardpack-rally/multiplayer-and-codriver/ (联机与领航员)",
+        "/hardpack-rally/stage-studio-and-workshop/ (编辑器、工坊与 World Rally)"
+      ]
     }
   ]
 }
