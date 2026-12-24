@@ -1,1 +1,3 @@
 Sitemap: https://mywintercar.com/sitemap.xml
+Sitemap: https://mywintercar.com/sitemap-recent.xml
+Sitemap: https://mywintercar.com/feed.xml
