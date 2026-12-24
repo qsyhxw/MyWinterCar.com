@@ -1,0 +1,19 @@
+name: Validate site-wide GA4
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '**.htm', 'scripts/check_ga4.py', '.github/workflows/validate-ga4.yml']
+  pull_request:
+    paths: ['**.html', '**.htm', 'scripts/check_ga4.py', '.github/workflows/validate-ga4.yml']
+permissions:
+  contents: read
+jobs:
+  ga4-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify site-wide GA4 coverage
+        run: python scripts/check_ga4.py
