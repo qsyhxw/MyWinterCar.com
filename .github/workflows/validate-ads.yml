@@ -1,0 +1,19 @@
+name: Validate site-wide ads
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '**.htm', 'scripts/check_ads.py', '.github/workflows/validate-ads.yml']
+  pull_request:
+    paths: ['**.html', '**.htm', 'scripts/check_ads.py', '.github/workflows/validate-ads.yml']
+permissions:
+  contents: read
+jobs:
+  ads-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify site-wide ads coverage and trust-page exclusions
+        run: python scripts/check_ads.py
