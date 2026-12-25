@@ -9,11 +9,11 @@
   <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Hardpack Rally Steering, Wheel &amp; Stutter Fix Guide</title>
-  <meta name="description" content="Hardpack Rally v2026.12.21 fixes (7 verified issues): stop Windows stutter with MAIN THREAD, tune Center Smoothing, and bind wheels.">
+  <meta name="description" content="Hardpack Rally v2026.12.24 fixes (8 verified issues): stop Windows stutter with MAIN THREAD, tune Center Smoothing, and bind wheels.">
   <link rel="canonical" href="https://mywintercar.com/hardpack-rally/controls-and-fixes/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hardpack Rally Steering, Wheel &amp; Stutter Fix Guide">
-  <meta property="og:description" content="Hardpack Rally v2026.12.21 fixes (7 verified issues): stop Windows stutter with MAIN THREAD, tune Center Smoothing, and bind wheels.">
+  <meta property="og:description" content="Hardpack Rally v2026.12.24 fixes (8 verified issues): stop Windows stutter with MAIN THREAD, tune Center Smoothing, and bind wheels.">
   <meta property="og:url" content="https://mywintercar.com/hardpack-rally/controls-and-fixes/">
   <meta property="og:image" content="https://mywintercar.com/assets/hardpack-rally/frames/hud-steer-throttle-dusk.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hardpack Rally Hub","item":"https://mywintercar.com/hardpack-rally/"},{"@type":"ListItem","position":2,"name":"Hardpack Rally Controls, Wheel Setup & Stutter Fixes","item":"https://mywintercar.com/hardpack-rally/controls-and-fixes/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does switching DRAWING to MAIN THREAD lower visual quality?","acceptedAnswer":{"@type":"Answer","text":"No. MAIN THREAD only changes how frames are scheduled on Windows CPUs to eliminate separate-thread stuttering. Graphics quality, draw distance, and physics remain unchanged."}},{"@type":"Question","name":"How do I get the old steering feel back after Patch v2026.12.21?","acceptedAnswer":{"@type":"Answer","text":"Go to OPTIONS > DRIVING > CENTER SMOOTHING and change it from the new default MEDIUM to OFF. Try LOW if you want slight stability on straightaways without full damping."}},{"@type":"Question","name":"Can I use a steering wheel on Steam Deck or Linux?","acceptedAnswer":{"@type":"Answer","text":"Not in the native Linux build yet. Open Hardpack Rally in Steam > Properties > Compatibility, force Proton to run the Windows version, and then use SET UP WHEEL inside OPTIONS > CONTROLS."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does switching DRAWING to MAIN THREAD lower visual quality?","acceptedAnswer":{"@type":"Answer","text":"No. MAIN THREAD only changes how frames are scheduled on Windows CPUs to eliminate separate-thread stuttering. Graphics quality, draw distance, and physics remain unchanged."}},{"@type":"Question","name":"How do I switch between Vulkan and DirectX 12 or mute start-line sounds?","acceptedAnswer":{"@type":"Answer","text":"Since Patch v2026.12.24, open OPTIONS > DISPLAY > RENDERER on Windows to choose VULKAN or DIRECTX 12 (the game also auto-falls back to DirectX 12 once after a graphics driver crash). To mute start-line ambience or voice, open OPTIONS > AUDIO and toggle START LINE DOG, START LINE CROWD, or COUNTDOWN VOICE (ON, BEEPS ONLY, or OFF)."}},{"@type":"Question","name":"How do I get the old steering feel back after the December updates?","acceptedAnswer":{"@type":"Answer","text":"Go to OPTIONS > DRIVING > CENTER SMOOTHING and change it from the v2026.12.21 default MEDIUM to OFF (or try LOW). Keyboard players can also test RETURN SMOOTHING under OPTIONS > DRIVING (added in v2026.12.23, OFF by default)."}},{"@type":"Question","name":"Can I use a steering wheel on Steam Deck or Linux?","acceptedAnswer":{"@type":"Answer","text":"Not in the native Linux build yet. Open Hardpack Rally in Steam > Properties > Compatibility, force Proton to run the Windows version, and then use SET UP WHEEL inside OPTIONS > CONTROLS."}}]}</script>
 </head>
 <body class="hardpack-rally-theme hardpack-rally-guide" data-format="fix">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -51,21 +51,21 @@
     <nav class="hr-breadcrumb" aria-label="Breadcrumb"><a href="/hardpack-rally/">Hardpack Rally Hub</a><span aria-hidden="true">/</span><span aria-current="page">Controls &amp; Fixes</span></nav>
     <h1>Hardpack Rally Controls, Wheel Setup &amp; Stutter Fixes</h1>
     <p class="hr-meta-line">
-      <span>Hardpack Rally Guide Hub · Updated 2026-12-24 · Patch v2026.12.21</span>
-      <span class="hr-pill hr-pill-clay">7 Verified Fixes</span>
+      <span>Hardpack Rally Guide Hub · Updated 2026-12-25 · Patch v2026.12.24</span>
+      <span class="hr-pill hr-pill-clay">8 Verified Fixes</span>
     </p>
 
     <div class="hr-answer">
-      <p class="hr-answer-kicker">Fastest Fixes (v2026.12.21)</p>
+      <p class="hr-answer-kicker">Fastest Fixes (v2026.12.24)</p>
       <ol>
-        <li><strong>Windows stutter:</strong> Set <code>OPTIONS &gt; DISPLAY &gt; DRAWING</code> to <code>MAIN THREAD</code> and restart.</li>
-        <li><strong>Steam launch fallback:</strong> Paste <code>--render-thread safe</code> in Steam Launch Options.</li>
-        <li><strong>Softer steering:</strong> Set <code>OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING</code> to <code>OFF</code> or <code>LOW</code>.</li>
+        <li><strong>Windows GPU crash / Vulkan issues:</strong> Open <code>OPTIONS &gt; DISPLAY &gt; RENDERER</code> and choose <code>DIRECTX 12</code> (auto-falls back once after a driver crash in v2026.12.24).</li>
+        <li><strong>Windows stutter:</strong> Set <code>OPTIONS &gt; DISPLAY &gt; DRAWING</code> to <code>MAIN THREAD</code> and restart (or paste <code>--render-thread safe</code> in Steam Launch Options).</li>
+        <li><strong>Steering &amp; start-line audio:</strong> Set <code>OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING</code> to <code>OFF</code> / <code>LOW</code>, and mute <code>START LINE DOG</code>, <code>START LINE CROWD</code>, or <code>COUNTDOWN VOICE</code> under <code>OPTIONS &gt; AUDIO</code>.</li>
       </ol>
     </div>
 
     <section id="diagnostic-tool" class="hr-section" data-hr-fix-filter>
-      <h2>Interactive Symptom &amp; Hardware Fix Finder (7 Fixes)</h2>
+      <h2>Interactive Symptom &amp; Hardware Fix Finder (8 Fixes)</h2>
       <div class="hr-cmd-box">
         <div>
           <strong>Steam Launch Option (Windows Stutter Fallback):</strong><br>
@@ -85,7 +85,7 @@
         <div class="hr-field">
           <label for="hr-fix-cat">Issue Category</label>
           <select id="hr-fix-cat" data-hr-fix-cat>
-            <option value="all">All Categories (7)</option>
+            <option value="all">All Categories (8)</option>
             <option value="stutter">Windows Stutter &amp; Launch</option>
             <option value="steering">Steering Feel &amp; Center Smoothing</option>
             <option value="wheel">Steering Wheels, Handbrake &amp; H-Shifter</option>
@@ -100,7 +100,7 @@
         </div>
         <button type="button" class="hr-btn hr-btn-ghost" data-hr-fix-reset>Reset</button>
       </div>
-      <p class="hr-count-status" aria-live="polite" data-hr-fix-status>Showing 7 of 7 verified fixes and setup guides.</p>
+      <p class="hr-count-status" aria-live="polite" data-hr-fix-status>Showing 8 of 8 verified fixes and setup guides.</p>
       <div class="hr-grid-2">
         <article class="hr-card" data-fix-item data-fix-cat="stutter">
           <div class="hr-card-head">
@@ -116,43 +116,56 @@
             <li>Check OPTIONS &gt; DISPLAY &gt; DRAW DISTANCE and set it to 100%, and lower FOLIAGE DISTANCE if frame pacing still drops.</li>
           </ol>
         </article>
+        <article class="hr-card" data-fix-item data-fix-cat="stutter">
+          <div class="hr-card-head">
+            <h3>Graphics driver crash or Vulkan instability on Windows (switch to DirectX 12)</h3>
+            <span class="hr-pill hr-pill-clay">Windows Stutter</span>
+          </div>
+          <p><strong>Applies to:</strong> Windows · <strong>Patch:</strong> v2026.12.24</p>
+          <p><strong>Menu Path:</strong> <code>OPTIONS &gt; DISPLAY &gt; RENDERER -&gt; VULKAN / DIRECTX 12</code></p>
+          <ol>
+            <li>Update to v2026.12.24: if a graphics driver crash stops Hardpack Rally on Windows, the next launch automatically switches to DirectX 12 once.</li>
+            <li>To pick a graphics API manually, open OPTIONS &gt; DISPLAY &gt; RENDERER and switch between VULKAN and DIRECTX 12.</li>
+            <li>If frame pacing still hitches on CPU-bound Windows systems, also switch OPTIONS &gt; DISPLAY &gt; DRAWING to MAIN THREAD.</li>
+          </ol>
+        </article>
         <article class="hr-card" data-fix-item data-fix-cat="steering">
           <div class="hr-card-head">
-            <h3>Steering feels softer or slower near center since Dec 20–21</h3>
+            <h3>Steering feels softer near center or keyboard snaps back too abruptly</h3>
             <span class="hr-pill hr-pill-clay">Steering Feel</span>
           </div>
-          <p><strong>Applies to:</strong> All Platforms (Gamepad &amp; Keyboard) · <strong>Patch:</strong> v2026.12.21</p>
-          <p><strong>Menu Path:</strong> <code>OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING -&gt; OFF / LOW / MEDIUM / HIGH</code></p>
+          <p><strong>Applies to:</strong> All Platforms (Gamepad &amp; Keyboard) · <strong>Patch:</strong> v2026.12.21 / v2026.12.23</p>
+          <p><strong>Menu Path:</strong> <code>OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING / RETURN SMOOTHING</code></p>
           <ol>
-            <li>Patch v2026.12.21 turns CENTER SMOOTHING to MEDIUM by default on controllers and keyboards.</li>
-            <li>Open OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING and set it to OFF to restore pre-patch immediate steering response, or pick LOW for light damping.</li>
-            <li>On dirt and snow, hold the steering into the turn and let the chassis slide instead of rapidly tapping.</li>
+            <li>Patch v2026.12.21 turns CENTER SMOOTHING to MEDIUM by default on controllers and keyboards. Open OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING and set it to OFF for immediate pre-patch steering, or LOW for light damping.</li>
+            <li>For keyboard play, v2026.12.23 added RETURN SMOOTHING under OPTIONS &gt; DRIVING (OFF by default) so releasing a steering key brings the wheel smoothly back to straight.</li>
+            <li>On dirt, mud puddles, and snow, hold the steering into the turn and let the chassis slide instead of rapidly tapping.</li>
           </ol>
         </article>
         <article class="hr-card" data-fix-item data-fix-cat="wheel">
           <div class="hr-card-head">
-            <h3>Steering wheel, PXN V9, separate USB handbrake, or H-shifter not binding</h3>
+            <h3>Steering wheel, PXN V9, swapped wheelbase, USB handbrake, or H-shifter not driving</h3>
             <span class="hr-pill hr-pill-clay">Steering Wheel</span>
           </div>
-          <p><strong>Applies to:</strong> Windows (Native) · <strong>Patch:</strong> v2026.12.17 / v2026.12.21</p>
+          <p><strong>Applies to:</strong> Windows (Native) · <strong>Patch:</strong> v2026.12.17 / v2026.12.24</p>
           <p><strong>Menu Path:</strong> <code>OPTIONS &gt; CONTROLS &gt; SET UP WHEEL / WHEEL &amp; PEDALS &gt; BUTTONS &gt; H-PATTERN SHIFTER</code></p>
           <ol>
-            <li>Set wheels that report as controllers (such as the PXN V9) to PC/XInput mode, then run SET UP WHEEL.</li>
-            <li>Connect separate USB pedals and handbrakes together; since v2026.12.17 pulling a USB handbrake no longer scrolls menus and idle sim-rig pedals no longer pull steering full left.</li>
+            <li>Update to v2026.12.24 if a wheel stopped driving after swapping to a different wheelbase, then run OPTIONS &gt; CONTROLS &gt; SET UP WHEEL again.</li>
+            <li>Set wheels that report as controllers (such as the PXN V9) to PC/XInput mode before running SET UP WHEEL; separate USB pedals and handbrakes work alongside your wheel without scrolling menus or pulling steering left.</li>
             <li>For manual H-pattern shifters, bind gears individually under OPTIONS &gt; CONTROLS &gt; WHEEL &amp; PEDALS &gt; BUTTONS &gt; H-PATTERN SHIFTER.</li>
           </ol>
         </article>
         <article class="hr-card" data-fix-item data-fix-cat="linux">
           <div class="hr-card-head">
-            <h3>Steering wheel and pedals missing in native Linux / Steam Deck build</h3>
+            <h3>Steering wheel missing on Linux / Steam Deck or desktop Linux frame pacing</h3>
             <span class="hr-pill hr-pill-clay">Linux &amp; Steam Deck</span>
           </div>
-          <p><strong>Applies to:</strong> Steam Deck / Linux · <strong>Patch:</strong> v2026.12.17</p>
-          <p><strong>Menu Path:</strong> <code>Steam Library &gt; Properties &gt; Compatibility &gt; Force Proton (Windows build)</code></p>
+          <p><strong>Applies to:</strong> Steam Deck / Linux · <strong>Patch:</strong> v2026.12.17 / v2026.12.23</p>
+          <p><strong>Menu Path:</strong> <code>Steam Library &gt; Properties &gt; Compatibility &gt; Force Proton / OPTIONS &gt; DISPLAY &gt; DRAWING</code></p>
           <ol>
-            <li>Native Linux wheel support is not live yet (the bindings menu notes wheels run through Windows + Proton for now).</li>
-            <li>In Steam, open Hardpack Rally &gt; Properties &gt; Compatibility and enable Force the use of a specific Steam Play compatibility tool with Proton.</li>
-            <li>Once launched under Proton, use SET UP WHEEL in OPTIONS &gt; CONTROLS just like on Windows.</li>
+            <li>Native Linux wheel support is not live yet (the bindings menu notes wheels run through Windows + Proton for now). Open Hardpack Rally &gt; Properties &gt; Compatibility and force Proton to run SET UP WHEEL.</li>
+            <li>On desktop Linux, v2026.12.23 added DRAWING under OPTIONS &gt; DISPLAY so you can toggle thread scheduling without leaving the native build.</li>
+            <li>Update to v2026.12.23+ on Steam Deck to eliminate the first-time grass contact hitch.</li>
           </ol>
         </article>
         <article class="hr-card" data-fix-item data-fix-cat="controller">
@@ -173,12 +186,12 @@
             <h3>Mouse steering darts after Alt-Tab or want Steam Input gyro look</h3>
             <span class="hr-pill hr-pill-clay">Mouse &amp; Gyro</span>
           </div>
-          <p><strong>Applies to:</strong> Windows / Steam Deck · <strong>Patch:</strong> v2026.12.18 / v2026.12.21</p>
+          <p><strong>Applies to:</strong> Windows / Steam Deck · <strong>Patch:</strong> v2026.12.18 / v2026.12.23</p>
           <p><strong>Menu Path:</strong> <code>OPTIONS &gt; CONTROLS &gt; MOUSE STEERING / MOUSE LOOK</code></p>
           <ol>
             <li>Enable MOUSE STEERING under OPTIONS &gt; CONTROLS, pick LINEAR 1:1 or CURVED response, and tune SENSITIVITY plus CENTER DEADZONE.</li>
             <li>Patch v2026.12.21 fixes the car darting sideways at the start line after Alt-Tab, and whichever input you used last steers so a bumped mouse will not fight a controller.</li>
-            <li>Turn on MOUSE LOOK in OPTIONS &gt; CONTROLS if you map Steam Input gyro to &#x27;as mouse&#x27; for cockpit look-around.</li>
+            <li>Turn on MOUSE LOOK in OPTIONS &gt; CONTROLS if you map Steam Input gyro to &#x27;as mouse&#x27; for cockpit look-around; moving the right stick re-centers a held view (v2026.12.23).</li>
           </ol>
         </article>
         <article class="hr-card" data-fix-item data-fix-cat="stutter">
@@ -195,12 +208,12 @@
           </ol>
         </article>
       </div>
-      <p class="hr-empty-note" data-hr-fix-empty hidden>No matching fix found. Click Reset to display all 7 fixes.</p>
+      <p class="hr-empty-note" data-hr-fix-empty hidden>No matching fix found. Click Reset to display all 8 fixes.</p>
     </section>
 
     <section id="steering-setup" class="hr-section hr-prose">
-      <h2>Steering Rework &amp; Center Smoothing (v2026.12.21)</h2>
-      <p>Patch v2026.12.20 rebuilt steering on all 4 cars for smoother lock-to-lock sweeps and quicker turn-in on the Dimmer, Montara, and Atlas without altering grip or top speed. One day later, v2026.12.21 introduced <code>CENTER SMOOTHING</code> under <code>OPTIONS &gt; DRIVING</code> and turned it on at <code>MEDIUM</code> by default.</p>
+      <h2>Steering Rework &amp; Center Smoothing (v2026.12.24)</h2>
+      <p>Patch v2026.12.20 rebuilt steering on all 4 cars for smoother lock-to-lock sweeps and quicker turn-in on the Dimmer, Montara, and Atlas without altering grip or top speed. Patch v2026.12.21 introduced <code>CENTER SMOOTHING</code> under <code>OPTIONS &gt; DRIVING</code> (default <code>MEDIUM</code>), and v2026.12.23 added <code>RETURN SMOOTHING</code> (default <code>OFF</code>) so released keyboard steering keys ease back to straight.</p>
       <div class="hr-table-wrap">
         <table class="hr-table">
           <thead>
@@ -228,8 +241,9 @@
       <ul>
         <li><strong>Mixed USB rigs (Windows):</strong> Separate USB pedal sets and handbrakes work alongside your wheelbase. Pulling a handbrake no longer scrolls menu rows, and idle pedals on a second controller no longer pull steering left when switching back to a gamepad.</li>
         <li><strong>Controller-mode wheels (PXN V9 and similar):</strong> Put the wheel in <code>PC/XInput</code> mode first, then open <code>OPTIONS &gt; CONTROLS &gt; SET UP WHEEL</code>. Wheel D-pads navigate menus directly.</li>
+        <li><strong>Swapped wheelbase fix (v2026.12.24):</strong> If a wheel stopped driving after switching wheelbases, update to v2026.12.24 and re-run <code>OPTIONS &gt; CONTROLS &gt; SET UP WHEEL</code>.</li>
         <li><strong>Manual H-Pattern Shifters:</strong> Bind each gear individually under <code>OPTIONS &gt; CONTROLS &gt; WHEEL &amp; PEDALS &gt; BUTTONS &gt; H-PATTERN SHIFTER</code> (v2026.12.18.4 / 12.21).</li>
-        <li><strong>Linux &amp; Steam Deck workaround:</strong> Native Linux wheel bindings are still in development. Force <strong>Proton</strong> in Steam game properties to run the Windows build until native Linux wheel support ships.</li>
+        <li><strong>Linux &amp; Steam Deck workaround:</strong> Native Linux wheel bindings are still in development—force <strong>Proton</strong> in Steam game properties to run the Windows build. Desktop Linux also gained <code>OPTIONS &gt; DISPLAY &gt; DRAWING</code> in v2026.12.23, and Steam Deck fixed the first-time grass-contact hitch.</li>
       </ul>
     </section>
 
@@ -238,7 +252,7 @@
       <ul>
         <li><strong>Button Icons:</strong> Use <code>OPTIONS &gt; CONTROLS &gt; BUTTON PICTURES</code> to pick <code>AUTO</code>, <code>XBOX</code>, <code>PLAYSTATION</code>, or <code>BOTH</code>.</li>
         <li><strong>Right-Stick Gearbox Binding:</strong> Under <code>GAMEPAD BINDINGS</code>, the right stick is split into horizontal, vertical, and click inputs so you can map sequential upshift/downshift to right-stick up and down.</li>
-        <li><strong>Mouse Steering &amp; Steam Input Gyro:</strong> Enable <code>MOUSE STEERING</code> under <code>OPTIONS &gt; CONTROLS</code> with <code>LINEAR 1:1</code> or <code>CURVED</code> mode, deadzone, and optional left/right mouse buttons for throttle and brake. Enable <code>MOUSE LOOK</code> if you use Steam Input gyro mapped as mouse.</li>
+        <li><strong>Mouse Steering &amp; Steam Input Gyro:</strong> Enable <code>MOUSE STEERING</code> under <code>OPTIONS &gt; CONTROLS</code> with <code>LINEAR 1:1</code> or <code>CURVED</code> mode, deadzone, and optional left/right mouse buttons for throttle and brake. Enable <code>MOUSE LOOK</code> if you use Steam Input gyro mapped as mouse; moving the right stick re-centers a held view (v2026.12.23).</li>
       </ul>
       <figure class="hr-figure">
         <img src="/assets/hardpack-rally/frames/dimmer-gravel-split-hud.webp" alt="Dimmer 1990cc sliding at 101 mph in 5th gear on gravel with steer, throttle, and brake meters plus live split delta" width="480" height="270" loading="lazy" decoding="async">
@@ -246,8 +260,12 @@
     </section>
 
     <section id="performance-tuning" class="hr-section hr-prose">
-      <h2>Display Settings, Frame Pacing &amp; Reporting Bugs</h2>
-      <p>If frame pacing still dips after switching to <code>MAIN THREAD</code>, drop <code>OPTIONS &gt; DISPLAY &gt; DRAW DISTANCE</code> to <code>100%</code> and lower <code>FOLIAGE DISTANCE</code> (shorter foliage fade directly improves frame rate). Remember that graphics, controls, and gearbox preferences stay per machine even with Steam Cloud enabled, so your Steam Deck settings will not overwrite your desktop PC profile.</p>
+      <h2>Display, DirectX 12 Renderer &amp; Start-Line Audio Switches (v2026.12.24)</h2>
+      <p>On Windows, Patch <code>v2026.12.24</code> added <code>OPTIONS &gt; DISPLAY &gt; RENDERER</code> so you can choose <code>VULKAN</code> or <code>DIRECTX 12</code> manually; if a graphics driver crash stops the game, the next launch automatically moves to DirectX 12 once. If frame pacing still dips after switching <code>DRAWING</code> to <code>MAIN THREAD</code> (also available on desktop Linux since v2026.12.23), drop <code>DRAW DISTANCE</code> to <code>100%</code> and lower <code>FOLIAGE DISTANCE</code>. Graphics, controls, and gearbox preferences stay per machine even with Steam Cloud enabled.</p>
+      <ul>
+        <li><strong>Start-Line Audio Toggles (v2026.12.24):</strong> Under <code>OPTIONS &gt; AUDIO</code>, toggle <code>START LINE DOG</code> (<code>ON</code>/<code>OFF</code>), <code>START LINE CROWD</code> (<code>ON</code>/<code>OFF</code>), and <code>COUNTDOWN VOICE</code> (<code>ON</code>, <code>BEEPS ONLY</code>, or <code>OFF</code>). Visual countdown numbers still appear and the clock always starts at <code>GO</code>.</li>
+        <li><strong>Countdown Length (v2026.12.23):</strong> Under <code>OPTIONS &gt; DRIVING &gt; COUNTDOWN</code>, shorten launches to <code>3-2-1-GO</code>, <code>2-1-GO</code>, <code>1-GO</code>, or instant <code>GO</code>.</li>
+      </ul>
       <p>Still seeing crashes or hardware conflicts? Click <code>OPTIONS &gt; DISPLAY &gt; COPY PERFORMANCE REPORT</code> and paste the Frame pacing readout into the <a href="https://steamcommunity.com/app/5337420/discussions/" target="_blank" rel="noopener noreferrer">official Hardpack Rally Steam Discussions</a> or use in-game <code>SEND FEEDBACK</code> on the Dev Notes screen.</p>
     </section>
 
@@ -259,8 +277,12 @@
           <p>No. MAIN THREAD only changes how frames are scheduled on Windows CPUs to eliminate separate-thread stuttering. Graphics quality, draw distance, and physics remain unchanged.</p>
         </article>
         <article class="hr-faq-item">
-          <h3>How do I get the old steering feel back after Patch v2026.12.21?</h3>
-          <p>Go to OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING and change it from the new default MEDIUM to OFF. Try LOW if you want slight stability on straightaways without full damping.</p>
+          <h3>How do I switch between Vulkan and DirectX 12 or mute start-line sounds?</h3>
+          <p>Since Patch v2026.12.24, open OPTIONS &gt; DISPLAY &gt; RENDERER on Windows to choose VULKAN or DIRECTX 12 (the game also auto-falls back to DirectX 12 once after a graphics driver crash). To mute start-line ambience or voice, open OPTIONS &gt; AUDIO and toggle START LINE DOG, START LINE CROWD, or COUNTDOWN VOICE (ON, BEEPS ONLY, or OFF).</p>
+        </article>
+        <article class="hr-faq-item">
+          <h3>How do I get the old steering feel back after the December updates?</h3>
+          <p>Go to OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING and change it from the v2026.12.21 default MEDIUM to OFF (or try LOW). Keyboard players can also test RETURN SMOOTHING under OPTIONS &gt; DRIVING (added in v2026.12.23, OFF by default).</p>
         </article>
         <article class="hr-faq-item">
           <h3>Can I use a steering wheel on Steam Deck or Linux?</h3>
@@ -274,7 +296,7 @@
           <a class="hr-related-card" href="/hardpack-rally/cars-and-career/"><strong>All 4 Cars &amp; Career Unlocks</strong><span>Filter all 4 cars (96 liveries) by drivetrain, see 12-stage unlocks, and test every car in Endless Road or Workshop.</span></a>
           <a class="hr-related-card" href="/hardpack-rally/platforms-and-demo/"><strong>Platforms, Price &amp; Free Demo</strong><span>Windows vs Mac vs Steam Deck feature limits, why there is no Android APK or console port, launch pricing, and what the free demo includes.</span></a>
           <a class="hr-related-card" href="/hardpack-rally/multiplayer-and-codriver/"><strong>Phone Co-Driver &amp; Multiplayer</strong><span>Find the Pause &gt; Play Together QR menu, adjust 4/6/8 phone pace-note calls, host Steam Online Races, and check Mac multiplayer limits.</span></a>
-          <a class="hr-related-card" href="/hardpack-rally/"><strong>Hardpack Rally Guide &amp; Wiki</strong><span>Hardpack Rally Early Access hub for Patch v2026.12.21: all 4 cars and unlocks, Center Smoothing and stutter fixes, PC/Mac/Deck matrix, and Co-Driver setup.</span></a>
+          <a class="hr-related-card" href="/hardpack-rally/"><strong>Hardpack Rally Guide &amp; Wiki</strong><span>Hardpack Rally Early Access hub for Patch v2026.12.24: all 4 cars and unlocks, DX12/stutter and steering fixes, PC/Mac/Deck matrix, and Co-Driver setup.</span></a>
         </div>
       </section>
   </main>
@@ -285,7 +307,7 @@
         <p class="footer-brand-name">Hardpack Rally Guide Hub</p>
         <p>Independent Hardpack Rally car guide, steering &amp; wheel setup, platform breakdown, co-driver manual, and Stage Studio hub.</p>
         <p>Unofficial fan guide hosted on mywintercar.com. Not affiliated with Andre Gomes or Little Top Creations.</p>
-        <p class="footer-version">Checked 2026-12-24 · Steam Early Access v2026.12.21</p>
+        <p class="footer-version">Checked 2026-12-25 · Steam Early Access v2026.12.24</p>
       </div>
       <div class="footer-col">
         <h2>Hardpack Rally Guides</h2>
@@ -298,9 +320,9 @@
       </div>
       <div class="footer-col">
         <h2>Latest Updates</h2>
-          <a href="/hardpack-rally/controls-and-fixes/">Center Smoothing &amp; Main Thread Stutter Fix (2026-12-24)</a>
-          <a href="/hardpack-rally/cars-and-career/">All 4 Career Cars &amp; One-Finish Unlock Guide (2026-12-24)</a>
-          <a href="/hardpack-rally/platforms-and-demo/">PC, Mac, Steam Deck &amp; Free Demo Matrix (2026-12-24)</a>
+          <a href="/hardpack-rally/controls-and-fixes/">DX12 Renderer, Wheelbase Fix &amp; Start Line Audio Switches (2026-12-25)</a>
+          <a href="/hardpack-rally/cars-and-career/">All 4 Career Cars &amp; One-Finish Unlock Guide (2026-12-25)</a>
+          <a href="/hardpack-rally/stage-studio-and-workshop/">REAL LAND (BETA), Lighter Fog Banks &amp; World Rally Reset (2026-12-25)</a>
       </div>
       <div class="footer-col">
         <h2>Official Links</h2>

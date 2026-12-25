@@ -4,8 +4,8 @@
   "parent_site_name": "mywintercar.com",
   "site_origin": "https://mywintercar.com",
   "hub_url": "/hardpack-rally/",
-  "updated": "2026-12-24",
-  "version_label": "Steam Early Access v2026.12.21",
+  "updated": "2026-12-25",
+  "version_label": "Steam Early Access v2026.12.24",
   "contact_email": "contact@megabonk.org",
   "footer": {
     "tagline": "Independent Hardpack Rally car guide, steering & wheel setup, platform breakdown, co-driver manual, and Stage Studio hub.",
@@ -28,21 +28,21 @@
   "latest_updates": [
     {
       "page_id": "controls",
-      "label": "Center Smoothing & Main Thread Stutter Fix",
-      "date": "2026-12-24",
-      "patch": "v2026.12.21"
+      "label": "DX12 Renderer, Wheelbase Fix & Start Line Audio Switches",
+      "date": "2026-12-25",
+      "patch": "v2026.12.24"
     },
     {
       "page_id": "cars",
       "label": "All {car_count} Career Cars & One-Finish Unlock Guide",
-      "date": "2026-12-24",
-      "patch": "v2026.12.21"
+      "date": "2026-12-25",
+      "patch": "v2026.12.24"
     },
     {
-      "page_id": "platforms",
-      "label": "PC, Mac, Steam Deck & Free Demo Matrix",
-      "date": "2026-12-24",
-      "patch": "v2026.12.21"
+      "page_id": "studio",
+      "label": "REAL LAND (BETA), Lighter Fog Banks & World Rally Reset",
+      "date": "2026-12-25",
+      "patch": "v2026.12.24"
     }
   ],
   "pages": [
@@ -55,9 +55,9 @@
       "nav_label": "Overview",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "title": "Hardpack Rally Guide & Wiki: Cars, Fixes, Co-Driver",
-      "description": "Hardpack Rally Early Access hub for Patch v2026.12.21: all {car_count} cars and unlocks, Center Smoothing and stutter fixes, PC/Mac/Deck matrix, and Co-Driver setup.",
+      "description": "Hardpack Rally Early Access hub for Patch v2026.12.24: all {car_count} cars and unlocks, DX12/stutter and steering fixes, PC/Mac/Deck matrix, and Co-Driver setup.",
       "h1": "Hardpack Rally Guide & Wiki",
       "og_image": "/assets/hardpack-rally/promo/hero-dusk.webp",
       "related": ["cars", "controls", "platforms", "multiplayer", "studio"]
@@ -71,7 +71,7 @@
       "nav_label": "Cars & Career",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "title": "Hardpack Rally Cars & Career Unlock Guide",
       "description": "Compare all {car_count} Hardpack Rally cars ({total_liveries} liveries), {stages_per_car}-stage unlock rules, and how to drive every car immediately.",
       "h1": "Hardpack Rally Cars & Career Unlock Guide",
@@ -90,9 +90,9 @@
       "nav_label": "Controls & Fixes",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "title": "Hardpack Rally Steering, Wheel & Stutter Fix Guide",
-      "description": "Fix Windows stuttering with Main Thread or --render-thread safe, tune v2026.12.21 Center Smoothing, and set up wheels, H-shifters, Proton, or mouse steering.",
+      "description": "Fix Windows crashes or stutter with DX12 RENDERER and MAIN THREAD, tune Center/Return Smoothing, mute start-line audio, and bind wheels or Proton.",
       "h1": "Hardpack Rally Controls, Wheel Setup & Stutter Fixes",
       "card_title": "Controls, Wheels & Stutter Fixes",
       "card_blurb": "Stop Windows stuttering with MAIN THREAD or --render-thread safe, tune Center Smoothing, and bind wheels, USB handbrakes, or Proton.",
@@ -109,7 +109,7 @@
       "nav_label": "Platforms & Demo",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "title": "Hardpack Rally Platforms, Price & Free Demo Guide",
       "description": "Check Hardpack Rally availability on Windows, Mac, Steam Deck, Android, PS5, and Switch, plus free Steam demo contents, launch pricing, and Steam Cloud sync.",
       "h1": "Hardpack Rally Platforms, Free Demo & Price Guide",
@@ -128,7 +128,7 @@
       "nav_label": "Co-Driver & Online",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "title": "Hardpack Rally Co-Driver, Split-Screen & Online Guide",
       "description": "Set up Phone Co-Driver via Pause > Play Together QR code, run Online Co-Driver voice calls, host Steam Online Races, and fix split-screen or invite issues.",
       "h1": "Hardpack Rally Co-Driver, Split-Screen & Online Guide",
@@ -147,7 +147,7 @@
       "nav_label": "Stage Studio & Mods",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "title": "Hardpack Rally Stage Studio, Workshop & World Rally",
       "description": "Build and share custom tracks in Stage Studio, use Workshop Load Reverse and custom billboards, and climb two-week World Rally and Endless Road boards.",
       "h1": "Hardpack Rally Stage Studio, Workshop & Modes Guide",
@@ -166,7 +166,7 @@
       "nav_label": "About",
       "footer": false,
       "plain": true,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "title": "About Hardpack Rally Guide Hub",
       "description": "Editorial scope, patch tracking method, and independence statement for the Hardpack Rally Guide Hub hosted on mywintercar.com.",
       "h1": "About Hardpack Rally Guide Hub",

@@ -6,8 +6,8 @@
   "demo_appid": 5499620,
   "release_date": "December 16, 2026",
   "lifecycle": "Steam Early Access",
-  "latest_patch": "v2026.12.21",
-  "checked_date": "2026-12-24",
+  "latest_patch": "v2026.12.24",
+  "checked_date": "2026-12-25",
   "career_stages": 121,
   "career_rallies": 28,
   "career_chapters": 4,
@@ -118,49 +118,64 @@
       "patch": "v2026.12.20 / v2026.12.21"
     },
     {
+      "id": "win-dx12-renderer",
+      "category": "stutter",
+      "category_label": "Windows Stutter",
+      "symptom": "Graphics driver crash or Vulkan instability on Windows (switch to DirectX 12)",
+      "platform": "Windows",
+      "menu_path": "OPTIONS > DISPLAY > RENDERER -> VULKAN / DIRECTX 12",
+      "launch_option": "",
+      "steps": [
+        "Update to v2026.12.24: if a graphics driver crash stops Hardpack Rally on Windows, the next launch automatically switches to DirectX 12 once.",
+        "To pick a graphics API manually, open OPTIONS > DISPLAY > RENDERER and switch between VULKAN and DIRECTX 12.",
+        "If frame pacing still hitches on CPU-bound Windows systems, also switch OPTIONS > DISPLAY > DRAWING to MAIN THREAD."
+      ],
+      "patch": "v2026.12.24"
+    },
+    {
       "id": "steering-feel",
       "category": "steering",
       "category_label": "Steering Feel",
-      "symptom": "Steering feels softer or slower near center since Dec 20–21",
+      "symptom": "Steering feels softer near center or keyboard snaps back too abruptly",
       "platform": "All Platforms (Gamepad & Keyboard)",
-      "menu_path": "OPTIONS > DRIVING > CENTER SMOOTHING -> OFF / LOW / MEDIUM / HIGH",
+      "menu_path": "OPTIONS > DRIVING > CENTER SMOOTHING / RETURN SMOOTHING",
       "launch_option": "",
       "steps": [
-        "Patch v2026.12.21 turns CENTER SMOOTHING to MEDIUM by default on controllers and keyboards.",
-        "Open OPTIONS > DRIVING > CENTER SMOOTHING and set it to OFF to restore pre-patch immediate steering response, or pick LOW for light damping.",
-        "On dirt and snow, hold the steering into the turn and let the chassis slide instead of rapidly tapping."
+        "Patch v2026.12.21 turns CENTER SMOOTHING to MEDIUM by default on controllers and keyboards. Open OPTIONS > DRIVING > CENTER SMOOTHING and set it to OFF for immediate pre-patch steering, or LOW for light damping.",
+        "For keyboard play, v2026.12.23 added RETURN SMOOTHING under OPTIONS > DRIVING (OFF by default) so releasing a steering key brings the wheel smoothly back to straight.",
+        "On dirt, mud puddles, and snow, hold the steering into the turn and let the chassis slide instead of rapidly tapping."
       ],
-      "patch": "v2026.12.21"
+      "patch": "v2026.12.21 / v2026.12.23"
     },
     {
       "id": "wheel-usb-shifter",
       "category": "wheel",
       "category_label": "Steering Wheel",
-      "symptom": "Steering wheel, PXN V9, separate USB handbrake, or H-shifter not binding",
+      "symptom": "Steering wheel, PXN V9, swapped wheelbase, USB handbrake, or H-shifter not driving",
       "platform": "Windows (Native)",
       "menu_path": "OPTIONS > CONTROLS > SET UP WHEEL / WHEEL & PEDALS > BUTTONS > H-PATTERN SHIFTER",
       "launch_option": "",
       "steps": [
-        "Set wheels that report as controllers (such as the PXN V9) to PC/XInput mode, then run SET UP WHEEL.",
-        "Connect separate USB pedals and handbrakes together; since v2026.12.17 pulling a USB handbrake no longer scrolls menus and idle sim-rig pedals no longer pull steering full left.",
+        "Update to v2026.12.24 if a wheel stopped driving after swapping to a different wheelbase, then run OPTIONS > CONTROLS > SET UP WHEEL again.",
+        "Set wheels that report as controllers (such as the PXN V9) to PC/XInput mode before running SET UP WHEEL; separate USB pedals and handbrakes work alongside your wheel without scrolling menus or pulling steering left.",
         "For manual H-pattern shifters, bind gears individually under OPTIONS > CONTROLS > WHEEL & PEDALS > BUTTONS > H-PATTERN SHIFTER."
       ],
-      "patch": "v2026.12.17 / v2026.12.21"
+      "patch": "v2026.12.17 / v2026.12.24"
     },
     {
       "id": "linux-deck-wheel",
       "category": "linux",
       "category_label": "Linux & Steam Deck",
-      "symptom": "Steering wheel and pedals missing in native Linux / Steam Deck build",
+      "symptom": "Steering wheel missing on Linux / Steam Deck or desktop Linux frame pacing",
       "platform": "Steam Deck / Linux",
-      "menu_path": "Steam Library > Properties > Compatibility > Force Proton (Windows build)",
+      "menu_path": "Steam Library > Properties > Compatibility > Force Proton / OPTIONS > DISPLAY > DRAWING",
       "launch_option": "",
       "steps": [
-        "Native Linux wheel support is not live yet (the bindings menu notes wheels run through Windows + Proton for now).",
-        "In Steam, open Hardpack Rally > Properties > Compatibility and enable Force the use of a specific Steam Play compatibility tool with Proton.",
-        "Once launched under Proton, use SET UP WHEEL in OPTIONS > CONTROLS just like on Windows."
+        "Native Linux wheel support is not live yet (the bindings menu notes wheels run through Windows + Proton for now). Open Hardpack Rally > Properties > Compatibility and force Proton to run SET UP WHEEL.",
+        "On desktop Linux, v2026.12.23 added DRAWING under OPTIONS > DISPLAY so you can toggle thread scheduling without leaving the native build.",
+        "Update to v2026.12.23+ on Steam Deck to eliminate the first-time grass contact hitch."
       ],
-      "patch": "v2026.12.17"
+      "patch": "v2026.12.17 / v2026.12.23"
     },
     {
       "id": "controller-double-or-prompts",
@@ -188,9 +203,9 @@
       "steps": [
         "Enable MOUSE STEERING under OPTIONS > CONTROLS, pick LINEAR 1:1 or CURVED response, and tune SENSITIVITY plus CENTER DEADZONE.",
         "Patch v2026.12.21 fixes the car darting sideways at the start line after Alt-Tab, and whichever input you used last steers so a bumped mouse will not fight a controller.",
-        "Turn on MOUSE LOOK in OPTIONS > CONTROLS if you map Steam Input gyro to 'as mouse' for cockpit look-around."
+        "Turn on MOUSE LOOK in OPTIONS > CONTROLS if you map Steam Input gyro to 'as mouse' for cockpit look-around; moving the right stick re-centers a held view (v2026.12.23)."
       ],
-      "patch": "v2026.12.18 / v2026.12.21"
+      "patch": "v2026.12.18 / v2026.12.23"
     },
     {
       "id": "garage-hang-perf",
@@ -215,7 +230,7 @@
       "career_and_modes": "Full (121 stages, World Rally, Endless Road, Stage Studio)",
       "online_and_splitscreen": "Supported (Online PvP, Split-Screen, Online & Phone Co-Driver)",
       "wheel_support": "Native (wheels, USB handbrake, pedals, H-shifter)",
-      "notes": "Requires Vulkan graphics driver; 1 GB storage."
+      "notes": "Vulkan or DirectX 12 via OPTIONS > DISPLAY > RENDERER (v2026.12.24); 1 GB storage."
     },
     {
       "platform": "Steam Deck / Linux (64-bit)",
@@ -223,7 +238,7 @@
       "career_and_modes": "Full (tested on Steam Deck, SteamOS 3)",
       "online_and_splitscreen": "Supported (Online PvP & Split-Screen)",
       "wheel_support": "Via Proton (Windows build) for now",
-      "notes": "4 GB RAM minimum on Steam Deck; 1 GB storage."
+      "notes": "4 GB RAM min on Deck; Desktop Linux adds DRAWING toggle (v2026.12.23)."
     },
     {
       "platform": "Mac (Apple Silicon & Intel)",
@@ -231,12 +246,12 @@
       "career_and_modes": "Single-player career, World Rally, Endless Road, Stage Studio",
       "online_and_splitscreen": "Not yet (Windows & Steam Deck only for now)",
       "wheel_support": "Not listed (keyboard & controller)",
-      "notes": "Apple Pro/Max/Ultra start with longer draw distance; restart is D-pad Left."
+      "notes": "Apple Pro/Max/Ultra start with longer draw distance; Dock stays hidden while driving (v2026.12.23); restart is D-pad Left."
     },
     {
       "platform": "Android / iOS (Mobile)",
       "status": "No game app or APK",
-      "career_and_modes": "Browser companion only (Phone Co-Driver live map & pace notes)",
+      "career_and_modes": "Browser companion only (Phone Co-Driver via codriver.hardpackrally.com)",
       "online_and_splitscreen": "Same Wi-Fi QR companion for a PC host",
       "wheel_support": "Not applicable",
       "notes": "Avoid unofficial APK sites; Phone Co-Driver needs no app install."
@@ -247,7 +262,7 @@
       "career_and_modes": "Steam PC / Mac / Steam Deck exclusive in Early Access",
       "online_and_splitscreen": "Not applicable",
       "wheel_support": "DualSense & DualShock controllers work on Steam PC",
-      "notes": "No console release date announced as of 2026-12-24."
+      "notes": "No console release date announced as of 2026-12-25."
     }
   ],
   "multiplayer_modes": [
@@ -256,7 +271,7 @@
       "copies_needed": "1 Steam copy",
       "platforms": "Host on PC + any phone, tablet, or second PC browser on same Wi-Fi",
       "how_to_start": "Launch a stage -> Pause Menu -> Play Together -> scan QR code or open link",
-      "key_details": "No app download required. Displays live car position and upcoming pace notes; tap CALLS to show 4, 6, or 8 notes at once, or tap a call to trigger Vern's voice."
+      "key_details": "Runs at codriver.hardpackrally.com (v2026.12.23, rescan QR). No app required; live map, 4/6/8 CALLS view, active-corner priority card, and tap-to-play Vern voice."
     },
     {
       "mode": "Online Co-Driver",

@@ -197,20 +197,20 @@ def build_hub_faq(game: dict, m: dict) -> list[dict]:
             "q": f"How do you unlock all {m['car_count']} cars in Hardpack Rally?",
             "a": (
                 f"In Career mode, clear {game['stages_to_unlock_next_car']} stages in your current car to pull the tarp off the next one: {chain}. "
-                f"Since {game['latest_patch']}, finishing a stage once clears it, and all {m['car_count']} cars are unlocked from the start in Endless Road, Single Stage, and Steam Workshop."
+                f"Since v2026.12.21, finishing a stage once clears it, and all {m['car_count']} cars are unlocked from the start in Endless Road, Single Stage, and Steam Workshop."
             ),
         },
         {
-            "q": "How do you fix Windows stuttering after the December 2026 update?",
-            "a": "Open OPTIONS > DISPLAY > DRAWING, switch from SEPARATE THREAD to MAIN THREAD, and restart the game. You can also add --render-thread safe in Steam Launch Options under Properties > General.",
+            "q": "How do you fix Windows crashes or stuttering after the December 2026 updates?",
+            "a": "Open OPTIONS > DISPLAY > RENDERER to switch between VULKAN and DIRECTX 12 (v2026.12.24 also auto-switches to DirectX 12 once after a driver crash). For frame hitching, set OPTIONS > DISPLAY > DRAWING to MAIN THREAD and restart, or add --render-thread safe in Steam Launch Options.",
         },
         {
-            "q": f"Why does steering feel different after Patch {game['latest_patch']}?",
-            "a": f"Patch {game['latest_patch']} added CENTER SMOOTHING under OPTIONS > DRIVING and enabled it at MEDIUM by default for controllers and keyboards. Set CENTER SMOOTHING to OFF to bring back the sharper pre-update response, or test LOW.",
+            "q": "Why does steering feel different after the December 2026 updates?",
+            "a": "Patch v2026.12.21 enabled CENTER SMOOTHING at MEDIUM by default under OPTIONS > DRIVING for controllers and keyboards (set it to OFF for pre-patch response, or LOW). Patch v2026.12.23 also added RETURN SMOOTHING (OFF by default) for smoother keyboard wheel return.",
         },
         {
             "q": "Does Hardpack Rally use AI voices or AI-generated content?",
-            "a": "Early demo builds used temporary AI placeholder voice callouts. The Early Access release uses human voice actor Bob Baker for pace notes, and the Steam store page carries no AI content disclosure as of December 24, 2026.",
+            "a": "Early demo builds used temporary AI placeholder voice callouts. The Early Access release uses human voice actor Bob Baker for pace notes, and the Steam store page carries no AI content disclosure as of December 25, 2026.",
         },
         {
             "q": "Does Hardpack Rally have a free demo and how much is the full game?",
@@ -519,13 +519,13 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
             <a class="hr-btn hr-btn-ghost" href="https://store.steampowered.com/app/5337420/Hardpack_Rally/" target="_blank" rel="noopener noreferrer">Steam Store Page</a>
           </div>
         </div>
-        <aside class="hr-dispatch" aria-label="Patch v2026.12.21 quick facts">
+        <aside class="hr-dispatch" aria-label="Patch {esc(game["latest_patch"])} quick facts">
           <p class="hr-dispatch-title">Stage Dispatch · {esc(game["latest_patch"])}</p>
           <ul class="hr-dispatch-list">
             <li><span class="hr-dispatch-k">Career Scope</span><span class="hr-dispatch-v">{game["career_stages"]} Stages / {game["career_rallies"]} Rallies</span></li>
-            <li><span class="hr-dispatch-k">Car Unlocks</span><span class="hr-dispatch-v">{game["stages_to_unlock_next_car"]} Stages Per Car (1 Finish)</span></li>
-            <li><span class="hr-dispatch-k">Stutter Fix</span><span class="hr-dispatch-v">MAIN THREAD / --render-thread safe</span></li>
-            <li><span class="hr-dispatch-k">Steering Feel</span><span class="hr-dispatch-v">CENTER SMOOTHING: OFF / LOW</span></li>
+            <li><span class="hr-dispatch-k">Renderer / Fix</span><span class="hr-dispatch-v">VULKAN or DX12 · MAIN THREAD</span></li>
+            <li><span class="hr-dispatch-k">Start Audio</span><span class="hr-dispatch-v">Dog / Crowd / Countdown Mute</span></li>
+            <li><span class="hr-dispatch-k">Fog &amp; Studio</span><span class="hr-dispatch-v">Rarer Fog (1/5) · REAL LAND</span></li>
             <li><span class="hr-dispatch-k">Launch Price</span><span class="hr-dispatch-v">{esc(game["pricing"]["regions"][0]["launch_sale"])} (-{game["pricing"]["discount_percent"]}% to Dec 30)</span></li>
           </ul>
         </aside>
@@ -588,7 +588,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
       <section id="latest-updates" class="hr-hub-section">
         <div class="hr-hub-head">
           <h2>Latest Updates ({esc(game["latest_patch"])})</h2>
-          <p>Synced with the December 16–21 Early Access patches from Andre Gomes.</p>
+          <p>Synced with the December 16–24 Early Access patches from Andre Gomes (rarer/lighter fog banks, start-line audio toggles, DX12 renderer fallback, wheelbase fix, and Stage Studio REAL LAND).</p>
         </div>
         <div class="hr-updates-grid">
 {chr(10).join(updates_cards)}
@@ -678,7 +678,7 @@ def build_cars(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, has
         },
         {
             "q": "How many runs does it take to clear a Career stage now?",
-            "a": f"Since Patch {game['latest_patch']}, finishing a stage once clears it instead of requiring two runs. Career targets (VERN and VERN'S BEST) were also re-tuned in v2026.12.20 from real player runs.",
+            "a": "Since Patch v2026.12.21, finishing a stage once clears it instead of requiring two runs. Career targets (VERN and VERN'S BEST) were re-tuned in v2026.12.20, and the December 23 road-physics reset preserved all cleared stages and car unlocks while asking you to re-set personal best times.",
         },
     ]
     faq_ld = faq_ld_from_items(faq_items)
@@ -756,7 +756,8 @@ def build_cars(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, has
       <h2>Career Progression &amp; Vern&rsquo;s Times Explained</h2>
       <p>Career mode spans {game["career_stages"]} stages across {game["career_rallies"]} rallies. Vern is the retired rally driver who lends you each car from his barn, and every stage displays two benchmark targets recalibrated across all chapters in v2026.12.20 from real fast-player runs: <strong>VERN</strong> (the fair baseline target) and <strong>VERN&rsquo;S BEST</strong> (the tougher chase time).</p>
       <ol>
-        <li><strong>One finish clears a stage ({esc(game["latest_patch"])}):</strong> The December 21 update removed the old two-run requirement. Crossing the finish line once marks the stage cleared and advances your {game["stages_to_unlock_next_car"]}-stage tarp counter without taking away prior unlocks.</li>
+        <li><strong>One finish clears a stage (v2026.12.21):</strong> The December 21 update removed the old two-run requirement. Crossing the finish line once marks the stage cleared and advances your {game["stages_to_unlock_next_car"]}-stage tarp counter without taking away prior unlocks.</li>
+        <li><strong>Career best times reset notice (v2026.12.23):</strong> After the December 23 road hitbox and mud-puddle physics update, existing career best times display <code>COURSE OR CAR UPDATED — DRIVE AGAIN TO SET A TIME</code>. All cleared stages, uncovered car tarps, and Vern&rsquo;s target times remain intact.</li>
         <li><strong>Immediate all-car test access:</strong> If you want to practice a later car before clearing {m["stages_to_unlock_all"]} career stages, open <strong>The Endless Road</strong>, <strong>Single Stage</strong>, or any <strong>Steam Workshop</strong> map where all {m["car_count"]} cars are selectable right away.</li>
         <li><strong>Off-track vs missed checkpoints:</strong> Running wide into a field or cutting grass does not void your time or add penalty seconds. However, bypassing a road checkpoint triggers <code>CHECKPOINT MISSED</code> and invalidates the run.</li>
         <li><strong>Safe Career Reset:</strong> If you want to replay from the barn without losing leaderboards, use <code>OPTIONS &gt; RESET CAREER</code> on the title screen. It preserves controls, graphics settings, World Rally records, replays, Stage Studio maps, and all {game["steam_achievements"]} Steam achievements.</li>
@@ -834,8 +835,12 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
             "a": "No. MAIN THREAD only changes how frames are scheduled on Windows CPUs to eliminate separate-thread stuttering. Graphics quality, draw distance, and physics remain unchanged."
         },
         {
-            "q": "How do I get the old steering feel back after Patch v2026.12.21?",
-            "a": "Go to OPTIONS > DRIVING > CENTER SMOOTHING and change it from the new default MEDIUM to OFF. Try LOW if you want slight stability on straightaways without full damping."
+            "q": "How do I switch between Vulkan and DirectX 12 or mute start-line sounds?",
+            "a": "Since Patch v2026.12.24, open OPTIONS > DISPLAY > RENDERER on Windows to choose VULKAN or DIRECTX 12 (the game also auto-falls back to DirectX 12 once after a graphics driver crash). To mute start-line ambience or voice, open OPTIONS > AUDIO and toggle START LINE DOG, START LINE CROWD, or COUNTDOWN VOICE (ON, BEEPS ONLY, or OFF)."
+        },
+        {
+            "q": "How do I get the old steering feel back after the December updates?",
+            "a": "Go to OPTIONS > DRIVING > CENTER SMOOTHING and change it from the v2026.12.21 default MEDIUM to OFF (or try LOW). Keyboard players can also test RETURN SMOOTHING under OPTIONS > DRIVING (added in v2026.12.23, OFF by default)."
         },
         {
             "q": "Can I use a steering wheel on Steam Deck or Linux?",
@@ -859,9 +864,9 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
     <div class="hr-answer">
       <p class="hr-answer-kicker">Fastest Fixes ({esc(game["latest_patch"])})</p>
       <ol>
-        <li><strong>Windows stutter:</strong> Set <code>OPTIONS &gt; DISPLAY &gt; DRAWING</code> to <code>MAIN THREAD</code> and restart.</li>
-        <li><strong>Steam launch fallback:</strong> Paste <code>--render-thread safe</code> in Steam Launch Options.</li>
-        <li><strong>Softer steering:</strong> Set <code>OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING</code> to <code>OFF</code> or <code>LOW</code>.</li>
+        <li><strong>Windows GPU crash / Vulkan issues:</strong> Open <code>OPTIONS &gt; DISPLAY &gt; RENDERER</code> and choose <code>DIRECTX 12</code> (auto-falls back once after a driver crash in v2026.12.24).</li>
+        <li><strong>Windows stutter:</strong> Set <code>OPTIONS &gt; DISPLAY &gt; DRAWING</code> to <code>MAIN THREAD</code> and restart (or paste <code>--render-thread safe</code> in Steam Launch Options).</li>
+        <li><strong>Steering &amp; start-line audio:</strong> Set <code>OPTIONS &gt; DRIVING &gt; CENTER SMOOTHING</code> to <code>OFF</code> / <code>LOW</code>, and mute <code>START LINE DOG</code>, <code>START LINE CROWD</code>, or <code>COUNTDOWN VOICE</code> under <code>OPTIONS &gt; AUDIO</code>.</li>
       </ol>
     </div>
 
@@ -910,7 +915,7 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
 
     <section id="steering-setup" class="hr-section hr-prose">
       <h2>Steering Rework &amp; Center Smoothing ({esc(game["latest_patch"])})</h2>
-      <p>Patch v2026.12.20 rebuilt steering on all {m["car_count"]} cars for smoother lock-to-lock sweeps and quicker turn-in on the Dimmer, Montara, and Atlas without altering grip or top speed. One day later, v2026.12.21 introduced <code>CENTER SMOOTHING</code> under <code>OPTIONS &gt; DRIVING</code> and turned it on at <code>MEDIUM</code> by default.</p>
+      <p>Patch v2026.12.20 rebuilt steering on all {m["car_count"]} cars for smoother lock-to-lock sweeps and quicker turn-in on the Dimmer, Montara, and Atlas without altering grip or top speed. Patch v2026.12.21 introduced <code>CENTER SMOOTHING</code> under <code>OPTIONS &gt; DRIVING</code> (default <code>MEDIUM</code>), and v2026.12.23 added <code>RETURN SMOOTHING</code> (default <code>OFF</code>) so released keyboard steering keys ease back to straight.</p>
       <div class="hr-table-wrap">
         <table class="hr-table">
           <thead>
@@ -938,8 +943,9 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
       <ul>
         <li><strong>Mixed USB rigs (Windows):</strong> Separate USB pedal sets and handbrakes work alongside your wheelbase. Pulling a handbrake no longer scrolls menu rows, and idle pedals on a second controller no longer pull steering left when switching back to a gamepad.</li>
         <li><strong>Controller-mode wheels (PXN V9 and similar):</strong> Put the wheel in <code>PC/XInput</code> mode first, then open <code>OPTIONS &gt; CONTROLS &gt; SET UP WHEEL</code>. Wheel D-pads navigate menus directly.</li>
+        <li><strong>Swapped wheelbase fix (v2026.12.24):</strong> If a wheel stopped driving after switching wheelbases, update to v2026.12.24 and re-run <code>OPTIONS &gt; CONTROLS &gt; SET UP WHEEL</code>.</li>
         <li><strong>Manual H-Pattern Shifters:</strong> Bind each gear individually under <code>OPTIONS &gt; CONTROLS &gt; WHEEL &amp; PEDALS &gt; BUTTONS &gt; H-PATTERN SHIFTER</code> (v2026.12.18.4 / 12.21).</li>
-        <li><strong>Linux &amp; Steam Deck workaround:</strong> Native Linux wheel bindings are still in development. Force <strong>Proton</strong> in Steam game properties to run the Windows build until native Linux wheel support ships.</li>
+        <li><strong>Linux &amp; Steam Deck workaround:</strong> Native Linux wheel bindings are still in development—force <strong>Proton</strong> in Steam game properties to run the Windows build. Desktop Linux also gained <code>OPTIONS &gt; DISPLAY &gt; DRAWING</code> in v2026.12.23, and Steam Deck fixed the first-time grass-contact hitch.</li>
       </ul>
     </section>
 
@@ -948,7 +954,7 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
       <ul>
         <li><strong>Button Icons:</strong> Use <code>OPTIONS &gt; CONTROLS &gt; BUTTON PICTURES</code> to pick <code>AUTO</code>, <code>XBOX</code>, <code>PLAYSTATION</code>, or <code>BOTH</code>.</li>
         <li><strong>Right-Stick Gearbox Binding:</strong> Under <code>GAMEPAD BINDINGS</code>, the right stick is split into horizontal, vertical, and click inputs so you can map sequential upshift/downshift to right-stick up and down.</li>
-        <li><strong>Mouse Steering &amp; Steam Input Gyro:</strong> Enable <code>MOUSE STEERING</code> under <code>OPTIONS &gt; CONTROLS</code> with <code>LINEAR 1:1</code> or <code>CURVED</code> mode, deadzone, and optional left/right mouse buttons for throttle and brake. Enable <code>MOUSE LOOK</code> if you use Steam Input gyro mapped as mouse.</li>
+        <li><strong>Mouse Steering &amp; Steam Input Gyro:</strong> Enable <code>MOUSE STEERING</code> under <code>OPTIONS &gt; CONTROLS</code> with <code>LINEAR 1:1</code> or <code>CURVED</code> mode, deadzone, and optional left/right mouse buttons for throttle and brake. Enable <code>MOUSE LOOK</code> if you use Steam Input gyro mapped as mouse; moving the right stick re-centers a held view (v2026.12.23).</li>
       </ul>
       <figure class="hr-figure">
         {fig_gravel}
@@ -956,8 +962,12 @@ def build_controls(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict,
     </section>
 
     <section id="performance-tuning" class="hr-section hr-prose">
-      <h2>Display Settings, Frame Pacing &amp; Reporting Bugs</h2>
-      <p>If frame pacing still dips after switching to <code>MAIN THREAD</code>, drop <code>OPTIONS &gt; DISPLAY &gt; DRAW DISTANCE</code> to <code>100%</code> and lower <code>FOLIAGE DISTANCE</code> (shorter foliage fade directly improves frame rate). Remember that graphics, controls, and gearbox preferences stay per machine even with Steam Cloud enabled, so your Steam Deck settings will not overwrite your desktop PC profile.</p>
+      <h2>Display, DirectX 12 Renderer &amp; Start-Line Audio Switches ({esc(game["latest_patch"])})</h2>
+      <p>On Windows, Patch <code>v2026.12.24</code> added <code>OPTIONS &gt; DISPLAY &gt; RENDERER</code> so you can choose <code>VULKAN</code> or <code>DIRECTX 12</code> manually; if a graphics driver crash stops the game, the next launch automatically moves to DirectX 12 once. If frame pacing still dips after switching <code>DRAWING</code> to <code>MAIN THREAD</code> (also available on desktop Linux since v2026.12.23), drop <code>DRAW DISTANCE</code> to <code>100%</code> and lower <code>FOLIAGE DISTANCE</code>. Graphics, controls, and gearbox preferences stay per machine even with Steam Cloud enabled.</p>
+      <ul>
+        <li><strong>Start-Line Audio Toggles (v2026.12.24):</strong> Under <code>OPTIONS &gt; AUDIO</code>, toggle <code>START LINE DOG</code> (<code>ON</code>/<code>OFF</code>), <code>START LINE CROWD</code> (<code>ON</code>/<code>OFF</code>), and <code>COUNTDOWN VOICE</code> (<code>ON</code>, <code>BEEPS ONLY</code>, or <code>OFF</code>). Visual countdown numbers still appear and the clock always starts at <code>GO</code>.</li>
+        <li><strong>Countdown Length (v2026.12.23):</strong> Under <code>OPTIONS &gt; DRIVING &gt; COUNTDOWN</code>, shorten launches to <code>3-2-1-GO</code>, <code>2-1-GO</code>, <code>1-GO</code>, or instant <code>GO</code>.</li>
+      </ul>
       <p>Still seeing crashes or hardware conflicts? Click <code>OPTIONS &gt; DISPLAY &gt; COPY PERFORMANCE REPORT</code> and paste the Frame pacing readout into the <a href="https://steamcommunity.com/app/5337420/discussions/" target="_blank" rel="noopener noreferrer">official Hardpack Rally Steam Discussions</a> or use in-game <code>SEND FEEDBACK</code> on the Dev Notes screen.</p>
     </section>
 
@@ -1024,7 +1034,7 @@ def build_platforms(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict
         },
         {
             "q": "Is Hardpack Rally coming to PS5, PS4, Xbox, or Nintendo Switch?",
-            "a": "No console version has been released or given a date as of December 24, 2026. The Early Access build targets Steam on Windows, Mac, and Steam Deck, though DualSense and DualShock controllers work natively on PC."
+            "a": "No console version has been released or given a date as of December 25, 2026. The Early Access build targets Steam on Windows, Mac, and Steam Deck, though DualSense and DualShock controllers work natively on PC."
         },
         {
             "q": "Can Mac players join Online Races or Split-Screen?",
@@ -1123,17 +1133,17 @@ def build_platforms(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict
             <tr>
               <td><strong>Windows 10 / 11 64-bit</strong></td>
               <td>i5-4460 or Ryzen 3 1200 · 8 GB RAM · GTX 1050 Ti or RX 560 (4 GB VRAM, Vulkan) · 1 GB space</td>
-              <td>6-core CPU (i5-8400 / Ryzen 5 2600) · 8 GB RAM · GTX 1660 or RX 580 (Vulkan) for 1080p at 60 fps on FULL picture setting</td>
+              <td>6-core CPU (i5-8400 / Ryzen 5 2600) · 8 GB RAM · GTX 1660 or RX 580 for 1080p at 60 fps on FULL. Since v2026.12.24, switch <code>OPTIONS &gt; DISPLAY &gt; RENDERER</code> between Vulkan and DirectX 12 (auto-fallback after driver crashes).</td>
             </tr>
             <tr>
               <td><strong>macOS 13 Ventura+</strong></td>
               <td>Apple M1 or 6-core Intel i5 · 8 GB RAM · M1 integrated GPU or Radeon Pro 5500M (4 GB) · 1 GB space</td>
-              <td>Supports Apple Silicon and Intel Macs. Apple Pro, Max, and Ultra chips default to longer draw distance; stage restart uses D-pad Left.</td>
+              <td>Supports Apple Silicon and Intel Macs. Apple Pro, Max, and Ultra chips default to longer draw distance; the macOS Dock stays hidden while driving (v2026.12.23) and stage restart uses D-pad Left.</td>
             </tr>
             <tr>
               <td><strong>Steam Deck / Linux 64-bit</strong></td>
               <td>SteamOS 3 (Steam Deck) or 64-bit Linux · 4 GB RAM · Vulkan GPU · 1 GB space</td>
-              <td>Officially tested on Steam Deck. For steering wheels on Linux/Deck, switch Steam Compatibility to Proton (<a href="/hardpack-rally/controls-and-fixes/">setup steps</a>).</td>
+              <td>Officially tested on Steam Deck (grass-contact hitch fixed in v2026.12.23; desktop Linux has <code>DRAWING</code> toggle). For steering wheels, switch Steam Compatibility to Proton (<a href="/hardpack-rally/controls-and-fixes/">setup steps</a>).</td>
             </tr>
           </tbody>
         </table>
@@ -1260,8 +1270,8 @@ def build_multiplayer(root: Path, page: dict, pages_cfg: dict, game: dict, m: di
       <h2>Phone Co-Driver Tips &amp; QR Browser Warning Fix</h2>
       <p>Phone Co-Driver turns a couch partner into an active navigator without buying another copy of the game. You can also turn off automatic on-screen pace notes under <code>OPTIONS &gt; CALLOUTS &gt; VISUAL CALLOUTS</code> (steps between <code>ON</code>, <code>MINIMAP</code>, and <code>OFF</code>) so you rely strictly on your human co-driver.</p>
       <ul>
-        <li><strong>Phone browser warns the QR link is unsafe:</strong> If a mobile browser flags the QR URL on an older build, update Hardpack Rally to the latest Steam build and open the link in a trusted browser on the same Wi-Fi network.</li>
-        <li><strong>Lagging map on busy Wi-Fi:</strong> Patch v2026.12.21 improved Wi-Fi resilience so the phone stays synced with your car even when home Wi-Fi stutters.</li>
+        <li><strong>New official address — rescan your QR code (v2026.12.23):</strong> Phone Co-Driver moved to <code>codriver.hardpackrally.com</code>. If you bookmarked an older URL or previously saw a mobile browser warning, rescan the new QR code inside <code>Pause &gt; Play Together</code>.</li>
+        <li><strong>Active-corner priority &amp; Wi-Fi sync:</strong> Since v2026.12.23, the top card on your phone tracks the corner just starting at your <code>CALLOUT TIMING</code> and stays pinned until you clear its tightest point, backed by v2026.12.21 Wi-Fi stutter recovery.</li>
         <li><strong>Works on laptops too:</strong> Because the companion is a lightweight web page, a friend can open the same link on a laptop or tablet if a phone screen feels too small.</li>
       </ul>
       <figure class="hr-figure">
@@ -1279,7 +1289,7 @@ def build_multiplayer(root: Path, page: dict, pages_cfg: dict, game: dict, m: di
       <ul>
         <li><strong>In-game friend codes:</strong> Open the Online Race <code>INVITE A FRIEND</code> screen to send or accept Steam friend requests directly with a controller—no need to alt-tab out of Big Picture or Steam Deck mode.</li>
         <li><strong>Accepting invites cleanly:</strong> Accept incoming invites through the Steam Overlay (<code>Shift+Tab</code>) or Steam Chat. Since v2026.12.20, the first race pre-loads during the loading screen to prevent start-line hitches, opponent movement interpolates smoothly on slower connections, and both drivers see their live ping.</li>
-        <li><strong>Head starts &amp; car swaps:</strong> Online Race and Split-Screen let you give one driver a head start or swap vehicles for instant rematches. On Split-Screen, each player keeps their assigned controller and car when hitting <code>ANOTHER ROAD</code>.</li>
+        <li><strong>Head starts, car swaps &amp; cleaner stage picker:</strong> Online Race and Split-Screen let you give one driver a head start or swap vehicles for instant rematches. On Split-Screen, each player keeps their assigned controller and car when hitting <code>ANOTHER ROAD</code>, and v2026.12.24 redesigned <code>CHOOSE A STAGE</code> for clear contrast over any road background.</li>
         <li><strong>Mac limitation:</strong> Online Race and Split-Screen are currently available on Windows and Steam Deck only. Check the <a href="/hardpack-rally/platforms-and-demo/">Platforms &amp; Demo Guide</a> for full cross-OS boundaries, or verify updates on the <a href="https://store.steampowered.com/app/5337420/Hardpack_Rally/" target="_blank" rel="noopener noreferrer">official Steam store page</a>.</li>
       </ul>
       <figure class="hr-figure">
@@ -1334,7 +1344,7 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
         },
         {
             "q": "How long does each World Rally round last?",
-            "a": f"Since Patch v2026.12.20, World Rally runs in two-week rounds of 12 stages (three stages for each of the {m['car_count']} cars). Round 2 runs through Sunday, January 3, 2027 before Round 1's twelve stages return on fresh boards.",
+            "a": f"Since Patch v2026.12.20, World Rally runs in two-week rounds of 12 stages (three stages for each of the {m['car_count']} cars). Boards reset on December 23 for the road-hitbox and mud-puddle update while Round 2 keeps its 12 stages through Sunday, January 3, 2027.",
         },
     ]
     faq_ld = faq_ld_from_items(faq_items)
@@ -1350,10 +1360,10 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
     <div class="hr-answer">
       <p class="hr-answer-kicker">Stage Studio Quick Workflow (Mouse + Keyboard)</p>
       <ol>
-        <li>Open <strong>Stage Studio</strong>, enable <strong>DRAFT</strong> for fast redraws, and click <strong>LOCK THE LAND</strong> once hills look right.</li>
-        <li>Shape hairpins (down to <strong>4 m</strong> width) and paint gravel, tarmac, <code>SAND</code>, or <code>SNOW</code>.</li>
-        <li>Place props or custom image <code>BILLBOARD</code> items, then run <strong>STAGE CHECK</strong> and test-drive.</li>
-        <li>Click <strong>SHARE ON STEAM WORKSHOP</strong> to publish with a leaderboard and <code>LOAD REVERSE</code> support.</li>
+        <li>Open <strong>Stage Studio</strong> (or <strong>CREATE &amp; SHARE</strong>): start from scratch, import elevation data with <strong>REAL LAND (BETA)</strong>, or trace a road map with <strong>FROM A PICTURE (BETA)</strong>.</li>
+        <li>Set <code>MAP SIZE</code> or <strong>DRAFT</strong> for fast redraws, click <strong>LOCK THE LAND</strong> to keep hills frozen while moving the road, and narrow hairpins down to <strong>3 m</strong>.</li>
+        <li>Paint gravel, tarmac, <code>SAND</code>, or <code>SNOW</code>, toggle <code>FOG BANKS</code> (<code>ON</code>/<code>OFF</code>), set <code>STARTING CAR</code> and <code>MAKER&rsquo;S NOTE</code>, then run <strong>STAGE CHECK</strong>.</li>
+        <li>Click the top <strong>SHARE ON STEAM WORKSHOP</strong> button to publish with a leaderboard and <code>LOAD REVERSE</code> support.</li>
       </ol>
     </div>
 
@@ -1376,12 +1386,13 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>LOCK THE LAND</strong></td><td>Top of <code>LAND</code> step</td><td>Freezes terrain settings so modifying road curves does not overwrite your hills.</td></tr>
-            <tr><td><strong>DRAFT &amp; STAGE CHECK</strong></td><td>Editor toolbar</td><td>DRAFT speeds up real-time geometry redraws; STAGE CHECK flags tall roadside cliffs.</td></tr>
-            <tr><td><strong>WIDTH / STRETCH / WHOLE ROAD</strong></td><td>Road editor panel</td><td>Narrow roads down to 4 m; paint <code>SAND</code> or <code>SNOW</code> per stretch or across the entire road (works on every circuit lap).</td></tr>
-            <tr><td><strong>BILLBOARD &amp; Prop Rotate</strong></td><td><code>PROPS</code> (21 groups)</td><td>Embed local pictures inside custom billboards (synced via Steam Cloud &amp; Workshop). Rotate props with mouse wheel (<code>Shift</code> for big steps) and nudge with arrow keys.</td></tr>
-            <tr><td><strong>FIND A SETTING</strong></td><td>Editor search bar</td><td>Type any keyword (such as <em>berm</em>, <em>rhythm</em>, or <em>asphalt</em>) to jump straight to that slider; use <code>−</code> and <code>+</code> for exact numbers.</td></tr>
-            <tr><td><strong>PUDDLES</strong></td><td><code>WEATHER</code> panel</td><td>Toggle standing water puddles on or off for your stage.</td></tr>
+            <tr><td><strong>REAL LAND (BETA)</strong></td><td><code>NEW STAGE</code> &amp; <code>CREATE &amp; SHARE</code></td><td>Import elevation files (<code>GeoTIFF</code>, <code>ESRI ASCII grid</code>, or <code>SRTM .hgt</code>), drag the selection square onto your terrain (supports <code>HUGE 10 x 10 km</code> or <code>UNLIMITED</code> in v2026.12.24), and build a road following real topography.</td></tr>
+            <tr><td><strong>FROM A PICTURE (BETA)</strong></td><td><code>NEW STAGE</code></td><td>Convert a <code>PNG</code> or <code>JPEG</code> road or circuit diagram into a drivable stage or circuit (the source image is not stored).</td></tr>
+            <tr><td><strong>LOCK THE LAND &amp; WILD</strong></td><td><code>LAND</code> step / road dots</td><td>Keeps hills in place while you move, stretch, or shorten the road (v2026.12.23); <code>WILD</code> road dots reach <strong>250 m</strong> up or down and <code>FALL OFF</code> controls terrain follow.</td></tr>
+            <tr><td><strong>MAP SIZE, DRAFT &amp; STAGE CHECK</strong></td><td>Editor toolbar</td><td><code>MAP SIZE</code> bounds terrain to rebuild in seconds; partial edits only rebuild moved areas; brush tools cover <code>SELECT</code>, <code>ERASE</code>, and <code>PAINT</code>; <code>STAGE CHECK</code> warns on tall cliffs.</td></tr>
+            <tr><td><strong>WIDTH / STRETCH / WHOLE ROAD</strong></td><td>Road editor panel</td><td>Narrow roads down to <strong>3 m</strong> (v2026.12.23); paint <code>SAND</code> or <code>SNOW</code> per stretch or across the entire road (works on every circuit lap).</td></tr>
+            <tr><td><strong>FOG BANKS &amp; PUDDLES</strong></td><td><code>WEATHER</code> panel</td><td>Toggle <code>FOG BANKS</code> simply <code>ON</code> or <code>OFF</code> (v2026.12.24—rarer and lighter, max two per stage) and toggle standing water <code>PUDDLES</code>.</td></tr>
+            <tr><td><strong>STARTING CAR, MAKER&rsquo;S NOTE &amp; BILLBOARD</strong></td><td>Stage info &amp; <code>PROPS</code></td><td>Assign a default starting car and driver note (v2026.12.23), embed local photos on billboards, rotate props with mouse wheel (<code>Shift</code> for big steps), and search sliders via <code>FIND A SETTING</code>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1406,12 +1417,12 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
 
     <section id="world-rally-endless" class="hr-section hr-prose">
       <h2>World Rally Leaderboards &amp; The Endless Road</h2>
-      <p><strong>World Rally (Server-Verified Competition):</strong> Since v2026.12.20, World Rally runs in <strong>two-week rounds of 12 stages</strong> (three stages per car) instead of the launch 6-stage format. Every submitted time is re-driven by the game&rsquo;s server before ranking on the <a href="https://hardpackrally.com/rankings/" target="_blank" rel="noopener noreferrer">official Hardpack Rally World Rankings</a>, backed by 48 anti-cut gates across 13 stages. Round 1 times are archived permanently while Round 2 runs through Sunday, January 3, 2027.</p>
-      <p><strong>The Endless Road &amp; Single Stage (<code>ROAD SETTINGS</code>):</strong> Built for relaxed cruising with no timer and no finish line, Endless Road generates roads dynamically and lets you save a <strong>Road Seed</strong> to revisit favorite routes. Both Endless Road and Single Stage share unified <code>ROAD SETTINGS</code>:</p>
+      <p><strong>World Rally (Server-Verified Competition):</strong> Since v2026.12.20, World Rally runs in <strong>two-week rounds of 12 stages</strong> (three stages per car). Every submitted time is re-driven by the game&rsquo;s server before ranking on the <a href="https://hardpackrally.com/rankings/" target="_blank" rel="noopener noreferrer">official Hardpack Rally World Rankings</a>, backed by 48 anti-cut gates across 13 stages. On <strong>December 23, 2026</strong>, World Rally boards were reset alongside fairer rock/spectator/canopy hitboxes, tactile roadside stones, wet-gravel <strong>mud puddles</strong> (which briefly slow the car and trim grip), and <strong>fog banks</strong> (tuned in v2026.12.24 to appear on roughly one stage in five, at most two per stage, with clearer visibility). Round 2 keeps its 12 stages through Sunday, January 3, 2027.</p>
+      <p><strong>The Endless Road &amp; Single Stage (<code>ROAD SETTINGS</code>):</strong> Built for relaxed cruising with no timer and no finish line, Endless Road generates roads dynamically down to <strong>3 m</strong> width and lets you save a <strong>Road Seed</strong> (<code>LOAD STAGE</code> sits first, with the rest inside <code>ROAD SETTINGS</code>). Both modes share unified weather and lighting controls:</p>
       <ul>
-        <li><strong>Time of Day &amp; Day Cycle:</strong> Pick <code>DAWN</code>, <code>MIDDAY</code>, <code>SUNSET</code>, or <code>NIGHT</code>, or turn on <code>DAY CYCLE</code> for a full 24-minute loop (extendable to <strong>48</strong> or <strong>96 minutes</strong> via <code>DAY LENGTH</code>).</li>
-        <li><strong>5 Weather States:</strong> Choose <code>CLEAR</code>, <code>CLOUDY</code>, <code>FOG</code>, <code>RAIN</code> (makes surfaces slippery), or <code>AFTER RAIN</code>—plus <code>SNOW</code> on winter stages.</li>
-        <li><strong>Endless Road Leaderboard Styles:</strong> Longest drives are tracked by total gates threaded across <code>Flowing</code>, <code>Classic</code>, <code>Tight</code>, and <code>Custom</code> (roads made easier; dynamically changing roads count as Flowing).</li>
+        <li><strong>Time of Day &amp; Day Cycle:</strong> Pick <code>DAWN</code>, <code>MIDDAY</code>, <code>SUNSET</code>, or <code>NIGHT</code>, or turn on <code>DAY CYCLE</code> for a full 24-minute loop (extendable to <strong>48</strong> or <strong>96 minutes</strong> via <code>DAY LENGTH</code>, with dusk moon fade-in since v2026.12.23).</li>
+        <li><strong>Weather &amp; Fog Banks:</strong> Choose <code>CLEAR</code>, <code>CLOUDY</code>, <code>FOG</code>, <code>RAIN</code> (slippery surfaces plus mud puddles on wet dirt/gravel), or <code>AFTER RAIN</code>—plus <code>SNOW</code> on winter stages.</li>
+        <li><strong>Endless Road Leaderboards &amp; Gate Achievements:</strong> <code>WORLD&rsquo;S LONGEST DRIVES</code> separates tabs for <code>FLOWING</code>, <code>CLASSIC</code>, <code>TIGHT</code>, and <code>CUSTOM</code> (with 22 gate achievements added in v2026.12.23 bringing the total to {game["steam_achievements"]} Steam achievements, and smooth performance past thousands of gates).</li>
       </ul>
       <figure class="hr-figure">
         {fig_start}
@@ -1420,7 +1431,7 @@ def build_studio(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
 
     <section id="replay-drone" class="hr-section hr-prose">
       <h2>Replay Free Camera &amp; Drone Shortcuts</h2>
-      <p>Every finished run can be scrubbed in Replay mode with number keys switching camera angles. Press <strong><code>P</code> (PAUSED FLIGHT)</strong> to pause mid-jump while continuing to fly the replay drone for photos, toggle <code>DRONE SOUND</code> to mute motor noise, adjust <code>TOP SPEED</code> up to 200 mph (with <code>THROTTLE MID</code> and <code>EXPO</code> for FPV radios), and press <code>B / Circle</code> on a controller to exit drone control back to the replay bar.</p>
+      <p>Every finished run can be scrubbed in Replay mode with number keys switching camera angles, and v2026.12.23 added <code>RESTART STAGE</code> directly on the replay menu to jump straight back to the start line. Press <strong><code>P</code> (PAUSED FLIGHT)</strong> to pause mid-jump while continuing to fly the replay drone for photos, toggle <code>DRONE SOUND</code> to mute motor noise, adjust <code>TOP SPEED</code> up to 200 mph (with <code>THROTTLE MID</code> and <code>EXPO</code> for FPV radios), and press <code>B / Circle</code> on a controller to exit drone control back to the replay bar.</p>
     </section>
 
 {render_faq_section(faq_items, "Stage Studio & Modes FAQ")}
@@ -1530,7 +1541,7 @@ def update_home_more_games(root: Path, m: dict, game: dict) -> None:
         "alt": "Custom Workshop dusk rally stage bend in Hardpack Rally with Gate 1 of 24 clock and input HUD",
         "title": "Hardpack Rally Guide Hub",
         "summary": (
-            f"All {m['car_count']} cars ({m['total_liveries']} liveries), {game['latest_patch']} Center Smoothing & Windows stutter fixes, "
+            f"All {m['car_count']} cars ({m['total_liveries']} liveries), {game['latest_patch']} DX12/stutter & steering fixes, "
             "PC/Mac/Steam Deck matrix, Phone Co-Driver QR steps, and Stage Studio."
         ),
         "cta": "Open Hardpack Rally Hub",
@@ -1621,6 +1632,9 @@ def update_sitemap(root: Path, pages_cfg: dict) -> None:
 
 
 def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) -> list[str]:
+    existing = [item for item in lst if item.startswith(prefix)]
+    if set(existing) == set(new_items) and len(existing) == len(new_items):
+        return list(lst)
     first_idx = None
     kept = []
     for item in lst:
@@ -1638,7 +1652,9 @@ def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) ->
 
 def update_integrations(root: Path, pages_cfg: dict, js_hash: str, js_full_sha: str) -> None:
     p = root / "config" / "integrations.json"
-    cfg = json.loads(p.read_text(encoding="utf-8-sig"))
+    orig_raw = p.read_text(encoding="utf-8-sig")
+    cfg = json.loads(orig_raw)
+    before_dump = json.dumps(cfg, indent=2, ensure_ascii=False)
     all_files = [pg["file"] for pg in pages_cfg["pages"]]
     content_files = [pg["file"] for pg in pages_cfg["pages"] if not pg.get("plain")]
     trust_files = [pg["file"] for pg in pages_cfg["pages"] if pg.get("plain")]
@@ -1646,10 +1662,15 @@ def update_integrations(root: Path, pages_cfg: dict, js_hash: str, js_full_sha: 
 
     for item in cfg["integrations"]:
         iid = item["id"]
-        if iid in ("script-1", "script-2"):
-            item["include"] = preserve_order_replace(item["include"], prefix, all_files)
+        if iid == "script-1":
+            if "**/*.html" not in item["include"]:
+                item["include"] = preserve_order_replace(item["include"], prefix, all_files)
+        elif iid == "script-2":
+            if "**/*.html" not in item["include"]:
+                item["include"] = preserve_order_replace(item["include"], prefix, all_files)
         elif iid == "script-3":
-            item["include"] = preserve_order_replace(item["include"], prefix, content_files)
+            if "**/*.html" not in item["include"]:
+                item["include"] = preserve_order_replace(item["include"], prefix, content_files)
             item["exclude"] = preserve_order_replace(item["exclude"], prefix, trust_files)
 
     ui_rule = {
@@ -1672,11 +1693,15 @@ def update_integrations(root: Path, pages_cfg: dict, js_hash: str, js_full_sha: 
 
     existing_ui = [i for i, it in enumerate(cfg["integrations"]) if it["id"] == "hardpack-rally-ui"]
     if existing_ui:
+        if set(cfg["integrations"][existing_ui[0]].get("include", [])) == set(all_files):
+            ui_rule["include"] = list(cfg["integrations"][existing_ui[0]]["include"])
         cfg["integrations"][existing_ui[0]] = ui_rule
     else:
         cfg["integrations"].append(ui_rule)
 
-    write_preserve_eol(p, json.dumps(cfg, indent=2, ensure_ascii=False))
+    after_dump = json.dumps(cfg, indent=2, ensure_ascii=False)
+    if after_dump != before_dump:
+        write_preserve_eol(p, after_dump)
 
 
 def verify_outputs(root: Path, pages_cfg: dict, game: dict, m: dict) -> None:
