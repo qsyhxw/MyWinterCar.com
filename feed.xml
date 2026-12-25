@@ -64,6 +64,13 @@
       <description>Complete modding guide for My Winter Car. Install BepInEx mod loader, discover 180+ mods on Nexus including CheatBox and quality-of-life improvements. Updated for EA v.260102-01.</description>
     </item>
     <item>
+      <title>My Winter Car Map with Locations - Interactive Map Guide</title>
+      <link>https://mywintercar.com/map-guide</link>
+      <guid isPermaLink="true">https://mywintercar.com/map-guide</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Use this My Winter Car map with locations to find PSK, Fleetari, the apartment, parents</description>
+    </item>
+    <item>
       <title>My Winter Car Guide - Complete Guide &amp; Tutorial Library</title>
       <link>https://mywintercar.com/guides</link>
       <guid isPermaLink="true">https://mywintercar.com/guides</guid>
@@ -244,13 +251,6 @@
       <guid isPermaLink="true">https://mywintercar.com/inspection-guide</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
       <description>Pass regular and Historical Inspection (black plates) at Lindell in My Winter Car: shop hours, VIN-accurate factory rules, 2026 patch fails, and receipt fixes.</description>
-    </item>
-    <item>
-      <title>How to Get Gas in My Winter Car: PSK Pump, Bank Card &amp; PIN</title>
-      <link>https://mywintercar.com/gas-and-bank-card-guide</link>
-      <guid isPermaLink="true">https://mywintercar.com/gas-and-bank-card-guide</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Step-by-step My Winter Car PSK fueling guide: bank card payment, permanent 4-digit PIN setup, 2-minute pump timer, and PIN recovery via savefile.txt.</description>
     </item>
   </channel>
 </rss>
