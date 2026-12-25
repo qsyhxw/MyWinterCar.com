@@ -948,7 +948,46 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
 def build_tips(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: dict[str, str]) -> str:
     bc_html, bc_ld = render_breadcrumb(page, pages_cfg)
     ss = game["speed_scaling"]
+    ms = game["map_system"]
     best = m["best_car"]
+
+    map_specs = [
+        (
+            "Map Selector & Map Codes",
+            "None (1 endless procedural track)" if not ms["selectable_maps"] else "Selectable maps",
+            "Every official portal (Poki, Coolmath Games, CrazyGames, Math Playground) runs one endless floating road with no stage picker or map codes.",
+        ),
+        (
+            "Visual Track Themes (skinPattern)",
+            f'{ms["skin_theme_count"]} themes, cycling every {ms["segments_per_skin_switch"]} segments',
+            f'Track surface textures swap automatically after every {ms["segments_per_skin_switch"]} generated modules (indices 0–{ms["skin_theme_count"] - 1}; tutorial locks to skin #{ms["tutorial_skin_index"]}). Cosmetic only—speed and grip stay identical.',
+        ),
+        (
+            "Full vs Narrow Tile Width",
+            f'{ms["full_tile_width"]:.1f} units full / {ms["narrow_tile_width"]:.1f} units narrow ({ms["tile_spacing"]:.2f} spacing)',
+            "HalfLine and HalfZigZag modules cut playable road width exactly in half, leaving zero margin for late turn-ins.",
+        ),
+        (
+            "Start Runway & Lookahead Spawning",
+            f'{ms["starting_flat_tiles"]} flat start tiles + {ms["lookahead_distance"]}-unit (~{ms["lookahead_tiles_approx"]}-tile) lookahead',
+            f'The classic client pre-builds {ms["starting_flat_tiles"]} straight tiles plus 2 segments at launch, then appends new modules continuously whenever your car closes within {ms["lookahead_distance"]} units of the track edge.',
+        ),
+        (
+            "Late-Run Pattern Pool Shift",
+            f'Diff {ms["high_diff_floor_start"]}–{ms["high_diff_floor_cap"]} raises minimum ID to #{ms["high_diff_floor_min_id"]} (locks #{ms["high_diff_floor_min_id"]}–#{m["track_pattern_count"] - 1})',
+            f'Past difficulty {ms["high_diff_floor_cap"]}, easy modules (#0 FlatLine, #1 ZigZag, #2 SmallBumpLine) drop out of the random pool while speed caps at {ss["max_factor"]:.1f}x.',
+        ),
+    ]
+
+    map_rows = []
+    for feat, val, imp in map_specs:
+        map_rows.append(
+            "<tr>"
+            f"<td><strong>{esc(feat)}</strong></td>"
+            f"<td>{esc(val)}</td>"
+            f"<td>{esc(imp)}</td>"
+            "</tr>"
+        )
 
     pattern_rows = []
     for tp in game["track_patterns"]:
@@ -984,10 +1023,32 @@ def build_tips(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
     </div>
 
     <nav class="db-toc" aria-label="On this page">
+      <a href="#map-and-track">Map System &amp; {ms["skin_theme_count"]} Themes</a>
       <a href="#speed-cap">Physics Time Scaling</a>
       <a href="#track-patterns">All {m["track_pattern_count"]} Track Patterns</a>
       <a href="#controls-setup">Desktop vs Mobile Setup</a>
     </nav>
+
+    <section id="map-and-track" class="db-prose" aria-labelledby="map-title">
+      <h2 id="map-title">Drift Boss Map System: Are There Different Maps?</h2>
+      <p><strong>No&mdash;there is no map selector, stage menu, or map code in official Drift Boss.</strong> Whether you play on Poki, Coolmath Games, CrazyGames, or Math Playground, every run takes place on a single endless procedurally generated track suspended over an open backdrop. Third-party sites labeled <em>Drift Boss Levels</em> are unofficial stage-based spin-offs rather than official MarketJS maps.</p>
+      <p>What players often mistake for changing maps is the classic client&rsquo;s built-in visual rotation: the track automatically cycles through <strong>{ms["skin_theme_count"]} cosmetic road themes</strong> every <strong>{ms["segments_per_skin_switch"]} generated segments</strong> (purely visual&mdash;it cannot be switched manually and does not change speed or tire grip) while narrowing lane geometry and shifting the random pattern pool at higher difficulty:</p>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
+      <div class="db-table-wrap">
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th>Map Parameter</th>
+              <th>Classic Client Rule</th>
+              <th>How It Affects Your Run</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(map_rows)}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <section id="speed-cap" class="db-prose" aria-labelledby="speed-title">
       <h2 id="speed-title">Physics Time Scaling &amp; Endless Track Truth</h2>
@@ -1428,6 +1489,17 @@ def verify_outputs(pages_cfg: dict, game: dict, m: dict) -> None:
         raise RuntimeError("Boosters page missing minigame UI location or #update-2026 link")
     if "/assets/drift-boss/frames/drift-zigzag-track.webp" not in hub_html:
         raise RuntimeError("Hub hero image must use on-track drift-zigzag-track.webp")
+    if "change the map" not in hub_html:
+        raise RuntimeError("Hub FAQ missing Drift Boss map/maps direct answer")
+
+    tips_html = (ROOT / "drift-boss" / "tips-and-high-score" / "index.html").read_text(encoding="utf-8")
+    ms = game["map_system"]
+    if 'id="map-and-track"' not in tips_html:
+        raise RuntimeError("Tips page missing #map-and-track section")
+    if f'{ms["skin_theme_count"]} cosmetic road themes' not in tips_html or f'{ms["segments_per_skin_switch"]} generated segments' not in tips_html:
+        raise RuntimeError("Tips page missing derived map_system skin rotation metrics")
+    if f'{ms["narrow_tile_width"]:.1f} units narrow' not in tips_html:
+        raise RuntimeError("Tips page missing derived narrow tile width spec")
 
     for pg in pages_cfg["pages"]:
         fp = ROOT / pg["file"]

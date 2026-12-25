@@ -235,6 +235,21 @@
     "score_per_sec_base": 10,
     "score_per_sec_double": 20
   },
+  "map_system": {
+    "selectable_maps": false,
+    "skin_theme_count": 5,
+    "segments_per_skin_switch": 8,
+    "tutorial_skin_index": 2,
+    "full_tile_width": 25.0,
+    "tile_spacing": 24.95,
+    "narrow_tile_width": 12.5,
+    "lookahead_distance": 250,
+    "lookahead_tiles_approx": 10,
+    "starting_flat_tiles": 8,
+    "high_diff_floor_start": 10,
+    "high_diff_floor_cap": 12,
+    "high_diff_floor_min_id": 3
+  },
   "update_2026": {
     "headline": "Coolmath Games April 2026 Update (Latest Portal Refresh: Dec 14, 2026)",
     "summary": "The major 2026 Drift Boss expansion rolls out on Coolmath Games under its April 2026 Update banner (last updated Dec 14, 2026), adding 4 daily minigames, 1-minute treasure chests (plus a 10-card ad option), and 3-to-1 Level 5 car card merges. CrazyGames updated its build on Feb 13, 2026 with the 4 bonus minigames and account cloud saves, while Poki and Math Playground v3 remain on the classic 8-car coin shop.",
@@ -318,6 +333,10 @@
     {
       "q": "Is there an official Drift Boss 2 or Drift Boss 3?",
       "a": "No. MarketJS has not released an official Drift Boss 2 or Drift Boss 3 sequel. Math Playground's Drift Boss v3 refers to the HTML5 client build number of the original game, and standalone Drift Boss 2 or 3 domains are unofficial third-party mirrors or spin-offs."
+    },
+    {
+      "q": "Are there different maps or can you change the map in Drift Boss?",
+      "a": "No. Official Drift Boss by MarketJS has no map selector, selectable biomes, or map codes on Poki, CrazyGames, Coolmath Games, or Math Playground. Every run takes place on one endless procedural track that automatically rotates through 5 cosmetic visual track themes every 8 generated segments while cycling 10 track patterns."
     }
   ]
 }
