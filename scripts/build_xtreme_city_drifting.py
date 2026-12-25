@@ -658,6 +658,9 @@ def update_sitemap(data: dict) -> None:
 
 
 def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) -> list[str]:
+    existing = [item for item in lst if item.startswith(prefix)]
+    if set(existing) == set(new_items) and len(existing) == len(new_items):
+        return list(lst)
     first_idx = None
     kept = []
     for item in lst:
@@ -676,11 +679,15 @@ def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) ->
 def update_integrations() -> None:
     p = ROOT / "config" / "integrations.json"
     cfg = json.loads(p.read_text(encoding="utf-8-sig"))
+    before_dump = json.dumps(cfg, indent=2, ensure_ascii=False)
     prefix = "xtreme-city-drifting/"
     for item in cfg["integrations"]:
         if item["id"] in ("script-1", "script-2", "script-3"):
-            item["include"] = preserve_order_replace(item["include"], prefix, [PAGE_REL])
-    write_preserve_eol(p, json.dumps(cfg, indent=2, ensure_ascii=False))
+            if "**/*.html" not in item["include"]:
+                item["include"] = preserve_order_replace(item["include"], prefix, [PAGE_REL])
+    after_dump = json.dumps(cfg, indent=2, ensure_ascii=False)
+    if after_dump != before_dump:
+        write_preserve_eol(p, after_dump)
 
 
 def verify_rendered_html(html_text: str, data: dict, m: dict) -> None:

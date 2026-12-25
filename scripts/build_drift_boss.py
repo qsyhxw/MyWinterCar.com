@@ -1276,6 +1276,9 @@ def update_sitemap(pages_cfg: dict) -> None:
 
 
 def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) -> list[str]:
+    existing = [item for item in lst if item.startswith(prefix)]
+    if set(existing) == set(new_items) and len(existing) == len(new_items):
+        return list(lst)
     first_idx = None
     kept = []
     for item in lst:
@@ -1294,6 +1297,7 @@ def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) ->
 def update_integrations(pages_cfg: dict, js_hash: str, js_full_sha: str) -> None:
     p = ROOT / "config" / "integrations.json"
     cfg = json.loads(p.read_text(encoding="utf-8-sig"))
+    before_dump = json.dumps(cfg, indent=2, ensure_ascii=False)
     all_files = [pg["file"] for pg in pages_cfg["pages"]]
     content_files = [pg["file"] for pg in pages_cfg["pages"] if not pg.get("plain")]
     trust_files = [pg["file"] for pg in pages_cfg["pages"] if pg.get("plain")]
@@ -1302,9 +1306,11 @@ def update_integrations(pages_cfg: dict, js_hash: str, js_full_sha: str) -> None
     for item in cfg["integrations"]:
         iid = item["id"]
         if iid in ("script-1", "script-2"):
-            item["include"] = preserve_order_replace(item["include"], prefix, all_files)
+            if "**/*.html" not in item["include"]:
+                item["include"] = preserve_order_replace(item["include"], prefix, all_files)
         elif iid == "script-3":
-            item["include"] = preserve_order_replace(item["include"], prefix, content_files)
+            if "**/*.html" not in item["include"]:
+                item["include"] = preserve_order_replace(item["include"], prefix, content_files)
             item["exclude"] = preserve_order_replace(item["exclude"], prefix, trust_files)
 
     ui_rule = {
@@ -1327,11 +1333,15 @@ def update_integrations(pages_cfg: dict, js_hash: str, js_full_sha: str) -> None
 
     existing_ui = [i for i, it in enumerate(cfg["integrations"]) if it["id"] == "drift-boss-ui"]
     if existing_ui:
+        if set(cfg["integrations"][existing_ui[0]].get("include", [])) == set(all_files):
+            ui_rule["include"] = list(cfg["integrations"][existing_ui[0]]["include"])
         cfg["integrations"][existing_ui[0]] = ui_rule
     else:
         cfg["integrations"].append(ui_rule)
 
-    write_preserve_eol(p, json.dumps(cfg, indent=2, ensure_ascii=False))
+    after_dump = json.dumps(cfg, indent=2, ensure_ascii=False)
+    if after_dump != before_dump:
+        write_preserve_eol(p, after_dump)
 
 
 def verify_outputs(pages_cfg: dict, game: dict, m: dict) -> None:
