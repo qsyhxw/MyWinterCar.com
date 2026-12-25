@@ -57,10 +57,10 @@
         .mod-title { font-size: 1.3rem; font-weight: 600; color: var(--accent-ice); margin-bottom: 0.75rem; }
         .mod-author { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; }
         .mod-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; margin-right: 0.5rem; margin-bottom: 0.5rem; }
-        .badge-cheat { background: var(--accent-warning); color: #1a1d23; }
-        .badge-qol { background: var(--accent-success); color: #fff; }
-        .badge-utility { background: var(--accent-blue); color: #fff; }
-        .badge-popular { background: var(--accent-warm); color: #fff; }
+        .badge-cheat { background: var(--accent-warning); color: #0f172a; }
+        .badge-qol { background: var(--accent-success); color: #0f172a; }
+        .badge-utility { background: var(--accent-ice); color: #0f172a; }
+        .badge-popular { background: var(--accent-warm); color: #0f172a; }
         .warning-box { background: rgba(251, 191, 36, 0.1); border: 1px solid var(--accent-warning); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
         .warning-title { font-weight: 600; color: var(--accent-warning); margin-bottom: 0.75rem; font-size: 1.1rem; }
         .info-box { background: rgba(74, 158, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
@@ -108,10 +108,10 @@
                 <span>My Winter Car Wiki</span>
             </a>
             <nav>
-                <a href="#mod-loaders">Mod Loaders</a>
-                <a href="#cheat-mods">Cheat Mods</a>
-                <a href="#qol-mods">Quality of Life</a>
-                <a href="#save-editors">Save Editors</a>
+                <a href="#mod-loaders">Loaders</a>
+                <a href="#mod-managers">Mod Managers</a>
+                <a href="#summer-mods-msc-compat">Summer Mods</a>
+                <a href="#qol-mods">QoL &amp; Wiring</a>
                 <a href="/guides">All Guides</a>
             </nav>
         </div>
@@ -121,16 +121,15 @@
         <div class="hero">
             <div class="hero-content">
                 <h1>🎮 Complete Modding Guide - My Winter Car</h1>
-                <p>Comprehensive guide to modding My Winter Car. Learn how to install BepInEx mod loader, discover 180+ community mods including cheat menus and quality-of-life improvements, and safely edit your save files.</p>
-                <span class="version-badge">📅 Updated: December 8, 2026 | Game Version: EA v.261008-01</span>
+                <p>Complete guide to modding My Winter Car on Patch v.261209-01. Install MSCLoader, BepInEx, or the Vortex Extension, set up Summer conversion mods, Wire Remover, and CheatBox, and safely back up or edit your save files.</p>
+                <span class="version-badge">Updated: December 26, 2026 | Game Version: EA v.261209-01</span>
             </div>
         </div>
 
         <div class="warning-box">
-            <h2 style="font-size:1.15rem;border:0;margin:0 0 .5rem;padding:0;color:var(--accent-ice);">Modding Quick Status (December 2026)</h2>
-            <p><strong>Current Status:</strong> My Winter Car launched into Early Access on December 29, 2025. Modding support is <strong>community-driven and unofficial</strong>. The game lacks official modding tools at launch.</p>
-            <p style="margin-top: 0.75rem;"><strong>Important:</strong> Mods may break with game updates. Always backup your saves before installing mods. Use at your own risk - mod-related save corruption is not supported by the developer.</p>
-            <p style="margin-top: 0.75rem;"><strong>Loader Status (December 2026):</strong> Most modern script and cheat mods on Nexus Mods now standardize on <strong>MSCLoader for My Winter Car</strong> (<code>My Winter Car\Mods\</code>), while <strong>BepInEx</strong> and <strong>MelonLoader</strong> remain used for specific legacy or translation plugins. Always back up your saves using our <a href="/save-game-guide">Save Game Guide</a> first.</p>
+            <h2 style="font-size:1.15rem;border:0;margin:0 0 .5rem;padding:0;color:var(--accent-ice);">Modding Quick Status (Patch v.261209-01)</h2>
+            <p><strong>Loader &amp; Manager Standard:</strong> Most modern script, cheat, wiring, and summer conversion mods on Nexus Mods use <strong>MSCLoader for My Winter Car</strong> (<code>My Winter Car\Mods\</code>), while <strong>BepInEx 5 (x64)</strong> and <strong>MelonLoader</strong> remain required for specific standalone plugins. For automated installs, Nexus Mods hosts the <strong>My Winter Car Vortex Extension</strong>.</p>
+            <p style="margin-top: 0.75rem;"><strong>Backup Rule:</strong> Always copy <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code> before installing or updating mods. See our <a href="/save-game-guide">Save Game Guide</a> for multi-slot backups and Steam Cloud protection.</p>
         </div>
 
         <div class="quick-nav">
@@ -154,20 +153,25 @@
                 <div><strong>Cheat Mods</strong></div>
                 <p>CheatBox, FL2S BOX - infinite money, god mode, noclip, teleportation</p>
             </a>
+            <a href="#mod-managers" class="quick-nav-item">
+                <div><strong>Mod Managers (Vortex)</strong></div>
+                <p>Compare My Winter Car Vortex Extension, MSCLoader built-in menu, and manual installs</p>
+            </a>
+            <a href="#summer-mods-msc-compat" class="quick-nav-item">
+                <div><strong>Summer Mods &amp; MSC Compat</strong></div>
+                <p>Expanded Summer Features (ESF) climate conversion and which MSC mods work in MWC</p>
+            </a>
             <a href="#qol-mods" class="quick-nav-item">
-                <div class="icon">✨</div>
-                <div><strong>Quality of Life</strong></div>
-                <p>Save anywhere, bolt size display, backpack system, headlamp improvements</p>
+                <div><strong>Quality of Life &amp; Wiring</strong></div>
+                <p>Save anywhere, Wire Remover, bolt size display, backpack system, headlamp</p>
             </a>
             <a href="#save-editors" class="quick-nav-item">
-                <div class="icon">💾</div>
                 <div><strong>Save Editors</strong></div>
-                <p>MSC Editor partial compatibility, MWC Editor development status</p>
+                <p>MWCEditor full MWC support vs legacy MSC Editor limitations</p>
             </a>
             <a href="#nexus-guide" class="quick-nav-item">
-                <div class="icon">📦</div>
-                <div><strong>Nexus Mods</strong></div>
-                <p>Browse 180+ mods, download safely, create free account</p>
+                <div><strong>Download Mods Safely</strong></div>
+                <p>Browse Nexus Mods safely, verify patch v.261209-01 compatibility, avoid fake downloads</p>
             </a>
         </div>
 
@@ -631,6 +635,16 @@
                 <p><strong>Why useful:</strong> Working on the Rivett in the garage at night is nearly impossible without this. Essential for nighttime builds.</p>
             </div>
 
+            <div class="mod-card qol">
+                <div class="mod-title">Wire Remover (Wiring Utility Mod)</div>
+                <div class="mod-author">By UwUman228 | Nexus Mods (Requires MSCLoader)</div>
+                <span class="mod-badge badge-qol">Quality of Life</span>
+                <span class="mod-badge badge-utility">Wiring</span>
+
+                <p><strong>Description:</strong> Lets you remove unnecessary or misplaced extra wires (such as rally lights or aftermarket gauge leads) cleanly from your Corris Rivett instead of living with leftover looms.</p>
+                <p style="margin-top: 0.75rem;">Need the full 21-wire step-by-step installation order or a pre-wired save alternative? Read our <a href="/wiring-guide#wiring-mods">Wiring Mess &amp; Wiring Mods Guide</a>.</p>
+            </div>
+
             <h3>Other Notable QoL Mods</h3>
             <ul>
                 <li><strong>MWC Advanced Steering:</strong> Mouse steering for vehicles - smoother control on ice</li>
@@ -720,26 +734,20 @@
             </div>
 
             <div class="mod-card">
-                <div class="mod-title">MWC Editor (In Development)</div>
-                <div class="mod-author">By Marcinosky | GitHub</div>
-                <span class="mod-badge badge-utility">Save Editor</span>
+                <div class="mod-title">MWCEditor (Dedicated My Winter Car Save Editor)</div>
+                <div class="mod-author">Community-maintained | Nexus Mods &amp; GitHub</div>
+                <span class="mod-badge badge-utility">Recommended Editor</span>
 
-                <p><strong>Status:</strong> Community member Marcinosky is updating MSC Editor specifically for My Winter Car compatibility.</p>
+                <p><strong>Status:</strong> Updated specifically for My Winter Car's multi-file save structure (<code>savefile.txt</code>, <code>carparts.txt</code>, and <code>items2.txt</code>).</p>
 
-                <h4>Current State (as of January 2026):</h4>
+                <h4>Key Capabilities:</h4>
                 <ul>
-                    <li>⚠️ <strong>Alpha/Beta quality</strong> - not all features functional</li>
-                    <li>✅ Most basic functions restored</li>
-                    <li>⚠️ Some texts outdated, warnings may be missing</li>
-                    <li>❌ Wiring system not handled yet</li>
-                    <li>❌ Item spawning not tested, tables not updated</li>
+                    <li>Edit player cash, stats, and bank card PIN cleanly</li>
+                    <li>Inspect Corris Rivett part states, bolt tightness, and missing wiring flags</li>
+                    <li>Verify VIN and inspection readiness before visiting Lindell</li>
                 </ul>
 
-                <div class="warning-box">
-                    <div class="warning-title">⚠️ Use at Your Own Risk</div>
-                    <p>MWC Editor is a work-in-progress. <strong>Save corruption is possible.</strong> Developer notes: "The application is stable but not all functionalities are updated to fit the new data."</p>
-                    <p style="margin-top: 0.75rem;"><strong>Recommendation:</strong> Use MSC Editor for now unless you need MWC-specific features and accept the risk.</p>
-                </div>
+                <p style="margin-top: 0.75rem;">For full step-by-step editing safety and variable tables, read our <a href="/save-editor-guide">Save Editor Guide</a> and <a href="/save-game-guide">Save Game Guide</a>.</p>
             </div>
 
             <h3>When to Use Save Editors</h3>
@@ -781,10 +789,98 @@
             </table></div>
         </section>
 
-        <section id="nexus-guide" class="content-section">
-            <h2>📦 Finding Mods on Nexus Mods</h2>
+        <section id="mod-managers" class="content-section">
+            <h2>My Winter Car Mod Managers: Vortex Extension vs MSCLoader vs Manual</h2>
+            <p>You do not need a heavy third-party manager to install a few mods, because <strong>MSCLoader</strong> already provides an in-game mod toggle menu. If you run 10+ mods or want one-click Nexus downloads, install the <strong>My Winter Car Vortex Extension</strong> on top of Nexus Mods' official Vortex manager.</p>
 
-            <p><strong>Nexus Mods</strong> is the primary community hub for My Winter Car mods. As of January 2026, approximately <strong>180-182 mods</strong> are available (count increases daily).</p>
+            <div class="table-scroll"><table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Management Method</th>
+                        <th>Best For</th>
+                        <th>Loader Requirement</th>
+                        <th>Pros &amp; Trade-offs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Manual + MSCLoader Menu</strong></td>
+                        <td>1–10 mods (recommended default)</td>
+                        <td>MSCLoader (MWC)</td>
+                        <td>Cleanest folder control; toggle mods in-game; zero staging overhead.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vortex + MWC Extension</strong></td>
+                        <td>10+ mods &amp; quick profile switching</td>
+                        <td>Install MSCLoader / BepInEx first</td>
+                        <td>Supports Nexus 1-click downloads and update tracking; requires the community <em>My Winter Car Vortex Extension</em>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manual BepInEx / MelonLoader</strong></td>
+                        <td>Standalone Unity plugins &amp; language packs</td>
+                        <td>BepInEx 5 x64 or MelonLoader (pick one)</td>
+                        <td>Direct control over <code>BepInEx\plugins\</code>; never mix both loaders in one folder.</td>
+                    </tr>
+                </tbody>
+            </table></div>
+
+            <h3>How to Set Up Vortex Mod Manager for My Winter Car</h3>
+            <div class="steps">
+                <ol>
+                    <li>Install <strong>MSCLoader for My Winter Car</strong> first so the game can load deployed <code>.dll</code> plugins.</li>
+                    <li>Install official <strong>Vortex Mod Manager</strong> from Nexus Mods and sign into your free Nexus account.</li>
+                    <li>Search Nexus Mods for the <strong>My Winter Car Vortex Extension</strong>, install it in Vortex under <strong>Extensions</strong>, and restart Vortex.</li>
+                    <li>Go to <strong>Games</strong>, activate <strong>My Winter Car</strong>, and verify the path points to your Steam <code>My Winter Car</code> folder.</li>
+                    <li>Download MWC mods using the <strong>Mod Manager Download</strong> button on Nexus, then click <strong>Deploy Mods</strong> and verify they appear inside MSCLoader's main menu list.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="summer-mods-msc-compat" class="content-section">
+            <h2>Summer Mods for My Winter Car &amp; My Summer Car Mod Compatibility</h2>
+            <p>Players searching for "My Winter Car summer mod" are usually after one of two things: turning the snowy Peräjärvi map into summer weather, or running older <em>My Summer Car</em> mods inside MWC.</p>
+
+            <h3>1. Turning My Winter Car into Summer (Climate Conversion Mods)</h3>
+            <ul>
+                <li><strong>Expanded Summer Features (ESF):</strong> The most comprehensive summer conversion mod on Nexus Mods for My Winter Car. It removes heavy winter ice mechanics, thaws the frozen lake, restores summer ambient audio (such as birds), and rebalances temperature/sweat behavior for warm-weather driving.</li>
+                <li><strong>Lighter Summer / Dry Road Tweaks:</strong> Smaller Nexus Mods packs clear snow and black ice from roads so you can test Corris Rivett builds without constant winter spinouts.</li>
+                <li><strong>Backup First:</strong> Always test climate conversion mods on a separate backup slot via our <a href="/save-game-guide#multiple-slots">Multi-Slot Save Guide</a> so you can return to vanilla winter survival cleanly.</li>
+            </ul>
+
+            <h3>2. Do My Summer Car (MSC) Mods Work in My Winter Car?</h3>
+            <p>Most vehicle and deep script mods from <em>My Summer Car</em> <strong>do not work</strong> in <em>My Winter Car</em> because internal scene hierarchies, car names, and survival scripts changed in the standalone sequel. Only narrow categories sometimes cross over:</p>
+            <div class="table-scroll"><table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>MSC Mod Category</th>
+                        <th>Works in MWC?</th>
+                        <th>Practical Guidance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Vehicle &amp; Satsuma / Hayosiko Mods</strong></td>
+                        <td>No</td>
+                        <td>Do not install; internal vehicle objects do not match Corris Rivett or Sorbett.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gameplay &amp; Job Overhaul Scripts</strong></td>
+                        <td>Rarely / Crash Risk</td>
+                        <td>Use native MWC builds tagged for My Winter Car on Nexus Mods instead.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Simple Texture Replacers &amp; Lightweight Utilities</strong></td>
+                        <td>Sometimes (with version check off)</td>
+                        <td>Some asset replacers or simple utilities can load in MSCLoader when strict game-check enforcement is toggled off—back up your save first.</td>
+                    </tr>
+                </tbody>
+            </table></div>
+        </section>
+
+        <section id="nexus-guide" class="content-section">
+            <h2>Downloading My Winter Car Mods Safely on Nexus Mods</h2>
+
+            <p><strong>Nexus Mods</strong> is the primary hub for verified My Winter Car mods, loaders, extensions, and community savegames. Stick to Nexus Mods and official mod GitHub Releases rather than third-party "mod pack" EXE installers.</p>
 
             <h3>Getting Started with Nexus</h3>
             <div class="steps">
@@ -810,14 +906,8 @@
             </ul>
 
             <div class="info-box">
-                <div class="info-title">💡 Using Vortex Mod Manager (Optional)</div>
-                <p>Nexus offers <strong>Vortex</strong>, a mod manager that automates installation. However, for My Winter Car:</p>
-                <ul>
-                    <li>⚠️ Manual installation is often simpler (just copy DLL to plugins folder)</li>
-                    <li>✅ Vortex useful if managing 10+ mods</li>
-                    <li>⚠️ MWC modding is new - Vortex integration may not be fully mature</li>
-                </ul>
-                <p style="margin-top: 0.75rem;"><strong>Recommendation:</strong> Start with manual installation. Learn Vortex later if needed.</p>
+                <div class="info-title">Tip: Check the Requirements &amp; Updated Date</div>
+                <p>After major updates like <strong>v.261209-01</strong>, filter Nexus Mods by <strong>Last Updated</strong> and check the <strong>Posts</strong> tab to verify a plugin works on the current patch before dropping it into your <code>Mods</code> folder.</p>
             </div>
 
             <h3>Evaluating Mod Quality</h3>
@@ -911,14 +1001,12 @@
             <div class="success-box">
                 <div class="success-title">✅ Golden Rules of Modding</div>
                 <ol>
-                    <li><strong>ALWAYS backup saves before modding</strong> - Cannot be overstated</li>
-                    <li><strong>Read mod descriptions completely</strong> - Many issues come from skipping instructions</li>
-                    <li><strong>Use one mod loader only</strong> - BepInEx recommended for MWC</li>
-                    <li><strong>Install mods one at a time</strong> - Makes troubleshooting easier</li>
-                    <li><strong>Check compatibility before updating game</strong> - Updates break mods</li>
-                    <li><strong>Keep mods updated</strong> - Check Nexus after each game patch</li>
-                    <li><strong>Don't use MSC mods in MWC</strong> - Different games, different code</li>
-                    <li><strong>Scan downloads for viruses</strong> - Nexus is safe, but always verify</li>
+                    <li><strong>ALWAYS backup saves before modding</strong> - Copy <code>AppData\LocalLow\Amistech\My Winter Car</code> first</li>
+                    <li><strong>Read mod descriptions completely</strong> - Verify whether the mod requires MSCLoader, BepInEx 5 x64, or MelonLoader</li>
+                    <li><strong>Do not mix BepInEx and MelonLoader</strong> - Stick to MSCLoader for mainstream script mods</li>
+                    <li><strong>Install mods one at a time</strong> - Makes troubleshooting conflicts fast</li>
+                    <li><strong>Check compatibility after major patches</strong> - Major builds such as <code>v.261209-01</code> can break outdated DLLs</li>
+                    <li><strong>Avoid incompatible MSC vehicle scripts</strong> - Prefer mods built specifically for My Winter Car</li>
                 </ol>
             </div>
 
@@ -950,77 +1038,37 @@
             <h2>🔗 Related Guides</h2>
             <p class="section-description">Master every aspect of My Winter Car with our comprehensive guide collection</p>
             <div class="quick-nav">
-                <a href="/beginner-guide" class="quick-nav-item">
-                    <div class="icon">🎓</div>
-                    <div><strong>Beginner's Guide</strong></div>
-                    <p>Start your Finnish winter adventure right. Learn essential first 30 minutes, basic controls, and survival mechanics before diving into mods.</p>
+                <a href="/wiring-guide" class="quick-nav-item">
+                    <div><strong>Wiring Mess &amp; Wiring Mods</strong></div>
+                    <p>Full 21-wire Corris Rivett checklist, 6mm/8mm bolt order, and Wire Remover mod guide.</p>
                 </a>
-                <a href="/troubleshooting-guide" class="quick-nav-item">
-                    <div class="icon">🛠️</div>
-                    <div><strong>Troubleshooting Guide</strong></div>
-                    <p>Fix common game issues including Problem Bar confusion, car won't start, and save file corruption. Essential before assuming mods are needed.</p>
+                <a href="/save-game-guide" class="quick-nav-item">
+                    <div><strong>Save Game &amp; Backup Guide</strong></div>
+                    <p>Install Nexus Mods savegames, manage multiple save slots, and prevent Steam Cloud overwrites.</p>
                 </a>
-                <a href="/survival-guide" class="quick-nav-item">
-                    <div class="icon">❄️</div>
-                    <div><strong>Winter Survival Guide</strong></div>
-                    <p>Master the six survival indicators and death scenarios. Understanding vanilla mechanics helps you decide which mods to use.</p>
+                <a href="/multiplayer" class="quick-nav-item">
+                    <div><strong>Multiplayer Mods Comparison</strong></div>
+                    <p>Compare My Seasons Car (MWCoop), MWCMP, WinterSync, MWCO, and KuskiMP co-op mods.</p>
                 </a>
                 <a href="/corris-rivett-guide" class="quick-nav-item">
-                    <div class="icon">🔧</div>
                     <div><strong>Corris Rivett Build Guide</strong></div>
-                    <p>200+ parts assembly walkthrough. ShowBoltSize and Headlamp mods are essential companions to this guide for efficient building.</p>
+                    <p>200+ parts assembly walkthrough—pair with ShowBoltSize and Headlamp mods for faster builds.</p>
                 </a>
-                <a href="/money-guide" class="quick-nav-item">
-                    <div class="icon">💰</div>
-                    <div><strong>Money Making Guide</strong></div>
-                    <p>Earn legitimate income through delivery jobs and office work. Consider this before using money cheat mods - earning mk is part of the experience.</p>
+                <a href="/save-editor-guide" class="quick-nav-item">
+                    <div><strong>Save Editor Guide (MWCEditor)</strong></div>
+                    <p>Edit cash, recover your bank PIN, and inspect Rivett parts or wiring flags safely.</p>
                 </a>
-                <a href="/parts-acquisition-guide" class="quick-nav-item">
-                    <div class="icon">📦</div>
-                    <div><strong>Parts Acquisition Guide</strong></div>
-                    <p>Source Rivett parts from Fleetari and AMIS. My Winter Backpack mod makes parts hauling significantly less tedious.</p>
+                <a href="/troubleshooting-guide" class="quick-nav-item">
+                    <div><strong>Troubleshooting Guide</strong></div>
+                    <p>Fix crashes, no-start issues, and vanilla bugs before adding extra mod workarounds.</p>
                 </a>
-            </div>
-        </section>
-
-        <section class="content-section">
-            <h2>⚠️ Version & Disclaimer Information</h2>
-
-            <div class="warning-box">
-                <div class="warning-title">📅 Content Version Notice</div>
-                <p><strong>This guide is based on:</strong> My Winter Car Early Access v.260102-01 (January 2, 2026)</p>
-                <p><strong>Last Updated:</strong> January 6, 2026</p>
-                <p><strong>Mod Ecosystem Status:</strong> Rapidly evolving - new mods released weekly</p>
-
-                <p style="margin-top: 1rem;"><strong>Expected Changes:</strong></p>
-                <ul>
-                    <li>MSCLoader 1.4 with MWC support may release (currently in development, unconfirmed timeline)</li>
-                    <li>MWC Editor will receive updates to improve Rivett part editing</li>
-                    <li>Official mod tools potentially in Q2 2026 (unconfirmed)</li>
-                    <li>BepInEx may update to version 6 (currently version 5 is standard)</li>
-                </ul>
-            </div>
-
-            <div class="danger-box">
-                <div class="danger-title">⚠️ Disclaimer</div>
-                <p><strong>This is an unofficial, community-created guide.</strong> Information is provided as-is with no guarantees.</p>
-                <ul>
-                    <li>Modding is done at your own risk</li>
-                    <li>Save file corruption, game instability, or other issues may occur</li>
-                    <li>The developer (Amistech Games) does not officially support mods</li>
-                    <li>Always backup your saves and verify game files if issues occur</li>
-                    <li>Mod compatibility is subject to change with game updates</li>
-                </ul>
-                <p style="margin-top: 1rem;"><strong>For official support:</strong> Visit My Winter Car Steam Discussions</p>
             </div>
         </section>
     </div>
 
     <footer>
-        <p><strong>My Winter Car Wiki</strong> - Unofficial Community Modding Guide</p>
-        <p>Game developed by: Amistech Games | Early Access Launch: December 29, 2025</p>
-        <p>Guide information verified against community sources and Nexus Mods | Updated: January 6, 2026</p>
-        <p style="margin-top: 1rem; font-size: 0.9rem;">Not affiliated with Amistech Games or Nexus Mods | Community-driven resource</p>
+        <p><strong>My Winter Car Wiki</strong> · Updated December 26, 2026 · Patch v.261209-01</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Unofficial community guide · Not affiliated with Amistech Games or Nexus Mods</p>
     <p style="text-align:center;padding:1rem"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a></p></footer>
 
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"6c5a4e0d8af84d5ebd5c5fecdc639544","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
