@@ -110,6 +110,7 @@
             <nav>
                 <a href="#mod-loaders">Loaders</a>
                 <a href="#mod-managers">Mod Managers</a>
+                <a href="#map-navigation-mods">Map &amp; Expansion</a>
                 <a href="#summer-mods-msc-compat">Summer Mods</a>
                 <a href="#qol-mods">QoL &amp; Wiring</a>
                 <a href="/guides">All Guides</a>
@@ -160,6 +161,10 @@
             <a href="#summer-mods-msc-compat" class="quick-nav-item">
                 <div><strong>Summer Mods &amp; MSC Compat</strong></div>
                 <p>Expanded Summer Features (ESF) climate conversion and which MSC mods work in MWC</p>
+            </a>
+            <a href="#map-navigation-mods" class="quick-nav-item">
+                <div><strong>Map, GPS &amp; Expansion Mods</strong></div>
+                <p>Peräjärvi Map Navigation, JT Minimap, MapMWC, and VillageExpansion (Lumikylä)</p>
             </a>
             <a href="#qol-mods" class="quick-nav-item">
                 <div><strong>Quality of Life &amp; Wiring</strong></div>
@@ -877,6 +882,63 @@
             </table></div>
         </section>
 
+        <section id="map-navigation-mods" class="content-section">
+            <h2>Map, Minimap, GPS &amp; Map Expansion Mods</h2>
+            <p>Vanilla My Winter Car has no map hotkey or dashboard GPS, and its base area stays within the 4.2 × 3.3 km Alivieska layout. If you want a live HUD minimap, turn-by-turn navigation, English UI translations, or new drivable territory beyond the vanilla border, choose from these verified Nexus Mods projects:</p>
+
+            <div class="table-scroll"><table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Mod Name</th>
+                        <th>Category</th>
+                        <th>Loader Requirement</th>
+                        <th>Core Features &amp; Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Peräjärvi Map Navigation / GTA-Style Minimap &amp; GPS</strong></td>
+                        <td>GPS &amp; HUD Minimap</td>
+                        <td>MSCLoader (MWC)</td>
+                        <td>GTA V rectangular or GTA SA circular radar, turn-by-turn road routing, distance/ETA, live job/taxi/police markers, searchable location cards.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>JT Minimap</strong></td>
+                        <td>Lightweight Minimap</td>
+                        <td>MSCLoader / BepInEx</td>
+                        <td>Satellite full-screen world map + customizable corner radar (common defaults: <code>\</code> full map, <code>[</code> / <code>]</code> zoom, custom waypoints).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MapMWC (Reworked)</strong></td>
+                        <td>Toggleable Map</td>
+                        <td>Check Nexus page</td>
+                        <td>Simple openable world map marking core Peräjärvi landmarks with configurable toggle keys in its <code>.cfg</code> file.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VillageExpansion</strong> (by ElitaMSWC)</td>
+                        <td>Map Expansion</td>
+                        <td>MSCLoader (MWC)</td>
+                        <td>Adds a 5–20 km winter highway off the vanilla edge leading to <strong>Lumikylä Village</strong> (shop, gas station, water wells, saveable apartment, sawmills, junkyard, lookout tower).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MWC Localization Core</strong></td>
+                        <td>English UI Translation</td>
+                        <td>BepInEx / MSCLoader</td>
+                        <td>Auto-translates in-game Finnish menus, ATMs, fuel pump terminals, magazines, and Teletext pages into English when paired with an English pack.</td>
+                    </tr>
+                </tbody>
+            </table></div>
+
+            <div class="warning-box">
+                <div class="warning-title">Two-Folder Rule for VillageExpansion &amp; Minimap Conflicts</div>
+                <ul>
+                    <li><strong>VillageExpansion requires both paths:</strong> Copy <code>VillageExpansion.dll</code> into <code>My Winter Car\Mods\</code> <strong>and</strong> copy <code>Assets\VillageExpansion</code> into <code>My Winter Car\Mods\Assets\VillageExpansion\</code>, or roads and village buildings will not spawn.</li>
+                    <li><strong>Use one HUD minimap at a time:</strong> Running JT Minimap and GTA-style Minimap together causes overlapping radars and keybind clashes.</li>
+                    <li><strong>Need the vanilla English map or taxi house numbers?</strong> Open our <a href="/map-guide#english-labeled-map">English Labeled Map &amp; Taxi Addresses Guide</a>.</li>
+                </ul>
+            </div>
+        </section>
+
         <section id="nexus-guide" class="content-section">
             <h2>Downloading My Winter Car Mods Safely on Nexus Mods</h2>
 
@@ -1041,6 +1103,14 @@
                 <a href="/wiring-guide" class="quick-nav-item">
                     <div><strong>Wiring Mess &amp; Wiring Mods</strong></div>
                     <p>Full 21-wire Corris Rivett checklist, 6mm/8mm bolt order, and Wire Remover mod guide.</p>
+                </a>
+                <a href="/map-guide" class="quick-nav-item">
+                    <div><strong>Map with Locations &amp; Map Mods</strong></div>
+                    <p>English-labeled Alivieska map, 20 taxi visor house numbers, GPS mods, and VillageExpansion.</p>
+                </a>
+                <a href="/taxi-job-guide" class="quick-nav-item">
+                    <div><strong>Taxi Job &amp; Visor Map Guide</strong></div>
+                    <p>Unlock the Machtwagen, set 21 MK / 32 MK meter tariffs, and find unmarked taxi drop-offs.</p>
                 </a>
                 <a href="/save-game-guide" class="quick-nav-item">
                     <div><strong>Save Game &amp; Backup Guide</strong></div>
