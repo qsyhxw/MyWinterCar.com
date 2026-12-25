@@ -107,10 +107,7 @@
         .hero h1 {
             font-size: 3rem;
             margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--accent-ice), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--accent-ice);
         }
 
         .hero-subtitle {
@@ -288,23 +285,23 @@
         }
 
         .badge-essential {
-            background: rgba(239, 68, 68, 0.2);
-            color: var(--accent-danger);
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
         }
 
         .badge-critical {
             background: rgba(251, 191, 36, 0.2);
-            color: var(--accent-warning);
+            color: #fde68a;
         }
 
         .badge-intermediate {
-            background: rgba(74, 158, 255, 0.2);
-            color: var(--accent-blue);
+            background: rgba(74, 158, 255, 0.22);
+            color: #93c5fd;
         }
 
         .badge-advanced {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--accent-success);
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
         }
 
         /* Category Sections */
@@ -406,8 +403,61 @@
 
         /* Responsive */
         @media (max-width: 768px) {
+            .hero {
+                padding: 1.15rem 1rem 1rem;
+            }
+
             .hero h1 {
-                font-size: 2rem;
+                font-size: 1.55rem;
+                margin-bottom: 0.45rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.92rem;
+                margin-bottom: 0.75rem;
+                line-height: 1.45;
+            }
+
+            .stats-overview {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.55rem;
+                margin: 0.75rem 0 0;
+            }
+
+            .stat-box {
+                padding: 0.55rem 0.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.25rem;
+                margin-bottom: 0.15rem;
+            }
+
+            .stat-label {
+                font-size: 0.78rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .filter-section {
+                padding: 0.85rem 1rem;
+                margin: 0.85rem 0 1rem;
+            }
+
+            .filter-section h3 {
+                font-size: 0.96rem;
+                margin-bottom: 0.55rem;
+            }
+
+            .filter-tags {
+                gap: 0.45rem;
+            }
+
+            .filter-tag {
+                padding: 0.35rem 0.65rem;
+                font-size: 0.82rem;
             }
 
             nav {
@@ -416,10 +466,6 @@
 
             .guides-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .filter-tags {
-                flex-direction: column;
             }
         }
     </style>
@@ -730,9 +776,23 @@
 
                 <a href="/save-game-guide" class="guide-card">
                     <span class="guide-icon">💾</span>
-                    <h3>Save Game &amp; Folder Location Guide</h3>
-                    <p class="guide-description">Toilet save mechanics (+1 hour time skip), exact AppData folder path, installing downloaded Nexus Mods saves, and Steam Cloud recovery.</p>
-                    <div class="guide-meta"><span>⏱️ 7 min read</span><span class="difficulty-badge badge-essential">⭐ Essential</span></div>
+                    <h3>Save Game &amp; Savegame Install Guide</h3>
+                    <p class="guide-description">Toilet save mechanics (+1 hour time skip), 8-file save structure, Nexus Mods savegame presets, multi-slot backups, and Steam Cloud recovery.</p>
+                    <div class="guide-meta"><span>⏱️ 8 min read</span><span class="difficulty-badge badge-essential">⭐ Essential</span></div>
+                </a>
+
+                <a href="/wiring-guide" class="guide-card">
+                    <span class="guide-icon">⚡</span>
+                    <h3>Wiring Mess &amp; Electrical Guide</h3>
+                    <p class="guide-description">Step-by-step 21-wire Corris Rivett wiring mess checklist, 6mm/8mm ground &amp; battery bolt order, firing order, and Wire Remover mod guide.</p>
+                    <div class="guide-meta"><span>⏱️ 10 min read</span><span class="difficulty-badge badge-critical">⚠️ Critical</span></div>
+                </a>
+
+                <a href="/mods-guide" class="guide-card">
+                    <span class="guide-icon">🧩</span>
+                    <h3>Mods, Mod Manager &amp; Summer Mods Guide</h3>
+                    <p class="guide-description">MSCLoader, BepInEx, My Winter Car Vortex Extension, Expanded Summer Features (ESF), MSC mod compatibility, Wire Remover, and CheatBox.</p>
+                    <div class="guide-meta"><span>⏱️ 10 min read</span><span class="difficulty-badge badge-essential">⭐ Essential</span></div>
                 </a>
 
                 <a href="/mobile-android-guide" class="guide-card">
@@ -778,6 +838,26 @@
                 </a>
             </div>
         </section>
+
+        <!-- Printable / Offline PDF Guide & Workshop Manuals -->
+        <section id="printable-pdf-manual" class="content-section">
+            <h2>Printable Guides &amp; Offline PDF Workshop Manuals</h2>
+            <p>My Winter Car does not ship with an official developer PDF manual, but you can keep an offline checklist on a second monitor or phone in two ways:</p>
+            <div class="info-box">
+                <div class="info-title">Option 1: Save Any Live Guide Here as a Clean PDF (Always Up to Date for v.261209-01)</div>
+                <p>Open any checklist page below and press <strong>Ctrl + P</strong> (Windows) or <strong>Cmd + P</strong> (macOS), then pick <strong>Save as PDF</strong> so you always carry the latest patch values offline:</p>
+                <ul style="margin-top: 0.6rem; margin-left: 1.5rem; color: var(--text-secondary);">
+                    <li><a href="/corris-rivett-guide">Corris Rivett Buy, Build &amp; Cold-Start Guide</a> — full build order, VIN checks, and first start</li>
+                    <li><a href="/wiring-guide">Wiring Mess 21-Connection Checklist</a> — engine bay, lights, dashboard wires, and 6mm/8mm bolt order</li>
+                    <li><a href="/parts-list">Complete Corris Rivett Parts List</a> — parts inventory and fastener reference</li>
+                    <li><a href="/save-game-guide">Save Game &amp; Folder Location Reference</a> — 8 core save files and Steam Cloud fix steps</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <div class="info-title">Option 2: Community-Made Workshop Manual PDFs (Steam &amp; Nexus Mods)</div>
+                <p>If you want a 1970s factory-style service book, players maintain two popular fan-made manuals: the <strong>CORRIS RIVETT — Repair Manual and Parts Catalog</strong> on the <a href="https://steamcommunity.com/app/4164420/guides/" target="_blank" rel="noopener noreferrer">My Winter Car Steam Guides hub</a> (by HACPAHO67) and downloadable printable checklists / <em>Corris Rivett Workshop Manual</em> packs on <a href="https://www.nexusmods.com/mywintercar" target="_blank" rel="noopener noreferrer">Nexus Mods</a>. Always verify bolt or ice-race rules against our <a href="/patch-notes">Patch Notes</a> after new updates.</p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -819,7 +899,7 @@
         </div>
         <div class="container">
             <div class="footer-bottom">
-                <p><strong>mywintercar.com v.260105-01</strong> - Fan-made community guide hub and tutorial library</p>
+                <p><strong>mywintercar.com · Patch v.261209-01</strong> - Fan-made community guide hub and tutorial library</p>
                 <p style="margin-top: 0.5rem;">Not affiliated with Amistech Games. My Winter Car™ is a trademark of Amistech Games.</p>
                 <p style="margin-top: 1rem; font-size: 0.85rem;">© 2025-2026 mywintercar.com • All game content © Amistech Games</p>
             </div>
