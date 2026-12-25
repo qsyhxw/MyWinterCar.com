@@ -6,7 +6,7 @@
   "site_name": "Drift Boss Guide Hub",
   "parent_site_name": "mywintercar.com",
   "contact_email": "contact@megabonk.org",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "version_label": "Classic v3 & Dec 2026 Portal Builds",
   "developer": "MarketJS",
   "pages": [
@@ -25,7 +25,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "og_image": "/assets/drift-boss/frames/drift-zigzag-track.webp"
     },
     {
@@ -48,7 +48,7 @@
       "card_icon": "/assets/drift-boss/cars/car-7-fire-truck.webp",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "og_image": "/assets/drift-boss/frames/garage-firetruck-hero.webp",
       "related": ["boosters", "tips", "records", "hub"]
     },
@@ -72,7 +72,7 @@
       "card_icon": "/assets/drift-boss/icons/booster-car-insurance.webp",
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23",
+      "updated": "2026-12-26",
       "og_image": "/assets/drift-boss/frames/boosters-select-ui.webp",
       "related": ["cars", "tips", "records", "hub"]
     },
@@ -161,9 +161,9 @@
   ],
   "hub_extra_cards": [
     {
-      "title": "Platform Versions Compared",
-      "blurb": "Poki vs CrazyGames vs Coolmath Games vs Math Playground: cards, minigames, and cloud saves.",
-      "url": "/drift-boss/#platforms",
+      "title": "2026 Update & Platform Builds",
+      "blurb": "April 2026 Update (chests, Level 5 cards, 4 minigames) plus Poki vs CrazyGames vs Coolmath vs Math Playground.",
+      "url": "/drift-boss/#update-2026",
       "icon": "/assets/drift-boss/icons/icon-double-score.webp"
     },
     {

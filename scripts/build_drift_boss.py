@@ -412,6 +412,26 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
             }
         )
 
+    upd26 = game["update_2026"]
+    upd_cards_html = []
+    for feat in upd26["features"]:
+        upd_cards_html.append(
+            '<div class="db-card">'
+            f'<h3>{esc(feat["title"])}</h3>'
+            f'<p>{esc(feat["detail"])}</p>'
+            f'<p><a href="{esc(feat["link_url"])}">{esc(feat["link_label"])} &rarr;</a></p>'
+            "</div>"
+        )
+    timeline_rows = []
+    for row in upd26["timeline"]:
+        timeline_rows.append(
+            "<tr>"
+            f'<td><strong>{esc(row["period"])}</strong></td>'
+            f'<td>{esc(row["portal"])}</td>'
+            f'<td>{esc(row["milestone"])}</td>'
+            "</tr>"
+        )
+
     updates_html = []
     for p in [x for x in pages_cfg["pages"] if x.get("card")]:
         updates_html.append(
@@ -477,6 +497,32 @@ def build_hub(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: di
       </div>
       <div class="db-entries-compact">
         {"".join(compact_cards)}
+      </div>
+    </section>
+
+    <section id="update-2026" class="db-section" aria-labelledby="update-2026-title">
+      <h2 id="update-2026-title">Drift Boss 2026 Update &amp; Release Timeline</h2>
+      <div class="db-answer">
+        <p class="db-answer-label">{esc(upd26["headline"])}</p>
+        <p>{esc(upd26["summary"])}</p>
+      </div>
+      <div class="db-card-grid">
+        {"".join(upd_cards_html)}
+      </div>
+      <p class="db-scroll-hint">Scroll table horizontally to compare all columns.</p>
+      <div class="db-table-wrap">
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Portal / Build</th>
+              <th>Verified Release or Update Milestone</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(timeline_rows)}
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -658,7 +704,7 @@ def build_cars(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes: d
 
     <section id="card-calculator" class="db-prose" aria-labelledby="card-calc-title">
       <h2 id="card-calc-title">How to Get Cards &amp; Level 5 Special Cars (Coolmath Games)</h2>
-      <p>On the expanded edition hosted by <strong>Coolmath Games</strong> (updated Dec 14, 2026), additional specialty cars unlock through treasure chests and card merges. Open a free chest every {cs["chest_cooldown_minutes"]} minute for a Level 1 card, or watch an ad on Coolmath for {cs["ad_bonus_cards"]} cards at once. Merging {cs["copies_per_merge"]} identical cards of the same car and level upgrades them one tier, so reaching Level {cs["unlock_level"]} requires exactly <strong>{cs["copies_per_merge"]}<sup>{cs["unlock_level"] - 1}</sup> = {m["cards_for_lv5"]} Level 1 cards</strong> of that vehicle.</p>
+      <p>Added in the <strong>Coolmath Games April 2026 Update</strong> (listing last updated Dec 14, 2026), additional specialty cars unlock through treasure chests and card merges. Open a free chest every {cs["chest_cooldown_minutes"]} minute for a Level 1 card, or watch an ad on Coolmath for {cs["ad_bonus_cards"]} cards at once. When you see a number badge on the <strong>6-square merge button</strong>, combine {cs["copies_per_merge"]} identical cards of the same car and level to upgrade one tier—reaching Level {cs["unlock_level"]} requires exactly <strong>{cs["copies_per_merge"]}<sup>{cs["unlock_level"] - 1}</sup> = {m["cards_for_lv5"]} Level 1 cards</strong>. See the <a href="/drift-boss/#update-2026">Drift Boss 2026 update breakdown</a> to check which portals include the card system.</p>
 
       <div class="db-calc-panel">
         <h3>Level {cs["unlock_level"]} Card Merge Progress Calculator</h3>
@@ -865,7 +911,7 @@ def build_boosters(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashe
 
     <section id="minigames" aria-labelledby="minigames-title">
       <h2 id="minigames-title">Extra Coins via {m["minigame_count"]} Daily Minigames (Coolmath &amp; CrazyGames)</h2>
-      <p>On the expanded portal builds hosted by Coolmath Games and CrazyGames, open the side menu each day to clear {m["minigame_count"]} quick bonus puzzles for extra rewards:</p>
+      <p>Introduced in the expanded portal builds (documented under Coolmath Games&rsquo; <strong>April 2026 Update</strong> and CrazyGames&rsquo; Feb 13, 2026 build), open the menu in the <strong>upper-right corner on Coolmath Games</strong> or the <strong>right sidebar on CrazyGames</strong> each day to clear {m["minigame_count"]} quick bonus puzzles for extra rewards (see the <a href="/drift-boss/#update-2026">2026 update overview</a> for platform availability):</p>
       <div class="db-table-wrap">
         <table class="db-table">
           <thead>
@@ -1174,9 +1220,10 @@ def build_contact(page: dict, pages_cfg: dict, game: dict, m: dict, asset_hashes
     return render_shell(page, pages_cfg, body, is_hub=False, extra_ld=[bc_ld], asset_hashes=asset_hashes)
 
 
-def update_privacy_html(pages_cfg: dict) -> None:
+def update_privacy_html(pages_cfg: dict) -> bool:
     p = ROOT / "privacy.html"
-    txt = p.read_text(encoding="utf-8")
+    raw_old = p.read_bytes()
+    txt = raw_old.decode("utf-8")
     section_html = (
         '<section id="drift-boss" class="content-section">'
         "<h2>Drift Boss Guide Hub Section</h2>"
@@ -1198,11 +1245,14 @@ def update_privacy_html(pages_cfg: dict) -> None:
             raise RuntimeError("Missing </main> marker in privacy.html")
         new_txt = txt.replace(marker, section_html + marker, 1)
     write_preserve_eol(p, new_txt)
+    return p.read_bytes() != raw_old
 
 
-def update_home_more_games(pages_cfg: dict, m: dict) -> None:
+def update_home_more_games(pages_cfg: dict, m: dict) -> bool:
     from more_games_sync import upsert_more_game
 
+    idx_path = ROOT / "index.html"
+    raw_old = idx_path.read_bytes()
     upsert_more_game(
         ROOT,
         {
@@ -1218,9 +1268,10 @@ def update_home_more_games(pages_cfg: dict, m: dict) -> None:
             "cta": "Open Drift Boss Hub",
         },
     )
+    return idx_path.read_bytes() != raw_old
 
 
-def update_sitemap(pages_cfg: dict) -> None:
+def update_sitemap(pages_cfg: dict, *, home_changed: bool = False, privacy_changed: bool = False) -> None:
     p = ROOT / "sitemap.xml"
     tree = ET.parse(p)
     root = tree.getroot()
@@ -1253,7 +1304,9 @@ def update_sitemap(pages_cfg: dict) -> None:
             if first_idx is None:
                 first_idx = len(kept)
             continue
-        if item["loc"] in (origin + "/", origin + "/privacy") and item["lastmod"] < pages_cfg["updated"]:
+        if item["loc"] == origin + "/" and home_changed and item["lastmod"] < pages_cfg["updated"]:
+            item["lastmod"] = pages_cfg["updated"]
+        if item["loc"] == origin + "/privacy" and privacy_changed and item["lastmod"] < pages_cfg["updated"]:
             item["lastmod"] = pages_cfg["updated"]
         kept.append(item)
 
@@ -1365,6 +1418,14 @@ def verify_outputs(pages_cfg: dict, game: dict, m: dict) -> None:
     hub_html = (ROOT / "drift-boss" / "index.html").read_text(encoding="utf-8")
     if 'id="faq"' not in hub_html or "FAQPage" not in hub_html:
         raise RuntimeError("Hub page missing visible #faq or FAQPage JSON-LD")
+    if 'id="update-2026"' not in hub_html or "April 2026 Update" not in hub_html:
+        raise RuntimeError("Hub page missing #update-2026 section or April 2026 Update details")
+    if hub_html.count('<details class="db-faq-item"') != len(game["hub_faq"]):
+        raise RuntimeError("Hub FAQ count mismatch against drift-boss-data.json")
+    if "6-square merge button" not in cars_html or "/drift-boss/#update-2026" not in cars_html:
+        raise RuntimeError("Cars page missing April 2026 6-square merge note or #update-2026 link")
+    if "upper-right corner on Coolmath Games" not in boosters_html or "/drift-boss/#update-2026" not in boosters_html:
+        raise RuntimeError("Boosters page missing minigame UI location or #update-2026 link")
     if "/assets/drift-boss/frames/drift-zigzag-track.webp" not in hub_html:
         raise RuntimeError("Hub hero image must use on-track drift-zigzag-track.webp")
 
@@ -1405,9 +1466,9 @@ def main() -> int:
         html_out = fn(pg, pages_cfg, game, m, asset_hashes)
         write_lf(ROOT / pg["file"], html_out)
 
-    update_privacy_html(pages_cfg)
-    update_home_more_games(pages_cfg, m)
-    update_sitemap(pages_cfg)
+    privacy_changed = update_privacy_html(pages_cfg)
+    home_changed = update_home_more_games(pages_cfg, m)
+    update_sitemap(pages_cfg, home_changed=home_changed, privacy_changed=privacy_changed)
     update_integrations(pages_cfg, asset_hashes["js"], js_full_sha)
     verify_outputs(pages_cfg, game, m)
     print(f"Built {len(pages_cfg['pages'])} Drift Boss pages + synced privacy, index More Games, sitemap, and integrations.")

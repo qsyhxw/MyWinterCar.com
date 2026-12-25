@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "client_reference": "MarketJS HTML5 Classic v3 + Dec 2026 Portal Editions",
   "cars": [
     {
@@ -175,9 +175,9 @@
   "platforms": [
     {
       "name": "Coolmath Games",
-      "edition": "Expanded Edition (Updated Dec 14, 2026)",
-      "cars_system": "Classic shop + minute treasure chests & Level 5 card merges (3-to-1)",
-      "minigames": "Yes (4 daily minigames documented)",
+      "edition": "Expanded Edition (April 2026 Update · Updated Dec 14, 2026)",
+      "cars_system": "Classic 8-car shop + 1-min treasure chests (10-card ad bonus) & 3-to-1 Level 5 card merges",
+      "minigames": "Yes (4 daily minigames in upper-right corner)",
       "save_sync": "Browser storage (mobile home-screen shortcut documented)",
       "best_for": "Unlocking extra card vehicles via chests/ads and playing daily minigames",
       "rating": "4.7 / 5 (316,922 votes)",
@@ -185,7 +185,7 @@
     },
     {
       "name": "CrazyGames",
-      "edition": "Expanded Edition (Web + CrazyGames App)",
+      "edition": "Expanded Edition (Last Updated Feb 13, 2026 · Web + App)",
       "cars_system": "Classic coin shop + garage upgrades (Level 5 card system not documented on page)",
       "minigames": "Yes (4 bonus minigames on right sidebar)",
       "save_sync": "CrazyGames account saves best score & coin balance when logged in",
@@ -235,6 +235,57 @@
     "score_per_sec_base": 10,
     "score_per_sec_double": 20
   },
+  "update_2026": {
+    "headline": "Coolmath Games April 2026 Update (Latest Portal Refresh: Dec 14, 2026)",
+    "summary": "The major 2026 Drift Boss expansion rolls out on Coolmath Games under its April 2026 Update banner (last updated Dec 14, 2026), adding 4 daily minigames, 1-minute treasure chests (plus a 10-card ad option), and 3-to-1 Level 5 car card merges. CrazyGames updated its build on Feb 13, 2026 with the 4 bonus minigames and account cloud saves, while Poki and Math Playground v3 remain on the classic 8-car coin shop.",
+    "features": [
+      {
+        "title": "4 Daily Minigames",
+        "detail": "Access Guess the Number, Match the Cards, Simon Says, and Maze Challenge from the upper-right corner on Coolmath Games (or the right sidebar on CrazyGames) to earn bonus coins without risking a drift streak.",
+        "link_url": "/drift-boss/boosters-and-coins/#minigames",
+        "link_label": "See all 4 minigames"
+      },
+      {
+        "title": "1-Minute Treasure Chests",
+        "detail": "On Coolmath Games, click the treasure chest icon every 1 minute to claim a Level 1 vehicle card, or watch an ad to pull 10 cards in one batch.",
+        "link_url": "/drift-boss/cars/#card-calculator",
+        "link_label": "Open card merge calculator"
+      },
+      {
+        "title": "Level 5 Card Merges (3-to-1)",
+        "detail": "Combine 3 identical cards of the same car and tier whenever a number badge appears on the 6-square merge button; reaching Level 5 takes 81 Level 1 cards and unlocks the new vehicle.",
+        "link_url": "/drift-boss/cars/#card-calculator",
+        "link_label": "Calculate Level 5 progress"
+      }
+    ],
+    "timeline": [
+      {
+        "period": "Late 2019",
+        "portal": "MarketJS Original",
+        "milestone": "HTML5 one-button drifter launches with the core 8-car coin shop (0–500c), 3 boosters, and 10 procedural track patterns."
+      },
+      {
+        "period": "Dec 2024",
+        "portal": "Poki",
+        "milestone": "Classic 8-car edition releases on Poki with Daily Rewards and Spin-to-Win (no card chests or minigames listed)."
+      },
+      {
+        "period": "Sep 30, 2025",
+        "portal": "Coolmath Games",
+        "milestone": "Official Coolmath Games listing launches for desktop and mobile browsers."
+      },
+      {
+        "period": "Feb 13, 2026",
+        "portal": "CrazyGames",
+        "milestone": "Last documented CrazyGames build update featuring 4 right-sidebar bonus minigames and free account score/coin sync."
+      },
+      {
+        "period": "Apr 2026 / Dec 14, 2026",
+        "portal": "Coolmath Games",
+        "milestone": "April 2026 Update adds 4 daily minigames, 1-minute treasure chests, and 3-to-1 Level 5 car card merges; portal listing refreshed Dec 14, 2026."
+      }
+    ]
+  },
   "hub_faq": [
     {
       "q": "Are there any Drift Boss promo codes?",
@@ -259,6 +310,14 @@
     {
       "q": "What is the official Drift Boss world record?",
       "a": "There is no official global leaderboard hosted by MarketJS (confirmed on Poki). Community-reported endurance videos on YouTube include a 63,257-point full-length upload, while portal leaderboards and modded or glitched sessions are tracked separately."
+    },
+    {
+      "q": "What was added in the Drift Boss 2026 update?",
+      "a": "Coolmath Games documents an April 2026 Update (with a Dec 14, 2026 page refresh) that adds 4 daily minigames in the upper-right menu, 1-minute treasure chests (or 10 cards via an ad), and a 3-to-1 card merge system that unlocks new cars at Level 5 (81 Level 1 cards). CrazyGames updated on Feb 13, 2026 with the 4 bonus minigames and account saving, while Poki and Math Playground v3 stick to the classic 8-car shop."
+    },
+    {
+      "q": "Is there an official Drift Boss 2 or Drift Boss 3?",
+      "a": "No. MarketJS has not released an official Drift Boss 2 or Drift Boss 3 sequel. Math Playground's Drift Boss v3 refers to the HTML5 client build number of the original game, and standalone Drift Boss 2 or 3 domains are unofficial third-party mirrors or spin-offs."
     }
   ]
 }
