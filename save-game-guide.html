@@ -47,7 +47,7 @@
       "@type": "Article",
       "@id": "https://mywintercar.com/save-game-guide#article",
       "headline": "My Winter Car Save Game Guide",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-26",
       "image": "https://mywintercar.com/assets/mwc/save-folder-files.webp",
       "author": {
         "@type": "Organization",
@@ -96,6 +96,22 @@
             "@type": "Answer",
             "text": "Yes. Back up your save folder first, then follow our MWCEditor Save Editor Guide to inspect or edit values safely."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Which files do I copy when installing a My Winter Car savegame?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Copy savefile.txt, carparts.txt, items2.txt, and meshsave.txt together into AppData\\LocalLow\\Amistech\\My Winter Car. Keep your own options.txt to preserve keybinds, and never copy another player's steam_autocloud.vdf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do older My Winter Car savegames still work on patch v.261209-01?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most older saves load on v.261209-01, but newly added items such as the Ice Race marker lights, tow bar, and trailer will not be pre-installed on pre-December saves and must be bought in-game."
+          }
         }
       ]
     },
@@ -143,7 +159,7 @@
         .hero p.lead { color:var(--text-primary); font-size:1.05rem; max-width:760px; margin-bottom:1rem; }
         .status-card,.content-section,.toc,.card,.faq-item { background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:8px; }
         .status-card { padding:1.25rem; }
-        .status-card h2 { border:0; padding:0; margin:0 0 .75rem; font-size:1.1rem; color:var(--accent-ice); }
+        .status-card h3 { border:0; padding:0; margin:0 0 .75rem; font-size:1.1rem; color:var(--accent-ice); }
         .status-card ul { list-style:none; margin:0; }
         .status-card li { margin:.5rem 0; color:var(--text-secondary); font-size:.95rem; }
         .status-card strong { color:var(--text-primary); }
@@ -176,7 +192,7 @@
         figure.guide-shot img { display:block; margin:0 auto; max-width:100%; width:auto; height:auto; max-height:min(55vh,460px); object-fit:contain; border-radius:6px; }
         figure.guide-shot figcaption { margin-top:.5rem; font-size:.88rem; color:var(--text-secondary); }
         footer { background:var(--bg-secondary); border-top:1px solid var(--border-color); padding:1.75rem; text-align:center; color:var(--text-secondary); font-size:.92rem; }
-        @media(max-width:800px){ .hero-inner{grid-template-columns:1fr; gap:1rem;} .hero{padding:1.25rem 1rem;} .container,.header-content{padding-left:1rem;padding-right:1rem;} .container{padding-top:1.25rem;} .content-section{padding:1.15rem;} figure.guide-shot img{max-height:42vh;} }
+        @media(max-width:800px){ .hero-inner{grid-template-columns:1fr; gap:.75rem;} .hero{padding:.9rem 1rem;} h1{font-size:1.55rem; margin-bottom:.35rem;} .meta-line{font-size:.82rem; margin-bottom:.45rem;} .hero p.lead{font-size:.93rem; line-height:1.5; margin-bottom:.25rem;} .status-card{padding:.75rem .9rem;} .status-card h3{font-size:.98rem; margin-bottom:.35rem;} .status-card li{margin:.22rem 0; font-size:.85rem; line-height:1.4;} .container,.header-content{padding-left:1rem;padding-right:1rem;} .container{padding-top:.9rem;} .content-section{padding:1.15rem;} figure.guide-shot img{max-height:42vh;} }
             .hero-inner > *, .status-card, .content-section, .card, .faq-item, li, p { min-width:0; overflow-wrap:anywhere; }
     </style>
 </head>
@@ -192,12 +208,12 @@
             <div class="hero-inner">
                 <div>
                     <h1>My Winter Car Save Game Guide</h1>
-                    <div class="meta-line">My Winter Car Wiki · Updated December 8, 2026 · Patch v.261008-01</div>
-                    <p class="lead">Save your progress in My Winter Car by interacting with any <strong>toilet or outhouse</strong> (which saves, quits to the main menu, and advances the clock by <strong>1 hour</strong>). Your local files live in <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code>.</p>
+                    <div class="meta-line">My Winter Car Wiki · Updated December 26, 2026 · Patch v.261209-01</div>
+                    <p class="lead">Save your progress in My Winter Car by interacting with any <strong>toilet or outhouse</strong> (which saves, quits to the main menu, and advances the clock by <strong>1 hour</strong>). Your local savegame files live in <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code>—back up the entire folder before installing Nexus Mods saves.</p>
                 </div>
                 <aside class="status-card">
-                    <h2>Save Game Quick Facts</h2>
-                    <ul><li><strong>In-Game Save:</strong> Interact with any toilet/outhouse (saves &amp; exits to menu)</li><li><strong>Time Advance:</strong> <strong>+1 hour</strong> per save (reduced from 2 hours in MSC)</li><li><strong>Save Folder:</strong> <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code></li><li><strong>Core File:</strong> <code>savefile.txt</code> (plus <code>carparts.txt</code> &amp; <code>items2.txt</code>)</li><li><strong>Steam Cloud:</strong> Disable or remove <code>steam_autocloud.vdf</code> if downloaded saves revert</li></ul>
+                    <h3>Save Game Quick Facts</h3>
+                    <ul><li><strong>In-Game Save:</strong> Interact with any toilet/outhouse (saves &amp; exits to menu)</li><li><strong>Time Advance:</strong> <strong>+1 hour</strong> per save (reduced from 2 hours in MSC)</li><li><strong>Save Folder:</strong> <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code></li><li><strong>Core Files:</strong> <code>savefile.txt</code>, <code>carparts.txt</code>, <code>items2.txt</code> &amp; <code>meshsave.txt</code></li><li><strong>Steam Cloud:</strong> Disable Cloud sync temporarily and delete foreign <code>steam_autocloud.vdf</code> files</li></ul>
                 </aside>
             </div>
         </section>
@@ -207,8 +223,10 @@
                     <thead><tr><th>File Name</th><th>What It Stores</th><th>Backup / Replace Action</th></tr></thead>
                     <tbody>
                         <tr><td><code>savefile.txt</code></td><td>Player stats, money, bank PIN, time, weather, and core world flags.</td><td><strong>Always backup</strong>; primary file edited by <a href="/save-editor-guide">MWCEditor</a>.</td></tr>
-                        <tr><td><code>carparts.txt</code></td><td>Installed parts, bolt states, wear, and trim data for vehicles.</td><td>Must be copied together with <code>savefile.txt</code> when installing a save.</td></tr>
-                        <tr><td><code>items2.txt</code></td><td>Loose world items, groceries, tools, and purchased parts positions.</td><td>Copy together with other <code>.txt</code> files so items do not vanish.</td></tr>
+                        <tr><td><code>carparts.txt</code></td><td>Installed Corris Rivett parts, bolt states, wear, and trim data.</td><td>Must be copied together with <code>savefile.txt</code> when installing a savegame.</td></tr>
+                        <tr><td><code>items2.txt</code></td><td>Loose world items, groceries, tools, and purchased parts positions.</td><td>Copy together with other <code>.txt</code> files so loose items do not vanish.</td></tr>
+                        <tr><td><code>meshsave.txt</code></td><td>Body panel deformation, dents, and wreckage mesh state for vehicles.</td><td>Copy alongside core files (or delete it to reset body panel dents on a clean load).</td></tr>
+                        <tr><td><code>defaultES2File.txt</code></td><td>Permadeath and death history records (unlike My Summer Car, this is <strong>not</strong> the main save file).</td><td>Leave alone unless a save pack specifically includes it; do not confuse it with <code>savefile.txt</code>.</td></tr>
                         <tr><td><code>options.txt</code></td><td>Graphics, audio, and keybind settings.</td><td>Optional—keep your own <code>options.txt</code> if you do not want to lose keybinds.</td></tr>
                         <tr><td><code>graveyard.txt</code> / <code>trophies.txt</code> / <code>speedcam.txt</code></td><td>Permadeath records, trophies, and speed camera photos.</td><td>Safe to back up alongside the folder; rarely needs manual editing.</td></tr>
                         <tr><td><code>steam_autocloud.vdf</code></td><td>Steam Cloud sync metadata tied to a specific Steam account.</td><td><strong>Delete or skip</strong> this file when installing someone else's Nexus save to avoid sync conflicts.</td></tr>
@@ -221,7 +239,7 @@
             </figure>
             <nav class="toc" aria-label="Table of contents">
                 <div class="toc-title">On This Page</div>
-                <ul><li><a href="#how-to-save">1. How to Save In-Game</a></li><li><a href="#save-location">2. Find Your Save Folder</a></li><li><a href="#install-downloaded-save">3. Install Downloaded Saves</a></li><li><a href="#steam-cloud-recovery">4. Steam Cloud & Backup Fixes</a></li><li><a href="#faq">FAQ</a></li></ul>
+                <ul><li><a href="#how-to-save">1. How to Save In-Game</a></li><li><a href="#save-location">2. Find Your Save Folder</a></li><li><a href="#savegame-types">3. Choose a Nexus Savegame</a></li><li><a href="#install-downloaded-save">4. Install Downloaded Saves</a></li><li><a href="#multiple-slots">5. Multiple Save Slots &amp; Fixes</a></li><li><a href="#steam-cloud-recovery">6. Steam Cloud Recovery</a></li><li><a href="#faq">FAQ</a></li></ul>
             </nav>
             <section id="how-to-save" class="content-section">
                 <h2>1. How to Save Your Game (Toilet Mechanic &amp; Time Skip)</h2>
@@ -246,20 +264,59 @@
                 </ol>
                 <p><strong>Golden Backup Rule:</strong> Copy the entire <code>My Winter Car</code> folder to your Desktop or another drive before installing mods, trying Permadeath runs, or opening <a href="/save-editor-guide">MWCEditor</a>.</p>
             </section>
+            <section id="savegame-types" class="content-section">
+                <h2>3. Popular My Winter Car Savegame Types (Nexus Mods)</h2>
+                <p>Players downloading a community savegame from the <a href="https://www.nexusmods.com/mywintercar" target="_blank" rel="noopener noreferrer">My Winter Car Nexus Mods hub</a> usually pick one of four progression presets. Check the upload date before downloading so you know whether it was built before or after patch <strong>v.261209-01</strong>:</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Savegame Preset</th><th>What You Get Ready-Made</th><th>Best For</th><th>Patch v.261209-01 Check</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Stock Built Corris Rivett</strong></td><td>Factory-spec Rivett assembled, wired, tuned, and parked in the garage ready to drive.</td><td>Skip the 200+ part build and jump straight into winter driving, jobs, and rallies.</td><td>Verify Ice Race marker lights and approved front grille before entering Ice Racing.</td></tr>
+                            <tr><td><strong>Built Corris Rivett GT</strong></td><td>GT trim shell with matching VIN parts prepared for <a href="/inspection-guide">Historical Inspection</a>.</td><td>Collecting black museum plates without hunting rare GT trim parts.</td><td>Keep factory parts unmodified if you still need to pass Historical Inspection.</td></tr>
+                            <tr><td><strong>Fresh Start (Unbuilt + Cash/Parts)</strong></td><td>All Rivett parts purchased and laid out in the garage, often with starter Finnish marks.</td><td>Players who enjoy bolting and wiring the car without grinding firewood first.</td><td>Double-check new v.261209-01 parts (tow bar, trailer, sandbags at PSK) in-game.</td></tr>
+                            <tr><td><strong>All Wiring Done Save</strong></td><td>Rivett body/engine ready with the full <a href="/wiring-guide">Wiring Mess</a> harness already connected.</td><td>Avoiding electrical troubleshooting while still tuning the carburetor and suspension.</td><td>Check battery terminal bolts (positive first) and fuse box before first crank.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="note">
+                    <div class="note-title">Keep Your Bank PIN &amp; Patch Notes Handy</div>
+                    <p>Downloaded saves come with the uploader's existing bank card PIN and job states. Always read the Nexus description for the save's 4-digit PIN (or inspect it via <a href="/save-editor-guide">MWCEditor</a>) before heading to the PSK fuel terminal.</p>
+                </div>
+            </section>
             <section id="install-downloaded-save" class="content-section">
-                <h2>3. How to Install a Downloaded Save Game (Nexus Mods)</h2>
+                <h2>4. How to Install a Downloaded Save Game (Nexus Mods)</h2>
                 <p>Downloaded a pre-built Corris Rivett or starter-money save from Nexus Mods? Follow these steps so Steam Cloud does not overwrite it:</p>
                 <ol>
                     <li><strong>Close My Winter Car completely.</strong></li>
                     <li><strong>Back up your existing save:</strong> Copy your current <code>My Winter Car</code> folder somewhere safe.</li>
                     <li><strong>Extract the downloaded archive</strong> (<code>.zip</code> / <code>.rar</code> / <code>.7z</code>) using 7-Zip or WinRAR.</li>
-                    <li><strong>Copy the <code>.txt</code> save files</strong> (<code>savefile.txt</code>, <code>carparts.txt</code>, <code>items2.txt</code>, etc.) into <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code> and choose <strong>Replace</strong>.</li>
+                    <li><strong>Copy the core <code>.txt</code> save files</strong> (<code>savefile.txt</code>, <code>carparts.txt</code>, <code>items2.txt</code>, and <code>meshsave.txt</code>) into <code>%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car</code> and choose <strong>Replace</strong>. Keep your own <code>options.txt</code> so your controls stay intact.</li>
                     <li><strong>Skip <code>steam_autocloud.vdf</code>:</strong> Do not copy another player's <code>steam_autocloud.vdf</code> into your folder; keep yours or delete it if it came in the zip.</li>
                     <li><strong>Disable Steam Cloud temporarily (if needed):</strong> In Steam Library, right-click <em>My Winter Car</em> → <strong>Properties → General</strong> → toggle off <strong>Keep game saves in the Steam Cloud</strong> before your first launch. Once you load the save and do one toilet save, you can turn Steam Cloud back on.</li>
                 </ol>
             </section>
+            <section id="multiple-slots" class="content-section">
+                <h2>5. Managing Multiple Save Slots &amp; Common Save Fixes</h2>
+                <p>My Winter Car only supports <strong>one active save slot</strong> inside <code>AppData\LocalLow\Amistech\My Winter Car</code>. To keep both a vanilla playthrough and a downloaded test save:</p>
+                <ol>
+                    <li>Create a backup folder on your Desktop named <code>MWC-Saves</code> with subfolders such as <code>Slot1-Main</code> and <code>Slot2-BuiltRivett</code>.</li>
+                    <li>With the game closed, copy all <code>.txt</code> files from your active save folder into <code>Slot1-Main</code>.</li>
+                    <li>Swap in the <code>.txt</code> files from <code>Slot2-BuiltRivett</code> whenever you want to switch runs, keeping Steam Cloud paused during the swap.</li>
+                </ol>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Savegame Problem</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+                        <tbody>
+                            <tr><td>Downloaded save reverts to your old save on launch</td><td>Steam Cloud synced your older cloud copy back down.</td><td>Disable Steam Cloud in Steam Properties, delete foreign <code>steam_autocloud.vdf</code>, paste the files again, load once, and save at a toilet.</td></tr>
+                            <tr><td>Car spawns missing parts or items are scattered</td><td>Only <code>savefile.txt</code> was copied without <code>carparts.txt</code> and <code>items2.txt</code>.</td><td>Copy all four core files (<code>savefile.txt</code>, <code>carparts.txt</code>, <code>items2.txt</code>, <code>meshsave.txt</code>) from the same archive.</td></tr>
+                            <tr><td>Car body panels look crumpled on a fresh download</td><td>Uploader saved with body damage inside <code>meshsave.txt</code>.</td><td>Close the game, delete <code>meshsave.txt</code>, and relaunch so the game regenerates clean body meshes.</td></tr>
+                            <tr><td>Game shows New Game instead of Continue</td><td>Files were pasted into a nested subfolder or inside <code>My Summer Car</code> by mistake.</td><td>Confirm <code>savefile.txt</code> sits directly inside <code>...\AppData\LocalLow\Amistech\My Winter Car\</code> (not inside an extra unzipped folder).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
             <section id="steam-cloud-recovery" class="content-section">
-                <h2>4. Recovering Lost Saves via Steam Cloud</h2>
+                <h2>6. Recovering Lost Saves via Steam Cloud</h2>
                 <p>If your local folder was wiped or corrupted after a crash (and you had Steam Cloud enabled), you can download your previous cloud files manually:</p>
                 <ol>
                     <li>Open the <a href="https://store.steampowered.com/account/remotestorage" target="_blank" rel="noopener noreferrer">Steam Remote Storage page</a> in your browser and sign in.</li>
@@ -273,11 +330,11 @@
             </section>
             <section id="faq" class="content-section">
                 <h2>Frequently Asked Questions</h2>
-                <div class="grid"><div class="faq-item"><h3>Where are My Winter Car save files located?</h3><p>On Windows, your saves are stored at C:\Users\YOUR_USERNAME\AppData\LocalLow\Amistech\My Winter Car. Press Win + R and paste %USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car to jump straight there.</p></div><div class="faq-item"><h3>How much time passes when you save in My Winter Car?</h3><p>Saving at a toilet or outhouse advances the in-game clock by 1 hour and returns you to the main menu.</p></div><div class="faq-item"><h3>Why did my downloaded Nexus Mods save disappear when I launched the game?</h3><p>Steam Cloud overwrote the local files with your old cloud copy. Temporarily disable Steam Cloud in Steam Properties, delete any foreign steam_autocloud.vdf file from the download, launch the game, and save once at a toilet.</p></div><div class="faq-item"><h3>Can I edit money or fix broken parts in my save?</h3><p>Yes. Back up your save folder first, then follow our MWCEditor Save Editor Guide to inspect or edit values safely.</p></div></div>
+                <div class="grid"><div class="faq-item"><h3>Where are My Winter Car save files located?</h3><p>On Windows, your saves are stored at C:\Users\YOUR_USERNAME\AppData\LocalLow\Amistech\My Winter Car. Press Win + R and paste %USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car to jump straight there.</p></div><div class="faq-item"><h3>How much time passes when you save in My Winter Car?</h3><p>Saving at a toilet or outhouse advances the in-game clock by 1 hour and returns you to the main menu.</p></div><div class="faq-item"><h3>Why did my downloaded Nexus Mods save disappear when I launched the game?</h3><p>Steam Cloud overwrote the local files with your old cloud copy. Temporarily disable Steam Cloud in Steam Properties, delete any foreign steam_autocloud.vdf file from the download, launch the game, and save once at a toilet.</p></div><div class="faq-item"><h3>Can I edit money or fix broken parts in my save?</h3><p>Yes. Back up your save folder first, then follow our MWCEditor Save Editor Guide to inspect or edit values safely.</p></div><div class="faq-item"><h3>Which files do I copy when installing a My Winter Car savegame?</h3><p>Copy savefile.txt, carparts.txt, items2.txt, and meshsave.txt together into AppData\LocalLow\Amistech\My Winter Car. Keep your own options.txt to preserve keybinds, and never copy another player's steam_autocloud.vdf.</p></div><div class="faq-item"><h3>Do older My Winter Car savegames still work on patch v.261209-01?</h3><p>Most older saves load on v.261209-01, but newly added items such as the Ice Race marker lights, tow bar, and trailer will not be pre-installed on pre-December saves and must be bought in-game.</p></div></div>
             </section>
             <section class="content-section">
                 <h2>Related Guides</h2>
-                <div class="related-grid"><div class="card"><h3>Save Editor Guide (MWCEditor)</h3><p>Edit money, recover your bank PIN, and diagnose historical inspection flags.</p><a href="/save-editor-guide">Open save editor guide</a></div><div class="card"><h3>Mods &amp; MSCLoader Guide</h3><p>Install Save AnyWhere (SAW), CheatBox, and Nexus Mods safely.</p><a href="/mods-guide">Read mods guide</a></div><div class="card"><h3>Beginner&#x27;s Guide</h3><p>Survive your first 30 minutes and locate your first toilet save point.</p><a href="/beginner-guide">Open beginner guide</a></div><div class="card"><h3>Troubleshooting Guide</h3><p>Fix crashes, car won&#x27;t start issues, and the Problem alcohol bar.</p><a href="/troubleshooting-guide">Fix common bugs</a></div></div>
+                <div class="related-grid"><div class="card"><h3>Save Editor Guide (MWCEditor)</h3><p>Edit money, recover your bank PIN, and diagnose historical inspection flags.</p><a href="/save-editor-guide">Open save editor guide</a></div><div class="card"><h3>Wiring Mess Guide</h3><p>Wire all 21 Corris Rivett connections and bolt order without shorting the battery.</p><a href="/wiring-guide">Read wiring guide</a></div><div class="card"><h3>Mods &amp; Mod Manager Guide</h3><p>Install MSCLoader, Vortex Extension, Save AnyWhere (SAW), and Summer mods.</p><a href="/mods-guide">Read mods guide</a></div><div class="card"><h3>Troubleshooting Guide</h3><p>Fix crashes, car won&#x27;t start issues, and the Problem alcohol bar.</p><a href="/troubleshooting-guide">Fix common bugs</a></div></div>
             </section>
         </div>
     </main>
