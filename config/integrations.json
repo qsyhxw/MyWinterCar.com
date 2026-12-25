@@ -413,13 +413,13 @@
         "map-guide.html"
       ],
       "exclude": [],
-      "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
+      "authorization": "2026-12-26 /buquan map-guide local UI script update: corrected Loppe/Fleetari compass quadrant to East/NE, fixed duplicate PSK link, and added Flea Market, Reijo & Rykipohja markers.",
       "checks": [
         {
           "tag": "script",
           "location": "body",
           "count": 1,
-          "text_sha256": "68adbd1896ef7d4b8ec1e9f7971dd63ef73ccc3ef98d2a2b4f57ed3541f5d24b"
+          "text_sha256": "4e74ec2d3efbbbda281ed603e1f3eb7513b10415474dc02d612dca781720ee3b"
         }
       ]
     },
