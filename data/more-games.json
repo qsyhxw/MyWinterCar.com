@@ -28,6 +28,15 @@
       "title": "Hardpack Rally Guide Hub",
       "summary": "All 4 cars (96 liveries), v2026.12.24 DX12/stutter & steering fixes, PC/Mac/Steam Deck matrix, Phone Co-Driver QR steps, and Stage Studio.",
       "cta": "Open Hardpack Rally Hub"
+    },
+    {
+      "id": "realistic-truck-simulator",
+      "href": "/realistic-truck-simulator/",
+      "image": "/assets/realistic-truck-simulator/promo/rts-highway-sunset-hero.webp",
+      "alt": "Red American semi hauling a white blue-striped trailer along a sunset coastal highway in Realistic Truck Simulator",
+      "title": "Realistic Truck Simulator Guide Hub",
+      "summary": "Roblox Driving Mania hub: live codes check (0 active + Eleven Games mix-up warning), all 7 game passes (1,643 R$) planner, and 12-badge Vanguard V9 tracker.",
+      "cta": "Open Realistic Truck Simulator Hub"
     }
   ]
 }

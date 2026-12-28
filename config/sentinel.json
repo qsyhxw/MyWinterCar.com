@@ -43,6 +43,23 @@
         "/hardpack-rally/multiplayer-and-codriver/ (联机与领航员)",
         "/hardpack-rally/stage-studio-and-workshop/ (编辑器、工坊与 World Rally)"
       ]
+    },
+    {
+      "id": "rts-roblox-update",
+      "name": "Realistic Truck Simulator Roblox 官方体验更新与描述变动",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10781870366",
+      "fields": [
+        "data.0.name",
+        "data.0.updated",
+        "data.0.description"
+      ],
+      "affected": [
+        "/realistic-truck-simulator/ (专区首页与实时快照)",
+        "/realistic-truck-simulator/codes/ (兑换码与官方描述追踪)",
+        "/realistic-truck-simulator/gamepasses/ (通行证与定价核验)",
+        "/realistic-truck-simulator/badges-and-progression/ (徽章与卡车进度)"
+      ]
     }
   ]
 }

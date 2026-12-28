@@ -71,7 +71,13 @@
         "troubleshooting-guide.html",
         "tv-guide.html",
         "wheel-alignment-guide.html",
-        "xtreme-city-drifting/index.html"
+        "xtreme-city-drifting/index.html",
+        "realistic-truck-simulator/index.html",
+        "realistic-truck-simulator/codes/index.html",
+        "realistic-truck-simulator/gamepasses/index.html",
+        "realistic-truck-simulator/badges-and-progression/index.html",
+        "realistic-truck-simulator/about/index.html",
+        "realistic-truck-simulator/contact/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -159,7 +165,11 @@
         "hardpack-rally/controls-and-fixes/index.html",
         "hardpack-rally/platforms-and-demo/index.html",
         "hardpack-rally/multiplayer-and-codriver/index.html",
-        "hardpack-rally/stage-studio-and-workshop/index.html"
+        "hardpack-rally/stage-studio-and-workshop/index.html",
+        "realistic-truck-simulator/index.html",
+        "realistic-truck-simulator/codes/index.html",
+        "realistic-truck-simulator/gamepasses/index.html",
+        "realistic-truck-simulator/badges-and-progression/index.html"
       ],
       "exclude": [
         "about.html",
@@ -169,7 +179,9 @@
         "drift-boss/about/index.html",
         "drift-boss/contact/index.html",
         "hardpack-rally/about/index.html",
-        "hardpack-rally/contact/index.html"
+        "hardpack-rally/contact/index.html",
+        "realistic-truck-simulator/about/index.html",
+        "realistic-truck-simulator/contact/index.html"
       ],
       "authorization": "Retain existing publisher on content pages; trust/404 exclusion per 00 §2.1 and integration protection.",
       "checks": [
@@ -532,6 +544,34 @@
             "defer"
           ],
           "file_sha256": "b85cce3e326047e111b4e4a0916e45344964afe90c6cfde67efec9139c696b2c"
+        }
+      ]
+    },
+    {
+      "id": "realistic-truck-simulator-ui",
+      "enabled": true,
+      "include": [
+        "realistic-truck-simulator/index.html",
+        "realistic-truck-simulator/codes/index.html",
+        "realistic-truck-simulator/gamepasses/index.html",
+        "realistic-truck-simulator/badges-and-progression/index.html",
+        "realistic-truck-simulator/about/index.html",
+        "realistic-truck-simulator/contact/index.html"
+      ],
+      "exclude": [],
+      "authorization": "Authorized 2026-12-28 by user command '/yanjiu Realistic Truck Simulator 目标老站:mywintercar.com(mywintercar.com/realistic-truck-simulator/)' (GAME_HUB); local UI script with verified 64-hex file_sha256.",
+      "checks": [
+        {
+          "tag": "script",
+          "location": "body",
+          "count": 1,
+          "attrs": {
+            "src": "/assets/realistic-truck-simulator/rts.js?v=22ea904d04"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "file_sha256": "22ea904d0448c3acd5d984c6160d2c309e4f1bee7daf32c9e9986949355c61df"
         }
       ]
     }

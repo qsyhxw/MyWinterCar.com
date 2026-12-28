@@ -18,5 +18,13 @@
   "/drift-boss/contact/": {
     "min_images": 0,
     "reason": "Section Contact trust page (02 §5.1 plain trust page)"
+  },
+  "/realistic-truck-simulator/about/": {
+    "min_images": 0,
+    "reason": "Section About trust page (02 §5.1 plain trust page)"
+  },
+  "/realistic-truck-simulator/contact/": {
+    "min_images": 0,
+    "reason": "Section Contact trust page (02 §5.1 plain trust page)"
   }
 }
