@@ -449,7 +449,7 @@ def build_hub(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asset_
             "link_label": "Open the Codes & Gift Check page",
         },
         {
-            "q": "What does the gift icon in the Drive An Uber Roblox title mean?",
+            "q": "What might the gift icon in the Drive An Uber Roblox title mean?",
             "a": game["codes"]["gift_tag_note"],
             "link_href": "/drive-an-uber/codes/#gift-tag",
             "link_label": "Read the full gift-icon breakdown",
@@ -852,7 +852,7 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
             ),
         },
         {
-            "q": "Why does the Roblox game title have a gift icon if there are no codes?",
+            "q": "What might the gift icon in the Roblox game title mean?",
             "a": codes_data["gift_tag_note"],
         },
         {
