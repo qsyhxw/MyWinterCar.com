@@ -60,6 +60,23 @@
         "/realistic-truck-simulator/gamepasses/ (通行证与定价核验)",
         "/realistic-truck-simulator/badges-and-progression/ (徽章与卡车进度)"
       ]
+    },
+    {
+      "id": "dau-roblox-update",
+      "name": "Drive An Uber Roblox 官方体验更新与描述变动",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10788705688",
+      "fields": [
+        "data.0.name",
+        "data.0.updated",
+        "data.0.description"
+      ],
+      "affected": [
+        "/drive-an-uber/ (专区首页与实时快照)",
+        "/drive-an-uber/codes/ (兑换码与官方描述追踪)",
+        "/drive-an-uber/gamepasses/ (通行证、礼包与定价核验)",
+        "/drive-an-uber/cars-and-5-star-guide/ (车型、手机 App 与 5 星机制)"
+      ]
     }
   ]
 }
