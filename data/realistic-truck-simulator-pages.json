@@ -1,0 +1,182 @@
+{
+  "game_id": "realistic-truck-simulator",
+  "game_name": "Realistic Truck Simulator",
+  "site_origin": "https://mywintercar.com",
+  "hub_url": "/realistic-truck-simulator/",
+  "contact_email": "contact@megabonk.org",
+  "updated": "2026-12-28",
+  "roblox_place_id": 90306286578961,
+  "roblox_universe_id": 10781870366,
+  "roblox_url": "https://www.roblox.com/games/90306286578961/Realistic-Truck-Simulator",
+  "group_url": "https://www.roblox.com/communities/367177892",
+  "footer": {
+    "tagline": "Unofficial Roblox guide hub for Realistic Truck Simulator (Driving Mania): verified codes status, Robux game pass planner, and 12-badge progression data.",
+    "disclaimer": "Independent fan guide on mywintercar.com. Not affiliated with Driving Mania or Roblox Corporation.",
+    "version": "Roblox Snapshot · Updated 2026-12-28",
+    "official": [
+      {
+        "label": "Play on Roblox",
+        "href": "https://www.roblox.com/games/90306286578961/Realistic-Truck-Simulator"
+      },
+      {
+        "label": "Driving Mania Group",
+        "href": "https://www.roblox.com/communities/367177892"
+      }
+    ],
+    "info": [
+      {
+        "label": "About",
+        "href": "/realistic-truck-simulator/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/realistic-truck-simulator/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy#realistic-truck-simulator"
+      },
+      {
+        "label": "More games",
+        "href": "/#more-games"
+      }
+    ]
+  },
+  "latest_updates": [
+    {
+      "date": "2026-12-28",
+      "title": "Codes Verification & Eleven Games Mix-Up Warning ({active_code_count} Active)",
+      "href": "/realistic-truck-simulator/codes/"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "All {for_sale_pass_count} Game Passes ({total_robux_fmt} R$) + Robux Budget Planner",
+      "href": "/realistic-truck-simulator/gamepasses/"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "All {badge_count} Badges Funnel & Vanguard V9 Progression Tracker",
+      "href": "/realistic-truck-simulator/badges-and-progression/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "hub",
+      "slug": "",
+      "url": "/realistic-truck-simulator/",
+      "file": "realistic-truck-simulator/index.html",
+      "title": "Realistic Truck Simulator Guide & Wiki (Roblox)",
+      "h1": "Realistic Truck Simulator Guide & Wiki",
+      "description": "Roblox Realistic Truck Simulator (Driving Mania) guide: {active_code_count} active codes check, all {for_sale_pass_count} game passes ({total_robux_fmt} R$), {badge_count} badges funnel, and truck unlocks.",
+      "nav_label": "Overview",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "format": "hub",
+      "og_image": "/assets/realistic-truck-simulator/promo/rts-highway-sunset-hero.webp",
+      "updated": "2026-12-28",
+      "related": [
+        "codes",
+        "gamepasses",
+        "badges"
+      ]
+    },
+    {
+      "id": "codes",
+      "slug": "codes",
+      "url": "/realistic-truck-simulator/codes/",
+      "file": "realistic-truck-simulator/codes/index.html",
+      "title": "Realistic Truck Simulator Codes (Dec 2026)",
+      "h1": "Realistic Truck Simulator Codes",
+      "description": "Realistic Truck Simulator Roblox codes status ({active_code_count} active on Dec 28, 2026), why RTSBACK fails (wrong game), official Driving Mania channels, and free cash tips.",
+      "nav_label": "Codes",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "format": "codes",
+      "og_image": "/assets/realistic-truck-simulator/store-ui/roblox-experience-page.webp",
+      "updated": "2026-12-28",
+      "related": [
+        "gamepasses",
+        "badges",
+        "hub"
+      ]
+    },
+    {
+      "id": "gamepasses",
+      "slug": "gamepasses",
+      "url": "/realistic-truck-simulator/gamepasses/",
+      "file": "realistic-truck-simulator/gamepasses/index.html",
+      "title": "Realistic Truck Simulator Game Passes & Robux Guide",
+      "h1": "Realistic Truck Simulator Game Passes",
+      "description": "Compare all {for_sale_pass_count} Realistic Truck Simulator game passes ({total_robux_fmt} R$ total) plus off-sale Starter Pack: X2 Cash stacking, K200 Truck, Max Oversize, and Police Access.",
+      "nav_label": "Game Passes",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "format": "database",
+      "og_image": "/assets/realistic-truck-simulator/passes/pass-k200-truck.webp",
+      "updated": "2026-12-28",
+      "related": [
+        "badges",
+        "codes",
+        "hub"
+      ]
+    },
+    {
+      "id": "badges",
+      "slug": "badges-and-progression",
+      "url": "/realistic-truck-simulator/badges-and-progression/",
+      "file": "realistic-truck-simulator/badges-and-progression/index.html",
+      "title": "Realistic Truck Simulator Badges & Trucks Guide",
+      "h1": "Realistic Truck Simulator Badges & Progression",
+      "description": "All {badge_count} Realistic Truck Simulator badges with completion rates, interactive checklist, 5-star Perfect Park tips, and Vanguard V9 / Kestrel K200 truck roadmap.",
+      "nav_label": "Badges & Trucks",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "format": "database",
+      "og_image": "/assets/realistic-truck-simulator/badges/badge-top-rig.webp",
+      "updated": "2026-12-28",
+      "related": [
+        "gamepasses",
+        "codes",
+        "hub"
+      ]
+    },
+    {
+      "id": "about",
+      "slug": "about",
+      "url": "/realistic-truck-simulator/about/",
+      "file": "realistic-truck-simulator/about/index.html",
+      "title": "About This Realistic Truck Simulator Hub",
+      "h1": "About This Realistic Truck Simulator Guide Hub",
+      "description": "How this unofficial Realistic Truck Simulator section on mywintercar.com verifies Roblox API data, game pass prices, badge statistics, and code status.",
+      "nav_label": "About",
+      "nav": false,
+      "footer": false,
+      "plain": true,
+      "format": "other",
+      "og_image": "/assets/realistic-truck-simulator/promo/rts-highway-sunset-hero.webp",
+      "updated": "2026-12-28",
+      "related": []
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "url": "/realistic-truck-simulator/contact/",
+      "file": "realistic-truck-simulator/contact/index.html",
+      "title": "Contact the Realistic Truck Simulator Hub",
+      "h1": "Contact the Realistic Truck Simulator Guide Hub",
+      "description": "Report new Realistic Truck Simulator codes, Driving Mania patches, truck stats, or map area updates for the guide hub on mywintercar.com.",
+      "nav_label": "Contact",
+      "nav": false,
+      "footer": false,
+      "plain": true,
+      "format": "other",
+      "og_image": "/assets/realistic-truck-simulator/promo/rts-highway-sunset-hero.webp",
+      "updated": "2026-12-28",
+      "related": []
+    }
+  ]
+}

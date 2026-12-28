@@ -1,0 +1,3 @@
+Oswald Font Family — SIL Open Font License (OFL) 1.1
+Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+Self-hosted latin subset woff2 fetched 2026-12-28 from https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1xZosUZiZQ.woff2

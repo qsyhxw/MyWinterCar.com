@@ -1,0 +1,483 @@
+/* Realistic Truck Simulator Hub Layout — Interstate Highway Dispatch (Edge-to-Edge Break-Box) */
+
+.rts-hub-main {
+  padding: 0 0 3rem;
+}
+
+/* Edge-to-Edge Coastal Highway Hero */
+.rts-hero {
+  position: relative;
+  width: 100%;
+  background: #0c1e34;
+  color: #ffffff;
+  border-bottom: 5px solid var(--rts-gold);
+  overflow: hidden;
+}
+
+.rts-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      105deg,
+      rgba(12, 30, 52, 0.94) 0%,
+      rgba(12, 30, 52, 0.84) 48%,
+      rgba(12, 30, 52, 0.56) 100%
+    ),
+    url("/assets/realistic-truck-simulator/promo/rts-highway-sunset-hero.webp");
+  background-size: cover;
+  background-position: center 45%;
+  pointer-events: none;
+}
+
+.rts-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(280px, 0.95fr);
+  gap: 1.6rem;
+  align-items: center;
+}
+
+.rts-hero-copy {
+  min-width: 0;
+}
+
+.rts-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 5px;
+  background: var(--rts-gold);
+  color: var(--rts-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.rts-hero h1 {
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  margin: 0 0 0.7rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.rts-hero-lead {
+  font-size: 1.03rem;
+  line-height: 1.55;
+  color: #e4eef9;
+  margin: 0 0 0.9rem;
+  max-width: 58ch;
+}
+
+.rts-hero-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  font-size: 0.86rem;
+  color: #c8d9ec;
+  margin: 0 0 1.15rem;
+}
+
+.rts-hero-status span {
+  white-space: nowrap;
+}
+
+.rts-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.rts-hero-actions .rts-btn-outline {
+  background: rgba(12, 30, 52, 0.82);
+  color: #ffffff;
+  border-color: #9dc0e6;
+}
+
+.rts-hero-actions .rts-btn-outline:hover {
+  background: #ffffff;
+  color: var(--rts-ink);
+  border-color: #ffffff;
+}
+
+/* Right-side Highway Scenic Collage */
+.rts-hero-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.rts-hero-shot-main {
+  grid-column: 1 / -1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(243, 182, 31, 0.85);
+  background: #0a1829;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.rts-hero-shot-sub {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: #0a1829;
+}
+
+.rts-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Straddling Live Telemetry Ribbon */
+.rts-hub-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.rts-telemetry {
+  margin-top: -1.35rem;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.rts-stat-tile {
+  background: var(--rts-surface);
+  border: 2px solid var(--rts-line);
+  border-top: 4px solid var(--rts-blue);
+  border-radius: 9px;
+  padding: 0.75rem 0.85rem;
+  box-shadow: var(--rts-shadow);
+  min-width: 0;
+}
+
+.rts-stat-tile.is-alert {
+  border-top-color: var(--rts-red);
+}
+
+.rts-stat-val {
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: 1.38rem;
+  line-height: 1.15;
+  color: var(--rts-ink);
+  display: block;
+}
+
+.rts-stat-lbl {
+  font-size: 0.78rem;
+  color: var(--rts-muted);
+  font-weight: 600;
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* Asymmetric Freight Dispatch Task Deck (2 Featured + 4 Compact = 6 Entries) */
+.rts-dispatch-section {
+  margin-bottom: 1.6rem;
+}
+
+.rts-dispatch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.rts-dispatch-head h2 {
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  margin: 0;
+  color: var(--rts-ink);
+  text-transform: uppercase;
+}
+
+.rts-dispatch-head p {
+  margin: 0;
+  color: var(--rts-muted);
+  font-size: 0.92rem;
+}
+
+.rts-dispatch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.rts-featured-stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.rts-compact-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.rts-task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.05rem 1.1rem;
+  background: var(--rts-surface);
+  border: 2px solid var(--rts-line);
+  border-left: 5px solid var(--rts-blue);
+  border-radius: var(--rts-radius);
+  text-decoration: none;
+  color: var(--rts-ink);
+  box-shadow: var(--rts-shadow);
+  min-width: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.rts-task-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--rts-blue);
+  color: var(--rts-ink);
+  text-decoration: none;
+}
+
+.rts-task-card.is-featured {
+  border-left-color: var(--rts-red);
+  padding: 1.2rem 1.25rem;
+}
+
+.rts-task-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.rts-task-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rts-blue-dark);
+  margin-bottom: 0.22rem;
+}
+
+.rts-task-card.is-featured .rts-task-kicker {
+  color: var(--rts-red-dark);
+}
+
+.rts-task-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--rts-ink);
+}
+
+.rts-task-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--rts-muted);
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+
+/* Live Snapshot Preview Grid */
+.rts-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.rts-preview-card {
+  background: #f8fbff;
+  border: 2px solid var(--rts-line);
+  border-radius: 9px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.rts-preview-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.rts-preview-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.rts-preview-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--rts-muted);
+}
+
+.rts-preview-link {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--rts-blue);
+  text-decoration: none;
+}
+
+.rts-preview-link:hover {
+  text-decoration: underline;
+}
+
+/* Updates List */
+.rts-updates-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.rts-updates-list li {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.7rem 0.9rem;
+  background: #f8fbff;
+  border: 1px solid var(--rts-line);
+  border-radius: 7px;
+}
+
+.rts-updates-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background: var(--rts-navy);
+  color: var(--rts-gold);
+  white-space: nowrap;
+}
+
+.rts-updates-list a {
+  font-weight: 700;
+  color: var(--rts-blue-dark);
+  text-decoration: none;
+}
+
+.rts-updates-list a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+  .rts-hero-inner {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .rts-telemetry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rts-dispatch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rts-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .rts-hero-inner {
+    padding: 0.95rem 0.85rem 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .rts-hero-eyebrow {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .rts-hero h1 {
+    font-size: 1.65rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .rts-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.44;
+    margin-bottom: 0.55rem;
+  }
+
+  .rts-hero-status {
+    font-size: 0.78rem;
+    gap: 0.25rem 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .rts-hero-media {
+    display: none;
+  }
+
+  .rts-hub-container {
+    padding: 0 0.85rem;
+  }
+
+  .rts-telemetry {
+    margin-top: -0.65rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .rts-stat-tile {
+    padding: 0.5rem 0.55rem;
+  }
+
+  .rts-stat-val {
+    font-size: 1.05rem;
+  }
+
+  .rts-stat-lbl {
+    font-size: 0.7rem;
+  }
+
+  .rts-compact-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .rts-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+
+  .rts-hero-actions .rts-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.83rem;
+    text-align: center;
+  }
+
+  .rts-hero-actions .rts-btn-outline {
+    grid-column: 1 / -1;
+  }
+}
