@@ -254,7 +254,12 @@ def run_sentinel(cfg, issues):
             body += ["", "### 建议处理分类（处理时勾选）", "- [ ] 数值直接修改（生成源/data 中的字段）",
                      "- [ ] 需要人工判断（推荐、Tier、路线、机制解释）", "- [ ] 可能需要新建页面（进 01 题库评估）",
                      "- [ ] 无需改动（说明原因）", handoff(cfg, "weihu")]
-            title_hint = rows[0]["title"][:60] if rows else fp
+            if rows:
+                title_hint = re.sub(r"\s+", " ", rows[0]["title"]).strip()[:60]
+            elif len(fp) > 64 or "\n" in fp or "\r" in fp:
+                title_hint = "json-" + hashlib.sha256(fp.encode("utf-8")).hexdigest()[:12]
+            else:
+                title_hint = fp
             url = issues.create(f"[哨兵] {src['id']} 有更新：{title_hint}", "\n".join(body), label, key, state)
             changes = body[body.index("### 变化") + 1: body.index("### 可能受影响的页面") - 1]
             note(f"{src.get('name', src['id'])} 有更新", url,
