@@ -45,7 +45,7 @@
   "latest_updates": [
     {
       "date": "2026-12-28",
-      "title": "Codes Verification & Eleven Games Mix-Up Warning ({active_code_count} Active)",
+      "title": "Codes Check & Eleven Games Mix-Up Warning ({code_status_short})",
       "href": "/realistic-truck-simulator/codes/"
     },
     {
@@ -67,7 +67,7 @@
       "file": "realistic-truck-simulator/index.html",
       "title": "Realistic Truck Simulator Guide & Wiki (Roblox)",
       "h1": "Realistic Truck Simulator Guide & Wiki",
-      "description": "Roblox Realistic Truck Simulator (Driving Mania) guide: {active_code_count} active codes check, all {for_sale_pass_count} game passes ({total_robux_fmt} R$), {badge_count} badges funnel, and truck unlocks.",
+      "description": "Roblox Realistic Truck Simulator (Driving Mania) guide: {code_status_short} codes check, all {for_sale_pass_count} game passes ({total_robux_fmt} R$), {badge_count} badges funnel, and truck unlocks.",
       "nav_label": "Overview",
       "nav": true,
       "footer": true,
@@ -88,7 +88,7 @@
       "file": "realistic-truck-simulator/codes/index.html",
       "title": "Realistic Truck Simulator Codes (Dec 2026)",
       "h1": "Realistic Truck Simulator Codes",
-      "description": "Realistic Truck Simulator Roblox codes status ({active_code_count} active on Dec 28, 2026), why RTSBACK fails (wrong game), official Driving Mania channels, and free cash tips.",
+      "description": "Realistic Truck Simulator Roblox codes status ({code_status_short} in checked Roblox sources on Dec 28, 2026), Eleven Games mix-ups, Driving Mania channels, and cash tips.",
       "nav_label": "Codes",
       "nav": true,
       "footer": true,

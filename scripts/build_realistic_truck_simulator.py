@@ -162,6 +162,7 @@ def compute_metrics(game: dict) -> dict:
         "top_rig_awarded": int(top_rig_badge["awarded"]) if top_rig_badge else 0,
         "like_ratio_fmt": f"{like_ratio:.1f}%",
         "active_code_count": len(active_codes),
+        "code_status_short": f"{len(active_codes)} Active" if len(active_codes) > 0 else "0 Listed",
         "wrong_code_count": len(wrong_codes),
         "truck_count": len(game["confirmed_trucks"]),
         "visits_fmt": f"{int(meta['visits_snapshot']):,}",
@@ -171,22 +172,29 @@ def compute_metrics(game: dict) -> dict:
 
 
 def resolve_presets(game: dict) -> list[dict]:
-    """Derive every budget preset's slugs, exact integer Robux sum, and label from live gamepasses."""
+    """Derive every budget preset's slugs, exact integer Robux sum, label, and note from live on-sale gamepasses."""
     for_sale = [p for p in game["gamepasses"] if p.get("for_sale") and p.get("price_robux") is not None]
     by_slug = {p["slug"]: p for p in for_sale}
     resolved = []
     for pr in game["budget_presets"]:
         if pr.get("select_all_for_sale"):
             slugs = [p["slug"] for p in for_sale]
+            cost = sum(pass_price(by_slug[s]) for s in slugs)
+            note = f"Selects all {len(slugs)} currently on-sale game passes ({cost:,} R$ total)."
         else:
             raw_slugs = pr.get("slugs", [])
             if raw_slugs:
-                slugs = [s for s in raw_slugs if s in by_slug]
-                if not slugs:
+                # Drop preset completely if any constituent pass is removed or taken off-sale
+                if not all(s in by_slug for s in raw_slugs):
                     continue
+                slugs = list(raw_slugs)
+                cost = sum(pass_price(by_slug[s]) for s in slugs)
+                names = [f"{by_slug[s]['name']} ({pass_price_fmt(by_slug[s])})" for s in slugs]
+                note = "Selects " + " + ".join(names) + f" ({cost:,} R$ total)."
             else:
                 slugs = []
-        cost = sum(pass_price(by_slug[s]) for s in slugs)
+                cost = 0
+                note = pr["note"]
         label = f"{pr['label_base']} ({cost:,} R$)"
         resolved.append(
             {
@@ -194,7 +202,7 @@ def resolve_presets(game: dict) -> list[dict]:
                 "label": label,
                 "slugs": slugs,
                 "cost": cost,
-                "note": pr["note"],
+                "note": note,
             }
         )
     return resolved
@@ -209,6 +217,7 @@ def fmt_tpl(text: str, m: dict) -> str:
         total_robux_fmt=m["total_robux_fmt"],
         badge_count=m["badge_count"],
         active_code_count=m["active_code_count"],
+        code_status_short=m["code_status_short"],
         wrong_code_count=m["wrong_code_count"],
         truck_count=m["truck_count"],
     )
@@ -404,12 +413,22 @@ def build_passes_faq(game: dict, m: dict) -> list[dict]:
                 "a": f"{p_over['name']} ({pass_price_fmt(p_over)}) unlocks Max Oversize contracts at any driver level, including whole houses, space rockets, cranes, and jets.",
             }
         )
-    items.append(
-        {
-            "q": "Why is the Starter Pack not purchasable on the Roblox game pass page?",
-            "a": "Driving Mania created the Starter Pack ($5,000 cash, 24h X2 Cash, Corvane T460, and +5 driver levels) on December 17, 2026 (last updated December 18, 2026 UTC), and the public Roblox Game Pass API currently marks it Off-Sale with price null.",
-        }
-    )
+    p_starter = find_pass(game, "starter-pack")
+    if p_starter:
+        if p_starter.get("for_sale") and p_starter.get("price_robux") is not None:
+            items.append(
+                {
+                    "q": f"How much is the {p_starter['name']} bundle?",
+                    "a": f"{p_starter['name']} is currently on sale for {pass_price_fmt(p_starter)} (updated {p_starter.get('updated_utc', p_starter['updated'])}): {p_starter['official_summary']}",
+                }
+            )
+        else:
+            items.append(
+                {
+                    "q": f"Why is the {p_starter['name']} not purchasable on the Roblox game pass page?",
+                    "a": f"Driving Mania created {p_starter['name']} ({p_starter['official_summary']}) on {p_starter['created']} (last updated {p_starter.get('updated_utc', p_starter['updated'])}), and the public Roblox Game Pass API currently marks it Off-Sale with price null.",
+                }
+            )
     return items
 
 
@@ -430,7 +449,7 @@ def build_badges_faq(game: dict, m: dict) -> list[dict]:
         },
         {
             "q": f"Do any of the {m['badge_count']} official badge descriptions require Robux game passes?",
-            "a": f"None of the {m['badge_count']} official badge descriptions list a Robux pass requirement (such as Police Access or audio passes); every badge tracks deliveries, parking, customization, earnings, map discovery, or owning the Vanguard V9.",
+            "a": f"None of the {m['badge_count']} official badge descriptions list a Robux pass requirement (such as Police Access or audio passes); every badge tracks joining the game (Welcome!), deliveries, parking, customization, earnings, map discovery, or owning the Vanguard V9.",
         },
     ]
 
@@ -728,7 +747,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
             <span>Guide Updated {esc(page['updated'])}</span>
           </p>
           <div class="rts-hero-actions">
-            <a class="rts-btn rts-btn-primary" href="/realistic-truck-simulator/codes/">Check Codes ({m['active_code_count']} Active)</a>
+            <a class="rts-btn rts-btn-primary" href="/realistic-truck-simulator/codes/">Check Codes ({esc(m['code_status_short'])})</a>
             <a class="rts-btn rts-btn-secondary" href="/realistic-truck-simulator/gamepasses/">Plan Robux Passes</a>
             <a class="rts-btn rts-btn-outline" href="{esc(meta['canonical_roblox_url'])}" target="_blank" rel="noopener noreferrer">Play on Roblox</a>
           </div>
@@ -779,7 +798,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
             <a class="rts-task-card is-featured" href="/realistic-truck-simulator/codes/">
               {icon_codes}
               <div class="rts-task-card-body">
-                <span class="rts-task-kicker">Updated {esc(game['codes']['checked_date'])} · {m['active_code_count']} Active</span>
+                <span class="rts-task-kicker">Updated {esc(game['codes']['checked_date'])} · {esc(m['code_status_short'])}</span>
                 <h3>Realistic Truck Simulator Codes &amp; Mix-Up Check</h3>
                 <p>Checked code status plus why RTSBACK and MondayUpdate belong to Eleven Games&rsquo; separate Roblox Truck Simulator rather than Driving Mania&rsquo;s experience.</p>
               </div>
@@ -838,7 +857,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
             <div class="rts-preview-top">
               {img_tag(root, "/assets/realistic-truck-simulator/passes/pass-x2-cash.webp", "", cls="rts-item-icon-sm")}
               <div>
-                <h3>Codes Status: {m['active_code_count']} Active</h3>
+                <h3>Codes Status: {esc(m['code_status_short'])}</h3>
                 <span class="rts-tag rts-tag-warn">Beware Eleven Games Codes</span>
               </div>
             </div>
@@ -955,7 +974,7 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
             '                <td><strong>No verified active codes</strong></td>\n'
             '                <td>No active promo code was found in Driving Mania&rsquo;s checked Roblox experience description or community page.</td>\n'
             f'                <td>{esc(codes["checked_date"])}</td>\n'
-            f'                <td><span class="rts-tag rts-tag-warn">0 Active</span></td>\n'
+            f'                <td><span class="rts-tag rts-tag-warn">0 Listed</span></td>\n'
             "              </tr>"
         ]
 
@@ -991,7 +1010,7 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
       <h1>{esc(page['h1'])}</h1>
       <p class="rts-meta-line">
         <span>mywintercar.com · Updated {esc(page['updated'])}</span>
-        <span class="rts-meta-pill">{m['active_code_count']} active codes · verified {esc(codes['checked_date'])}</span>
+        <span class="rts-meta-pill">{esc(m['code_status_short'])} in checked Roblox sources · {esc(codes['checked_date'])}</span>
         <span class="rts-meta-pill">Place ID {meta['place_id']}</span>
       </p>
       <div class="rts-answer-box">
@@ -1600,7 +1619,7 @@ def update_home_more_games(root: Path, m: dict) -> None:
         "alt": "Red American semi hauling a white blue-striped trailer along a sunset coastal highway in Realistic Truck Simulator",
         "title": "Realistic Truck Simulator Guide Hub",
         "summary": (
-            f"Roblox Driving Mania hub: checked codes status ({m['active_code_count']} active + Eleven Games mix-up warning), "
+            f"Roblox Driving Mania hub: checked codes status ({m['code_status_short']} + Eleven Games mix-up warning), "
             f"all {m['for_sale_pass_count']} game passes ({m['total_robux_fmt']} R$) planner, and {m['badge_count']}-badge Vanguard V9 tracker."
         ),
         "cta": "Open Realistic Truck Simulator Hub",
@@ -1787,8 +1806,8 @@ def verify_outputs(root: Path, pages_cfg: dict, game: dict, m: dict) -> None:
         raise RuntimeError("Badges status line count mismatch")
 
     codes_html = (root / "realistic-truck-simulator" / "codes" / "index.html").read_text(encoding="utf-8")
-    if f"{m['active_code_count']} active codes" not in codes_html:
-        raise RuntimeError("Codes page active count mismatch")
+    if f"{m['code_status_short']} in checked Roblox sources" not in codes_html:
+        raise RuntimeError("Codes page status pill mismatch")
 
     for pg in pages_cfg["pages"]:
         fp = root / pg["file"]
@@ -1921,7 +1940,17 @@ def run_self_test() -> None:
         if "TESTHAUL2026" not in codes_html or 'data-copy-text="TESTHAUL2026"' not in codes_html:
             raise RuntimeError("Mutation test failed: active code row or copy button missing")
 
-    print("build_realistic_truck_simulator.py --self-test PASS (4-axis add/remove/reprice pass + badge + code mutation assertions verified)")
+    # 5th axis: taking Infinite Fuel off-sale must drop Long-Haul Trio preset completely (no mismatched 'Trio' with 2 passes)
+    off_inf_game = copy.deepcopy(game)
+    for p in off_inf_game["gamepasses"]:
+        if p["slug"] == "infinite-fuel":
+            p["for_sale"] = False
+            p["price_robux"] = None
+    off_inf_presets = resolve_presets(off_inf_game)
+    if any(p["id"] == "long-haul-combo" for p in off_inf_presets):
+        raise RuntimeError(f"Mutation test failed: Long-Haul Trio survived after Infinite Fuel went off-sale: {off_inf_presets}")
+
+    print("build_realistic_truck_simulator.py --self-test PASS (5-axis add/remove/reprice/off-sale pass + badge + code mutation assertions verified)")
 
 
 def main() -> int:
