@@ -141,6 +141,10 @@
       return parts.join(" ").toLowerCase();
     }
 
+    var defaultEmptyNote =
+      (summaryNoteEl && summaryNoteEl.getAttribute("data-empty-note")) ||
+      "No Robux passes selected; core deliveries remain playable without purchasing passes.";
+
     function updateBudgetSummary(customNote) {
       var selectedNames = [];
       var totalRobux = 0;
@@ -160,7 +164,7 @@
         if (customNote) {
           summaryNoteEl.textContent = customNote;
         } else if (selectedNames.length === 0) {
-          summaryNoteEl.textContent = "No Robux passes selected. You can complete all 12 badges free-to-play.";
+          summaryNoteEl.textContent = defaultEmptyNote;
         } else {
           summaryNoteEl.textContent = "Selected: " + selectedNames.join(" + ") + ".";
         }

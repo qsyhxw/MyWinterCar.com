@@ -68,8 +68,22 @@ body.rts-theme *::after {
 :where(body.rts-theme) button:focus-visible,
 :where(body.rts-theme) input:focus-visible,
 :where(body.rts-theme) select:focus-visible {
+  outline: 3px solid var(--rts-navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px var(--rts-navy);
+}
+
+.rts-header a:focus-visible,
+.rts-header button:focus-visible,
+.rts-hero a:focus-visible,
+.rts-hero button:focus-visible,
+.rts-summary-strip a:focus-visible,
+.rts-summary-strip button:focus-visible,
+.rts-footer a:focus-visible,
+.rts-footer button:focus-visible {
   outline: 3px solid var(--rts-gold);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--rts-navy), 0 0 0 5px var(--rts-gold);
 }
 
 .rts-skip {

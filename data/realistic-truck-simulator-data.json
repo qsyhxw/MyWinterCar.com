@@ -14,11 +14,11 @@
     "created_date": "2026-12-06",
     "last_game_update": "2026-12-27",
     "snapshot_date": "2026-12-28",
-    "snapshot_utc": "2026-12-28 03:05 UTC",
+    "snapshot_utc": "2026-12-28 03:07 UTC",
     "playing_snapshot": 1748,
-    "visits_snapshot": 1735806,
-    "favorites_snapshot": 7774,
-    "up_votes": 2803,
+    "visits_snapshot": 1736239,
+    "favorites_snapshot": 7775,
+    "up_votes": 2804,
     "down_votes": 362,
     "max_players": 18,
     "map_areas_count": 12,
@@ -34,25 +34,25 @@
         "code": "RTSBACK",
         "claimed_reward": "500,000 Cash",
         "actual_game": "Roblox Truck Simulator (by Eleven Games)",
-        "why_invalid": "Belongs to Eleven Games' older Roblox Truck Simulator, not Driving Mania's Realistic Truck Simulator (Place ID 90306286578961)."
+        "why_invalid": "Listed for Eleven Games' older Roblox Truck Simulator rather than Driving Mania's Realistic Truck Simulator (Place ID 90306286578961)."
       },
       {
         "code": "MondayUpdate",
         "claimed_reward": "125,000 Cash",
         "actual_game": "Roblox Truck Simulator (by Eleven Games)",
-        "why_invalid": "Legacy cash code from Eleven Games; rejected in Driving Mania's experience."
+        "why_invalid": "Historical cash code published for Eleven Games' separate experience, not Driving Mania's Place ID 90306286578961."
       },
       {
         "code": "Welcome",
         "claimed_reward": "125,000 Cash",
         "actual_game": "Roblox Truck Simulator (by Eleven Games)",
-        "why_invalid": "Starter code for the Eleven Games title, not this experience."
+        "why_invalid": "Starter code from Eleven Games' Roblox Truck Simulator list, not Driving Mania's experience."
       },
       {
         "code": "ElevenGames",
         "claimed_reward": "125,000 Cash",
         "actual_game": "Roblox Truck Simulator (by Eleven Games)",
-        "why_invalid": "Developer-name code for Eleven Games; Driving Mania has not released a matching group code yet."
+        "why_invalid": "Developer-name code for Eleven Games; this experience is created by Driving Mania."
       }
     ]
   },
@@ -70,7 +70,7 @@
       "updated": "2026-12-19",
       "icon": "/assets/realistic-truck-simulator/passes/pass-x2-cash.webp",
       "official_summary": "Double the cash from every delivery, forever. Stacks with the 2x Cash boost.",
-      "who_should_buy": "First buy for any spender. Cuts the $100,000 Money Maker badge and Vanguard V9 grind in half, and compounds when paired with a 2x Cash boost.",
+      "who_should_buy": "Strongest progression multiplier per Robux: permanently doubles delivery cash and stacks with the in-game 2x Cash boost.",
       "stacks_note": "Confirmed to stack with the in-game 2x Cash boost."
     },
     {
@@ -86,7 +86,7 @@
       "updated": "2026-12-13",
       "icon": "/assets/realistic-truck-simulator/passes/pass-infinite-fuel.webp",
       "official_summary": "Never stop for diesel again: every truck you drive keeps a full tank, forever.",
-      "who_should_buy": "Strong convenience pick for long-haul convoys and the 12-area Explorer route where running dry breaks delivery momentum.",
+      "who_should_buy": "Convenience pick for long-haul convoys and 12-area map touring without stopping for diesel.",
       "stacks_note": "Applies to every truck you drive permanently."
     },
     {
@@ -102,7 +102,7 @@
       "updated": "2026-12-13",
       "icon": "/assets/realistic-truck-simulator/passes/pass-max-oversize.webp",
       "official_summary": "Haul the craziest loads in the game: whole houses, space rockets, cranes and jets! Unlocks Max Oversize jobs at any level.",
-      "who_should_buy": "Skip-the-grind pick if you want immediate access to whole houses, space rockets, cranes, and jets without leveling first.",
+      "who_should_buy": "Early-access pick if you want to haul whole houses, space rockets, cranes, and jets at any driver level.",
       "stacks_note": "Bypasses the level requirement for Max Oversize jobs."
     },
     {
@@ -118,7 +118,7 @@
       "updated": "2026-12-13",
       "icon": "/assets/realistic-truck-simulator/passes/pass-k200-truck.webp",
       "official_summary": "The Kestrel K200 long-nose flagship: takes Heavy loads and pays +10% on every job. Yours at any level, no cash needed.",
-      "who_should_buy": "Best early-to-midgame rig shortcut. Grants a Heavy-load capable flagship immediately at level 1 with a permanent +10% job payout bonus.",
+      "who_should_buy": "Early rig shortcut: grants a Heavy-load capable long-nose truck at any level with zero in-game cash cost and +10% pay per job.",
       "stacks_note": "Instant unlock with zero in-game cash cost; adds +10% per job."
     },
     {
@@ -134,7 +134,7 @@
       "updated": "2026-12-13",
       "icon": "/assets/realistic-truck-simulator/passes/pass-police-access.webp",
       "official_summary": "Join the highway patrol: spawn a police car with flashing lights, pull trucks over and carry a taser that stops drivers in their tracks.",
-      "who_should_buy": "Buy only if you want law-enforcement roleplay on 18-player servers. Does not accelerate freight cash or delivery badge counts.",
+      "who_should_buy": "Roleplay-only pick for 18-player servers; its official description lists patrol tools rather than delivery payout bonuses.",
       "stacks_note": "Unlocks patrol cruiser, lights, traffic stops, and driver taser."
     },
     {
@@ -150,7 +150,7 @@
       "updated": "2026-12-21",
       "icon": "/assets/realistic-truck-simulator/passes/pass-truck-radio.webp",
       "official_summary": "Music on the road: 5 radio stations in every truck you drive, or play any audio ID you like. Heard in and around your truck.",
-      "who_should_buy": "Pure atmosphere and convoy fun. Great after X2 Cash if you run long highway sessions with friends.",
+      "who_should_buy": "Audio customization for convoys: 5 built-in stations plus custom audio IDs.",
       "stacks_note": "5 built-in stations plus custom Roblox audio IDs."
     },
     {
@@ -166,7 +166,7 @@
       "updated": "2026-12-27",
       "icon": "/assets/realistic-truck-simulator/passes/pass-custom-horns.webp",
       "official_summary": "Change the horn on every truck you drive: train, ship, fire engine, La Cucaracha, goat and more, or use any audio ID you like. Plays for up to 8 seconds.",
-      "who_should_buy": "Cheapest pass in the store (49 R$). Strictly cosmetic novelty for convoy signaling.",
+      "who_should_buy": "Lowest-priced cosmetic pass in the store; strictly horn presets and custom audio IDs.",
       "stacks_note": "Built-in presets plus custom audio IDs (max 8 seconds per blast)."
     },
     {
@@ -174,53 +174,55 @@
       "id": 2129694322,
       "name": "Starter Pack",
       "for_sale": false,
-      "price_robux": 0,
+      "price_robux": null,
       "category": "retired",
       "category_label": "Off-Sale Bundle",
       "priority_tier": "Off-Sale",
       "created": "2026-12-17",
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
+      "updated_utc": "2026-12-18T03:43:24.474Z",
       "icon": "/assets/realistic-truck-simulator/passes/pass-starter-pack.webp",
       "official_summary": "$5,000 cash, X2 Cash for 24 hours, the Corvane T460 truck and +5 driver levels. One-time pack.",
-      "who_should_buy": "Currently marked Off-Sale in the Roblox Game Pass API (price null) as of December 28, 2026. Check the in-game shop popup if Driving Mania offers it via an in-experience prompt.",
+      "who_should_buy": "Currently marked Off-Sale in the public Roblox Game Pass API (price null) as of December 28, 2026.",
       "stacks_note": "One-time pack; off-sale in the public web Game Pass catalog."
     }
   ],
   "budget_presets": [
     {
       "id": "free",
-      "label": "Free-to-Play (0 R$)",
+      "label_base": "Free-to-Play",
       "slugs": [],
-      "note": "All 12 badges and core freight progression remain playable without buying Robux passes; expect normal diesel stops and standard payout rates."
+      "note": "No Robux passes selected; core freight deliveries remain playable without purchasing game passes."
     },
     {
-      "id": "budget-99",
-      "label": "Best Under 100 R$ (99 R$)",
+      "id": "budget-x2",
+      "label_base": "Cash Multiplier Only",
       "slugs": ["x2-cash"],
-      "note": "X2 Cash alone delivers the highest Robux-to-progression ratio in the game and stacks with 2x Cash boosts."
+      "note": "Selects X2 Cash alone for permanent doubled delivery cash that stacks with the 2x Cash boost."
     },
     {
-      "id": "hauler-448",
-      "label": "Fast Freight Grind (448 R$)",
+      "id": "hauler-combo",
+      "label_base": "Income + Heavy Rig",
       "slugs": ["x2-cash", "k200-truck"],
-      "note": "Combines permanent X2 Cash with the Kestrel K200 (+10% job pay + Heavy loads at any level) to speed up Money Maker and Top Rig."
+      "note": "Combines permanent X2 Cash with the Kestrel K200 (+10% job pay and Heavy loads at any level)."
     },
     {
-      "id": "oversize-647",
-      "label": "No-Stop Heavy Hauler (647 R$)",
+      "id": "long-haul-combo",
+      "label_base": "Long-Haul Trio",
       "slugs": ["x2-cash", "infinite-fuel", "k200-truck"],
-      "note": "Eliminates diesel stops while keeping doubled cash and the Kestrel K200 flagship for long routes and 12-area exploration."
+      "note": "Adds Infinite Fuel alongside X2 Cash and Kestrel K200 so you never stop for diesel."
     },
     {
-      "id": "police-499",
-      "label": "Highway Patrol Only (499 R$)",
+      "id": "police-only",
+      "label_base": "Highway Patrol Only",
       "slugs": ["police-access"],
-      "note": "Dedicated patrol cruiser, flashing lights, traffic pull-overs, and taser roleplay without buying freight passes."
+      "note": "Selects Police Access for patrol cruiser, flashing lights, traffic stops, and driver taser roleplay."
     },
     {
       "id": "all-passes",
-      "label": "Full Store Bundle",
-      "slugs": ["x2-cash", "infinite-fuel", "max-oversize", "k200-truck", "police-access", "truck-radio", "custom-horns"],
+      "label_base": "Full On-Sale Store",
+      "select_all_for_sale": true,
+      "slugs": [],
       "note": "Selects every currently on-sale game pass in Driving Mania's public store."
     }
   ],
@@ -236,7 +238,7 @@
       "awarded": 612092,
       "past_day": 309486,
       "icon": "/assets/realistic-truck-simulator/badges/badge-welcome.webp",
-      "how_to_unlock": "Awarded automatically on your first session join. Acts as the baseline player pool for comparing every later badge conversion rate."
+      "how_to_unlock": "Awarded upon joining the experience. Used as the baseline denominator (Awarded / Welcome! awarded) for comparing cumulative badge ratios."
     },
     {
       "slug": "first-delivery",
@@ -249,7 +251,7 @@
       "awarded": 368688,
       "past_day": 187643,
       "icon": "/assets/realistic-truck-simulator/badges/badge-first-delivery.webp",
-      "how_to_unlock": "Pick any short starting contract, hook up your trailer, follow the highway route, and drop the cargo at the destination bay."
+      "how_to_unlock": "Take a starting cargo contract, haul the trailer to the marked destination, and complete your first drop-off."
     },
     {
       "slug": "new-wheels",
@@ -262,7 +264,7 @@
       "awarded": 350969,
       "past_day": 179228,
       "icon": "/assets/realistic-truck-simulator/badges/badge-new-wheels.webp",
-      "how_to_unlock": "Save your early delivery earnings and purchase your first upgraded truck from the in-game dealership."
+      "how_to_unlock": "Save early delivery cash and purchase your first upgraded truck."
     },
     {
       "slug": "perfect-park",
@@ -275,7 +277,7 @@
       "awarded": 344306,
       "past_day": 181096,
       "icon": "/assets/realistic-truck-simulator/badges/badge-perfect-park.webp",
-      "how_to_unlock": "Line your cab and trailer straight before entering the striped drop zone, slow down early, and center the trailer cleanly inside the bay lines."
+      "how_to_unlock": "Straighten your truck and trailer before entering the delivery bay and position the trailer cleanly inside the marked lines for a Perfect grade."
     },
     {
       "slug": "five-star-driver",
@@ -288,7 +290,7 @@
       "awarded": 327050,
       "past_day": 171654,
       "icon": "/assets/realistic-truck-simulator/badges/badge-five-star-driver.webp",
-      "how_to_unlock": "Keep your truck and cargo clean from collisions, watch speed and diesel on route, and finish with a clean trailer park to earn a full 5-star rating."
+      "how_to_unlock": "Drive carefully to avoid collisions and finish the drop cleanly to earn a 5-star delivery score."
     },
     {
       "slug": "custom-ride",
@@ -301,7 +303,7 @@
       "awarded": 21065,
       "past_day": 9194,
       "icon": "/assets/realistic-truck-simulator/badges/badge-custom-ride.webp",
-      "how_to_unlock": "Open truck customization on an owned rig and apply a paint or visual change. Only 3.4% of players reach this milestone, making it the first major drop-off point."
+      "how_to_unlock": "Apply a customization change to an owned truck. Cumulative ratio drops sharply here compared with the first five badges."
     },
     {
       "slug": "heavy-hauler",
@@ -314,7 +316,7 @@
       "awarded": 11002,
       "past_day": 5349,
       "icon": "/assets/realistic-truck-simulator/badges/badge-heavy-hauler.webp",
-      "how_to_unlock": "Unlock oversize contracts through driver leveling (or immediately via the Max Oversize game pass) and haul a wide/heavy trailer such as construction equipment or a house to destination."
+      "how_to_unlock": "Complete an oversize cargo delivery once oversize jobs unlock through progression (or via the Max Oversize pass at any level)."
     },
     {
       "slug": "money-maker",
@@ -327,7 +329,7 @@
       "awarded": 6883,
       "past_day": 2828,
       "icon": "/assets/realistic-truck-simulator/badges/badge-money-maker.webp",
-      "how_to_unlock": "Accumulate $100,000 in lifetime delivery payouts. Prioritize longer routes and heavy/oversize contracts once unlocked; X2 Cash (99 R$) and Kestrel K200 (+10% pay) speed this up substantially."
+      "how_to_unlock": "Reach $100,000 in cumulative delivery earnings across completed contracts."
     },
     {
       "slug": "road-regular",
@@ -340,7 +342,7 @@
       "awarded": 2873,
       "past_day": 1114,
       "icon": "/assets/realistic-truck-simulator/badges/badge-road-regular.webp",
-      "how_to_unlock": "Complete 25 total contracts. If you are chasing count faster than cash, chain shorter turnaround deliveries before switching back to long-haul contracts."
+      "how_to_unlock": "Complete 25 cumulative cargo deliveries."
     },
     {
       "slug": "explorer",
@@ -353,7 +355,7 @@
       "awarded": 598,
       "past_day": 243,
       "icon": "/assets/realistic-truck-simulator/badges/badge-explorer.webp",
-      "how_to_unlock": "Drive into every one of the 12 map zones. Pick delivery destinations in unvisited regions rather than repeating the same highway corridor, and watch diesel before venturing into remote zones."
+      "how_to_unlock": "Visit all 12 map areas. Taking delivery routes into unvisited zones and keeping diesel topped up helps cover the full map."
     },
     {
       "slug": "top-rig",
@@ -366,7 +368,7 @@
       "awarded": 66,
       "past_day": 17,
       "icon": "/assets/realistic-truck-simulator/badges/badge-top-rig.webp",
-      "how_to_unlock": "Save delivery earnings across mid-tier and heavy contracts to buy the Vanguard V9 flagship sleeper rig. Only 66 players worldwide held this badge in the December 28 snapshot."
+      "how_to_unlock": "Purchase and own the Vanguard V9 truck. Only 66 players held this badge in the December 28, 2026 API snapshot."
     },
     {
       "slug": "king-of-deliveries",
@@ -379,7 +381,7 @@
       "awarded": 29,
       "past_day": 9,
       "icon": "/assets/realistic-truck-simulator/badges/badge-king-of-deliveries.webp",
-      "how_to_unlock": "Complete 100 cumulative cargo deliveries. Currently the rarest badge in Realistic Truck Simulator (29 total earners as of December 28, 2026)."
+      "how_to_unlock": "Complete 100 cumulative cargo deliveries. Currently the lowest earner count in Realistic Truck Simulator (29 total earners on December 28, 2026)."
     }
   ],
   "confirmed_trucks": [
@@ -387,21 +389,21 @@
       "name": "Corvane T460",
       "role": "Early Upgrade Rig",
       "source_type": "Official Starter Pack listing",
-      "access": "Included in the off-sale Starter Pack bundle alongside $5,000 cash and +5 driver levels; in-game dealership price is not published in the public API.",
+      "access": "Named in the off-sale Starter Pack description alongside $5,000 cash and +5 driver levels; in-game dealership price is not published in the public API.",
       "icon": "/assets/realistic-truck-simulator/badges/badge-new-wheels.webp"
     },
     {
       "name": "Kestrel K200",
       "role": "Long-Nose Heavy Flagship",
-      "source_type": "Official K200 Truck Game Pass (349 R$)",
-      "access": "Instant unlock via K200 Truck Game Pass (349 R$) at any driver level with zero in-game cash cost. Officially handles Heavy loads and pays +10% on every job.",
+      "source_type": "Official K200 Truck Game Pass",
+      "access": "Unlocked via the K200 Truck Game Pass at any driver level with zero in-game cash cost. Officially handles Heavy loads and pays +10% on every job.",
       "icon": "/assets/realistic-truck-simulator/passes/pass-k200-truck.webp"
     },
     {
       "name": "Vanguard V9",
       "role": "Endgame Sleeper Flagship",
       "source_type": "Official Top Rig Badge (ID 2932394936425374)",
-      "access": "Endgame progression milestone tied to the Top Rig badge (66 total owners on Dec 28, 2026). Official badge artwork shows a white aerodynamic high-roof sleeper semi.",
+      "access": "Tied to the Top Rig badge (66 total earners on Dec 28, 2026). Official badge artwork shows a white aerodynamic high-roof sleeper semi.",
       "icon": "/assets/realistic-truck-simulator/badges/badge-top-rig.webp"
     }
   ],
@@ -410,25 +412,25 @@
       "title": "Realistic Truck Simulator (This Guide)",
       "developer": "Driving Mania (Roblox Group 367177892)",
       "platform": "Roblox (Place ID 90306286578961)",
-      "distinguishing_details": "Created Dec 6, 2026; 18-player convoy servers, diesel refueling, 12 map areas, Police Access pass, Kestrel K200 & Vanguard V9, 0 active codes as of Dec 28, 2026."
+      "distinguishing_details": "Created Dec 6, 2026; 18-player convoy servers, diesel refueling, 12 map areas, Police Access pass, Kestrel K200 & Vanguard V9; no active codes listed in the official description on Dec 28, 2026."
     },
     {
       "title": "Roblox Truck Simulator",
       "developer": "Eleven Games",
       "platform": "Roblox (separate older experience)",
-      "distinguishing_details": "Uses cash codes such as RTSBACK, MondayUpdate, Welcome, and ElevenGames. None of those codes work in Driving Mania's Realistic Truck Simulator."
+      "distinguishing_details": "Separate experience whose historical code lists include RTSBACK, MondayUpdate, Welcome, and ElevenGames."
     },
     {
       "title": "TRUCK! Realistic Vehicle Simulator",
       "developer": "Shift Works / EmreX0909",
       "platform": "Roblox (separate experience)",
-      "distinguishing_details": "Different Roblox vehicle physics game with separate cars, controls, and progression."
+      "distinguishing_details": "Different Roblox vehicle physics game with separate vehicles, controls, and progression."
     },
     {
       "title": "Euro Truck Simulator 2 / Drive Real Truck Simulator",
       "developer": "SCS Software (PC) / Mobile Studios (Android/iOS)",
       "platform": "Steam PC / Google Play / App Store",
-      "distinguishing_details": "Standalone paid PC or Android/iOS apps. Realistic Truck Simulator by Driving Mania is played strictly inside the Roblox client."
+      "distinguishing_details": "Standalone paid PC or Android/iOS apps. Realistic Truck Simulator by Driving Mania runs inside the Roblox client."
     }
   ]
 }

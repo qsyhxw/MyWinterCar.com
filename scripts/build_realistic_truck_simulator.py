@@ -104,19 +104,38 @@ def img_tag(root: Path, src: str, alt: str, *, eager: bool = False, cls: str = "
     return "<img " + " ".join(attrs) + ">"
 
 
+def pass_price(gp: dict) -> int:
+    val = gp.get("price_robux")
+    return int(val) if isinstance(val, (int, float)) else 0
+
+
+def pass_price_fmt(gp: dict) -> str:
+    if not gp.get("for_sale") or gp.get("price_robux") is None:
+        return "Off-Sale"
+    return f"{int(gp['price_robux']):,} R$"
+
+
+def find_pass(game: dict, slug: str) -> dict | None:
+    return next((p for p in game["gamepasses"] if p["slug"] == slug), None)
+
+
+def find_badge(game: dict, slug: str) -> dict | None:
+    return next((b for b in game["badges"] if b["slug"] == slug), None)
+
+
 def compute_metrics(game: dict) -> dict:
     meta = game["meta"]
     passes = game["gamepasses"]
-    for_sale_passes = [p for p in passes if p.get("for_sale")]
-    off_sale_passes = [p for p in passes if not p.get("for_sale")]
-    total_robux = sum(int(p["price_robux"]) for p in for_sale_passes)
-    min_robux = min((int(p["price_robux"]) for p in for_sale_passes), default=0)
-    max_robux = max((int(p["price_robux"]) for p in for_sale_passes), default=0)
+    for_sale_passes = [p for p in passes if p.get("for_sale") and p.get("price_robux") is not None]
+    off_sale_passes = [p for p in passes if not p.get("for_sale") or p.get("price_robux") is None]
+    total_robux = sum(pass_price(p) for p in for_sale_passes)
+    min_pass = min(for_sale_passes, key=pass_price) if for_sale_passes else None
+    max_pass = max(for_sale_passes, key=pass_price) if for_sale_passes else None
 
     badges = game["badges"]
     welcome_awarded = max((int(b["awarded"]) for b in badges if b["slug"] == "welcome"), default=1)
     rarest_badge = min(badges, key=lambda b: int(b["awarded"])) if badges else None
-    top_rig_badge = next((b for b in badges if b["slug"] == "top-rig"), None)
+    top_rig_badge = find_badge(game, "top-rig")
 
     up = int(meta["up_votes"])
     down = int(meta["down_votes"])
@@ -131,8 +150,10 @@ def compute_metrics(game: dict) -> dict:
         "off_sale_pass_count": len(off_sale_passes),
         "total_robux": total_robux,
         "total_robux_fmt": f"{total_robux:,}",
-        "min_robux": min_robux,
-        "max_robux": max_robux,
+        "min_robux": pass_price(min_pass) if min_pass else 0,
+        "min_pass_name": min_pass["name"] if min_pass else "",
+        "max_robux": pass_price(max_pass) if max_pass else 0,
+        "max_pass_name": max_pass["name"] if max_pass else "",
         "badge_count": len(badges),
         "welcome_awarded": welcome_awarded,
         "rarest_badge_name": rarest_badge["name"] if rarest_badge else "",
@@ -147,6 +168,36 @@ def compute_metrics(game: dict) -> dict:
         "playing_fmt": f"{int(meta['playing_snapshot']):,}",
         "group_members_fmt": f"{int(meta['group_members']):,}",
     }
+
+
+def resolve_presets(game: dict) -> list[dict]:
+    """Derive every budget preset's slugs, exact integer Robux sum, and label from live gamepasses."""
+    for_sale = [p for p in game["gamepasses"] if p.get("for_sale") and p.get("price_robux") is not None]
+    by_slug = {p["slug"]: p for p in for_sale}
+    resolved = []
+    for pr in game["budget_presets"]:
+        if pr.get("select_all_for_sale"):
+            slugs = [p["slug"] for p in for_sale]
+        else:
+            raw_slugs = pr.get("slugs", [])
+            if raw_slugs:
+                slugs = [s for s in raw_slugs if s in by_slug]
+                if not slugs:
+                    continue
+            else:
+                slugs = []
+        cost = sum(pass_price(by_slug[s]) for s in slugs)
+        label = f"{pr['label_base']} ({cost:,} R$)"
+        resolved.append(
+            {
+                "id": pr["id"],
+                "label": label,
+                "slugs": slugs,
+                "cost": cost,
+                "note": pr["note"],
+            }
+        )
+    return resolved
 
 
 def fmt_tpl(text: str, m: dict) -> str:
@@ -214,7 +265,7 @@ def tier_tag_class(tier: str) -> str:
         return "rts-tag rts-tag-best"
     if "high" in t or "uncommon" in t:
         return "rts-tag rts-tag-high"
-    if "role" in t or "rare" in t and "ultra" not in t:
+    if "role" in t or ("rare" in t and "ultra" not in t):
         return "rts-tag rts-tag-role"
     if "ultra" in t or "off" in t:
         return "rts-tag rts-tag-warn"
@@ -224,39 +275,68 @@ def tier_tag_class(tier: str) -> str:
 def build_hub_faq(game: dict, m: dict) -> list[dict]:
     meta = game["meta"]
     codes = game["codes"]
+    p_x2 = find_pass(game, "x2-cash")
+    p_k200 = find_pass(game, "k200-truck")
+    p_pol = find_pass(game, "police-access")
+
     code_ans = (
-        f"No. As of {codes['checked_date']}, Driving Mania has not published any active promo codes for Realistic Truck Simulator (Place ID {meta['place_id']}). Codes like RTSBACK and MondayUpdate belong to Eleven Games' separate Roblox Truck Simulator and do not redeem here."
+        "No verifiable active codes were found in the Roblox experience description or Driving Mania community page as of {date}."
+        .format(date=codes["checked_date"])
+        + " Codes such as RTSBACK and MondayUpdate belong to Eleven Games' separate Roblox Truck Simulator."
         if m["active_code_count"] == 0
-        else f"Yes. There are currently {m['active_code_count']} active codes verified on {codes['checked_date']}. Check our Codes page for the live copy table and redemption details."
+        else f"Yes. There are {m['active_code_count']} listed active codes as of {codes['checked_date']}. Check our Codes page for the copy table."
     )
+
+    if p_x2 and p_k200:
+        best_val_ans = (
+            f"{p_x2['name']} ({pass_price_fmt(p_x2)}) permanently doubles cash from every delivery and stacks with the in-game 2x Cash boost. "
+            f"{p_k200['name']} ({pass_price_fmt(p_k200)}) adds instant Heavy-load eligibility at any level with +10% pay per job."
+        )
+    elif p_x2:
+        best_val_ans = f"{p_x2['name']} ({pass_price_fmt(p_x2)}) permanently doubles cash from every delivery and stacks with the in-game 2x Cash boost."
+    else:
+        best_val_ans = f"Compare all {m['for_sale_pass_count']} currently on-sale passes ({m['total_robux_fmt']} R$ total) in the Game Passes planner."
+
+    police_ans = (
+        f"According to the official store listing, joining the highway patrol to spawn a police car with flashing lights, pull trucks over, and carry a driver taser is tied to the {p_pol['name']} game pass ({pass_price_fmt(p_pol)})."
+        if p_pol
+        else "Check the Game Passes catalog for current highway patrol access rules."
+    )
+
+    rarest_line = (
+        f"As of {meta['snapshot_date']}, {m['rarest_badge_name']} has the lowest total earner count at {m['rarest_badge_awarded']}."
+        if m["rarest_badge_name"]
+        else f"Snapshot checked {meta['snapshot_date']}."
+    )
+
     return [
         {
             "q": "Are there any working Realistic Truck Simulator codes right now?",
             "a": code_ans,
         },
         {
-            "q": "Why do RTSBACK, MondayUpdate, and Welcome not work in Realistic Truck Simulator?",
-            "a": f"Those codes belong to an older Roblox game called Roblox Truck Simulator by Eleven Games. Driving Mania's Realistic Truck Simulator (Place ID {meta['place_id']}) is a separate experience created on {meta['created_date']} and uses its own code list.",
+            "q": "Why do RTSBACK, MondayUpdate, and Welcome not match Realistic Truck Simulator?",
+            "a": f"Those codes come from historical lists for an older Roblox experience named Roblox Truck Simulator by Eleven Games. Driving Mania's Realistic Truck Simulator (Place ID {meta['place_id']}) is a separate experience created on {meta['created_date']}.",
         },
         {
             "q": f"How much do all {m['for_sale_pass_count']} Realistic Truck Simulator game passes cost in total?",
-            "a": f"All {m['for_sale_pass_count']} on-sale passes total {m['total_robux_fmt']} Robux, ranging from {m['min_robux']} R$ (Custom Horns) to {m['max_robux']} R$ (Police Access). The Starter Pack is currently listed off-sale in the public Roblox catalog.",
+            "a": f"All {m['for_sale_pass_count']} currently on-sale passes total {m['total_robux_fmt']} Robux, ranging from {m['min_robux']:,} R$ ({m['min_pass_name']}) to {m['max_robux']:,} R$ ({m['max_pass_name']}). The Starter Pack is currently listed off-sale in the public Roblox catalog.",
         },
         {
-            "q": "Which Realistic Truck Simulator game pass gives the best progression value?",
-            "a": "X2 Cash (99 R$) delivers the best return per Robux because it doubles every delivery payout permanently and stacks with the in-game 2x Cash boost. K200 Truck (349 R$) is the strongest follow-up for instant Heavy loads and +10% job pay.",
+            "q": "Which Realistic Truck Simulator game pass focuses on delivery cash?",
+            "a": best_val_ans,
         },
         {
-            "q": "Can you play as Police in Realistic Truck Simulator without Robux?",
-            "a": "No. Joining the highway patrol to spawn a police car with flashing lights, pull trucks over, and use the driver taser requires the Police Access game pass (499 R$).",
+            "q": "Does joining the Police force require a game pass?",
+            "a": police_ans,
         },
         {
             "q": "Does Realistic Truck Simulator support multiplayer convoys with friends?",
-            "a": f"Yes. Public servers hold up to {meta['max_players']} players, and Driving Mania built the map around running group convoys with friends across long-distance routes.",
+            "a": f"Yes. Public servers hold up to {meta['max_players']} players, and Driving Mania's official description highlights teaming up with friends to organize convoys across the map.",
         },
         {
-            "q": f"How many badges are in Realistic Truck Simulator and which is the rarest?",
-            "a": f"There are {m['badge_count']} official badges in the game. As of {meta['snapshot_date']}, {m['rarest_badge_name']} is the rarest with only {m['rarest_badge_awarded']} total earners, followed closely by Top Rig (Vanguard V9) at {m['top_rig_awarded']} earners.",
+            "q": f"How many badges are in Realistic Truck Simulator and which has the fewest earners?",
+            "a": f"There are {m['badge_count']} official badges in the Roblox API catalog. {rarest_line}",
         },
         {
             "q": "What platforms can play Realistic Truck Simulator by Driving Mania?",
@@ -268,49 +348,69 @@ def build_hub_faq(game: dict, m: dict) -> list[dict]:
 def build_codes_faq(game: dict, m: dict) -> list[dict]:
     meta = game["meta"]
     codes = game["codes"]
+    p_x2 = find_pass(game, "x2-cash")
+    x2_bit = (
+        f" If you spend Robux, {p_x2['name']} ({pass_price_fmt(p_x2)}) permanently doubles delivery payouts and stacks with the in-game 2x Cash boost."
+        if p_x2
+        else ""
+    )
     return [
         {
-            "q": "Does Realistic Truck Simulator by Driving Mania have any active codes today?",
+            "q": "Are there verified Realistic Truck Simulator codes by Driving Mania today?",
             "a": (
-                f"There are {m['active_code_count']} active codes listed as of {codes['checked_date']}. Driving Mania's official game description notes that future codes will be posted through their social networks and community announcements."
+                f"No verifiable active codes were found in checked official sources (the Roblox experience description and Driving Mania community page) as of {codes['checked_date']}. Driving Mania's official description tells players to stay tuned for new codes, updates, and announcements through their social networks."
                 if m["active_code_count"] == 0
-                else f"Yes, {m['active_code_count']} active codes are live as of {codes['checked_date']} in the table above."
+                else f"Yes, {m['active_code_count']} listed active codes are shown in the table above as of {codes['checked_date']}."
             ),
         },
         {
-            "q": "Why did RTSBACK or ElevenGames say invalid code?",
-            "a": f"RTSBACK, MondayUpdate, Welcome, and ElevenGames belong to a different Roblox experience named Roblox Truck Simulator by Eleven Games. Confirm your game page shows Driving Mania and Place ID {meta['place_id']}.",
+            "q": "Why do RTSBACK and ElevenGames show up in search results?",
+            "a": f"RTSBACK, MondayUpdate, Welcome, and ElevenGames come from code lists for a separate Roblox experience called Roblox Truck Simulator by Eleven Games. Check that your experience page shows Driving Mania and Place ID {meta['place_id']}.",
         },
         {
-            "q": "Where will Driving Mania post the first Realistic Truck Simulator codes?",
-            "a": f"Official code drops will appear on the Roblox experience description (Place ID {meta['place_id']}) and through the Driving Mania Roblox community ({m['group_members_fmt']} members) and linked social channels.",
+            "q": "Where does Driving Mania point players for code announcements?",
+            "a": f"The official Roblox experience description (Place ID {meta['place_id']}) directs players to stay tuned through Driving Mania's social networks and community page ({m['group_members_fmt']} members).",
         },
         {
-            "q": "How can you earn fast cash without waiting for codes?",
-            "a": "Focus on clean 5-star deliveries and Perfect Park bonuses to unlock upgraded rigs early, then shift into oversize contracts as your driver level rises. Paid X2 Cash (99 R$) stacks with in-game 2x Cash boosts if you choose to spend.",
+            "q": "How can you build cash while no promo codes are listed?",
+            "a": f"Focus on clean 5-star deliveries and Perfect Park drops to upgrade trucks and reach oversize contracts.{x2_bit}",
         },
     ]
 
 
 def build_passes_faq(game: dict, m: dict) -> list[dict]:
-    return [
-        {
-            "q": "Does the X2 Cash game pass stack with the 2x Cash boost?",
-            "a": "Yes. The official X2 Cash (99 R$) pass description explicitly confirms that permanent double delivery cash stacks with the 2x Cash boost.",
-        },
-        {
-            "q": "Is the K200 Truck pass worth 349 Robux compared to grinding the Vanguard V9?",
-            "a": "Yes if you want to skip early cash grinding. The Kestrel K200 unlocks at any driver level with zero in-game cash cost, hauls Heavy loads immediately, and adds +10% payout to every delivery you complete on the way to the Vanguard V9.",
-        },
-        {
-            "q": "What cargo does the Max Oversize game pass unlock?",
-            "a": "Max Oversize (299 R$) unlocks Max Oversize contracts at any driver level, including whole houses, space rockets, cranes, and jets.",
-        },
+    p_x2 = find_pass(game, "x2-cash")
+    p_k200 = find_pass(game, "k200-truck")
+    p_over = find_pass(game, "max-oversize")
+    items = []
+    if p_x2:
+        items.append(
+            {
+                "q": f"Does the {p_x2['name']} game pass stack with the 2x Cash boost?",
+                "a": f"Yes. The official {p_x2['name']} ({pass_price_fmt(p_x2)}) pass description explicitly states that permanent double delivery cash stacks with the 2x Cash boost.",
+            }
+        )
+    if p_k200:
+        items.append(
+            {
+                "q": f"What does the {p_k200['name']} pass unlock for {pass_price_fmt(p_k200)}?",
+                "a": f"The official {p_k200['name']} ({pass_price_fmt(p_k200)}) listing grants the Kestrel K200 long-nose flagship at any driver level with zero in-game cash cost, Heavy-load capability, and +10% payout on every job.",
+            }
+        )
+    if p_over:
+        items.append(
+            {
+                "q": f"What cargo does the {p_over['name']} game pass unlock?",
+                "a": f"{p_over['name']} ({pass_price_fmt(p_over)}) unlocks Max Oversize contracts at any driver level, including whole houses, space rockets, cranes, and jets.",
+            }
+        )
+    items.append(
         {
             "q": "Why is the Starter Pack not purchasable on the Roblox game pass page?",
-            "a": "Driving Mania created the Starter Pack ($5,000 cash, 24h X2 Cash, Corvane T460, and +5 driver levels) on December 17, 2026, but the Roblox Game Pass API currently marks it Off-Sale (not for sale on the web catalog).",
-        },
-    ]
+            "a": "Driving Mania created the Starter Pack ($5,000 cash, 24h X2 Cash, Corvane T460, and +5 driver levels) on December 17, 2026 (last updated December 18, 2026 UTC), and the public Roblox Game Pass API currently marks it Off-Sale with price null.",
+        }
+    )
+    return items
 
 
 def build_badges_faq(game: dict, m: dict) -> list[dict]:
@@ -318,19 +418,19 @@ def build_badges_faq(game: dict, m: dict) -> list[dict]:
     return [
         {
             "q": "How do you unlock the Top Rig badge in Realistic Truck Simulator?",
-            "a": f"Top Rig requires owning the Vanguard V9 flagship truck. As of {meta['snapshot_date']}, only {m['top_rig_awarded']} players have earned it, so pairing high-payout oversize contracts with clean 5-star deliveries is the fastest route.",
+            "a": f"The official Top Rig badge requirement is owning the Vanguard V9 truck. In the {meta['snapshot_date']} Roblox API snapshot, {m['top_rig_awarded']} players held this badge.",
         },
         {
             "q": "How many map areas do you need for the Explorer badge?",
-            "a": f"Explorer requires discovering all {meta['map_areas_count']} areas of the map. Accepting jobs toward unvisited regions and keeping fuel topped up helps finish the full circuit without backtracking.",
+            "a": f"Explorer requires discovering all {meta['map_areas_count']} areas of the map. Taking jobs toward unvisited regions and refilling diesel along long corridors helps cover all {meta['map_areas_count']} zones.",
         },
         {
             "q": "Why does the Welcome badge mention HOOK - Haul & Deliver?",
-            "a": "HOOK - Haul & Deliver is the original internal subtitle written in the Welcome! badge description when Driving Mania published all 12 badges on December 25, 2026. It is the exact same Realistic Truck Simulator experience.",
+            "a": f"HOOK - Haul & Deliver is the subtitle written inside the Welcome! badge description when Driving Mania published the {m['badge_count']}-badge set on December 25, 2026 under Realistic Truck Simulator (Universe 10781870366).",
         },
         {
-            "q": f"Can you unlock all {m['badge_count']} badges without buying Robux game passes?",
-            "a": f"Yes. Every badge in the {m['badge_count']}-badge set tracks driving, parking, customization, delivery count, cash, map areas, or owning the Vanguard V9—none require Police Access or paid cosmetic passes.",
+            "q": f"Do any of the {m['badge_count']} official badge descriptions require Robux game passes?",
+            "a": f"None of the {m['badge_count']} official badge descriptions list a Robux pass requirement (such as Police Access or audio passes); every badge tracks deliveries, parking, customization, earnings, map discovery, or owning the Vanguard V9.",
         },
     ]
 
@@ -402,6 +502,7 @@ def render_shell(
         eager=True,
         cls="rts-brand-icon",
     )
+    footer_tagline = fmt_tpl(pages_cfg["footer"]["tagline"], m)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -451,7 +552,7 @@ def render_shell(
       <div class="footer-grid">
         <div class="footer-brand">
           <strong>Realistic Truck Simulator Guide</strong>
-          <p>{esc(pages_cfg['footer']['tagline'])}</p>
+          <p>{esc(footer_tagline)}</p>
           <p>{esc(pages_cfg['footer']['disclaimer'])}</p>
           <span class="footer-version">{esc(pages_cfg['footer']['version'])}</span>
         </div>
@@ -529,6 +630,11 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
     meta = game["meta"]
     faq_items = build_hub_faq(game, m)
     origin = pages_cfg["site_origin"].rstrip("/")
+    p_x2 = find_pass(game, "x2-cash")
+    p_inf = find_pass(game, "infinite-fuel")
+    p_over = find_pass(game, "max-oversize")
+    p_k200 = find_pass(game, "k200-truck")
+    p_pol = find_pass(game, "police-access")
 
     shot_main = img_tag(
         root,
@@ -545,7 +651,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
     shot_tanker = img_tag(
         root,
         "/assets/realistic-truck-simulator/promo/rts-yellow-tanker.webp",
-        "Yellow cab-over diesel tanker truck accelerating down a coastal mountain bend in Realistic Truck Simulator",
+        "Yellow cab-over diesel tanker truck on a coastal mountain road bend in Realistic Truck Simulator",
         eager=True,
     )
 
@@ -556,7 +662,25 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
     icon_oversize = img_tag(root, "/assets/realistic-truck-simulator/passes/pass-max-oversize.webp", "", cls="rts-item-icon-sm")
     icon_explorer = img_tag(root, "/assets/realistic-truck-simulator/badges/badge-explorer.webp", "", cls="rts-item-icon-sm")
 
-    code_tile_val = f"{m['active_code_count']} Active" if m["active_code_count"] > 0 else "0 Active"
+    code_tile_val = f"{m['active_code_count']} Listed" if m["active_code_count"] > 0 else "0 Listed"
+
+    pass_card_parts = []
+    for p in (p_x2, p_inf, p_over, p_k200, p_pol):
+        if p:
+            pass_card_parts.append(f"{p['name']} ({pass_price_fmt(p)})")
+    pass_card_summary = (
+        "Compare " + ", ".join(pass_card_parts) + ", and the off-sale Starter Pack."
+        if pass_card_parts
+        else f"Compare all {m['for_sale_pass_count']} on-sale game passes ({m['total_robux_fmt']} R$ total) in the budget calculator."
+    )
+
+    income_combo_tag = (
+        f"{pass_price_fmt(p_x2)} + {pass_price_fmt(p_k200)} = {pass_price(p_x2) + pass_price(p_k200):,} R$"
+        if (p_x2 and p_k200)
+        else f"{m['total_robux_fmt']} R$ On-Sale Total"
+    )
+    police_kicker = f"{pass_price_fmt(p_pol)} · Highway Patrol" if p_pol else "Highway Patrol"
+    oversize_kicker = f"{pass_price_fmt(p_over)} · Heavy Loads" if p_over else "Heavy Loads"
 
     updates_li = []
     for u in pages_cfg["latest_updates"]:
@@ -594,9 +718,9 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
       <div class="rts-hero-backdrop" aria-hidden="true"></div>
       <div class="rts-hero-inner">
         <div class="rts-hero-copy">
-          <span class="rts-hero-eyebrow">Unofficial Roblox Guide · Place ID {meta['place_id']}</span>
+          <span class="rts-hero-eyebrow">Unofficial Roblox Guide</span>
           <h1>{esc(page['h1'])}</h1>
-          <p class="rts-hero-lead">Verified Roblox dispatch hub for Driving Mania&rsquo;s Realistic Truck Simulator: live code status, all {m['for_sale_pass_count']} Robux game passes ({m['total_robux_fmt']} R$ total) with a budget planner, and all {m['badge_count']} badges with completion funnel data.</p>
+          <p class="rts-hero-lead">Dispatch guide for Driving Mania&rsquo;s Realistic Truck Simulator (Place ID {meta['place_id']}): checked codes status, all {m['for_sale_pass_count']} Robux game passes ({m['total_robux_fmt']} R$ total), and all {m['badge_count']} badges.</p>
           <p class="rts-hero-status">
             <span>Roblox (Free)</span>
             <span>By {esc(meta['group_name'])}</span>
@@ -648,7 +772,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
       <section class="rts-dispatch-section" data-hub-entries aria-label="Core Task Routes">
         <div class="rts-dispatch-head">
           <h2>Freight Dispatch — Start Your Task</h2>
-          <p>Jump straight into live code checks, Robux value comparisons, or the {m['badge_count']}-badge progression tracker.</p>
+          <p>Jump straight into checked code status, Robux pass comparisons, or the {m['badge_count']}-badge progression tracker.</p>
         </div>
         <div class="rts-dispatch-grid">
           <div class="rts-featured-stack">
@@ -657,7 +781,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
               <div class="rts-task-card-body">
                 <span class="rts-task-kicker">Updated {esc(game['codes']['checked_date'])} · {m['active_code_count']} Active</span>
                 <h3>Realistic Truck Simulator Codes &amp; Mix-Up Check</h3>
-                <p>Live active code tracker plus why RTSBACK and MondayUpdate fail (they belong to Eleven Games&rsquo; older game) and where Driving Mania posts new drops.</p>
+                <p>Checked code status plus why RTSBACK and MondayUpdate belong to Eleven Games&rsquo; separate Roblox Truck Simulator rather than Driving Mania&rsquo;s experience.</p>
               </div>
             </a>
             <a class="rts-task-card is-featured" href="/realistic-truck-simulator/gamepasses/">
@@ -665,7 +789,7 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
               <div class="rts-task-card-body">
                 <span class="rts-task-kicker">Interactive Robux Planner · {m['for_sale_pass_count']} On-Sale Passes</span>
                 <h3>Game Passes Tier &amp; Robux Budget Calculator</h3>
-                <p>Compare X2 Cash (99 R$), Infinite Fuel (199 R$), Max Oversize (299 R$), Kestrel K200 (349 R$), Police Access (499 R$), and the off-sale Starter Pack.</p>
+                <p>{esc(pass_card_summary)}</p>
               </div>
             </a>
           </div>
@@ -675,31 +799,31 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
               <div class="rts-task-card-body">
                 <span class="rts-task-kicker">{m['badge_count']} Badges · Checklist</span>
                 <h3>Badges &amp; Vanguard V9 Tracker</h3>
-                <p>Track all {m['badge_count']} badges with real completion rates from Welcome! down to {esc(m['rarest_badge_name'])}.</p>
+                <p>Track all {m['badge_count']} badges with official earner totals from Welcome! down to {esc(m['rarest_badge_name'])}.</p>
               </div>
             </a>
             <a class="rts-task-card" href="/realistic-truck-simulator/gamepasses/?pass=police-access#pass-table">
               {icon_police}
               <div class="rts-task-card-body">
-                <span class="rts-task-kicker">499 R$ · Highway Patrol</span>
+                <span class="rts-task-kicker">{esc(police_kicker)}</span>
                 <h3>Police Access &amp; Taser Role</h3>
-                <p>What the Police pass unlocks on {meta['max_players']}-player servers and whether it helps freight cash.</p>
+                <p>Official highway patrol cruiser, flashing lights, traffic stops, and taser details on {meta['max_players']}-player servers.</p>
               </div>
             </a>
             <a class="rts-task-card" href="/realistic-truck-simulator/gamepasses/?pass=max-oversize#pass-table">
               {icon_oversize}
               <div class="rts-task-card-body">
-                <span class="rts-task-kicker">299 R$ · Heavy Loads</span>
+                <span class="rts-task-kicker">{esc(oversize_kicker)}</span>
                 <h3>Max Oversize Cargo Jobs</h3>
-                <p>Haul whole houses, space rockets, cranes, and jets without waiting for late driver levels.</p>
+                <p>Haul whole houses, space rockets, cranes, and jets at any driver level via the Max Oversize pass.</p>
               </div>
             </a>
             <a class="rts-task-card" href="/realistic-truck-simulator/badges-and-progression/?diff=Ultra+Rare#badge-table">
               {icon_explorer}
               <div class="rts-task-card-body">
-                <span class="rts-task-kicker">Ultra Rare · 12 Areas</span>
+                <span class="rts-task-kicker">Ultra Rare · {meta['map_areas_count']} Areas</span>
                 <h3>Explorer &amp; Endgame Milestones</h3>
-                <p>Filter the rarest badges: all {meta['map_areas_count']} map areas, Vanguard V9 ({m['top_rig_awarded']} owners), and 100 deliveries.</p>
+                <p>Filter the rarest badges: all {meta['map_areas_count']} map areas, Vanguard V9 ({m['top_rig_awarded']} earners), and {esc(m['rarest_badge_name'])}.</p>
               </div>
             </a>
           </div>
@@ -718,29 +842,29 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
                 <span class="rts-tag rts-tag-warn">Beware Eleven Games Codes</span>
               </div>
             </div>
-            <p>Driving Mania has not released a public code yet. Do not waste time typing RTSBACK, MondayUpdate, Welcome, or ElevenGames.</p>
+            <p>No verifiable active codes were found in the official Roblox description or Driving Mania group on {esc(game['codes']['checked_date'])}. Older codes like RTSBACK and ElevenGames belong to a separate Roblox title.</p>
             <a class="rts-preview-link" href="/realistic-truck-simulator/codes/">Open full codes tracker &rarr;</a>
           </div>
           <div class="rts-preview-card">
             <div class="rts-preview-top">
               {img_tag(root, "/assets/realistic-truck-simulator/passes/pass-k200-truck.webp", "", cls="rts-item-icon-sm")}
               <div>
-                <h3>Top Robux Value: X2 Cash + K200</h3>
-                <span class="rts-tag rts-tag-best">99 R$ + 349 R$ = 448 R$</span>
+                <h3>Income Focus: X2 Cash + K200</h3>
+                <span class="rts-tag rts-tag-best">{esc(income_combo_tag)}</span>
               </div>
             </div>
-            <p>X2 Cash doubles every payout forever and stacks with the 2x Cash boost. Kestrel K200 adds Heavy loads and +10% job pay at level 1.</p>
+            <p>X2 Cash doubles every delivery payout forever and stacks with the 2x Cash boost. Kestrel K200 adds Heavy loads and +10% job pay at any level.</p>
             <a class="rts-preview-link" href="/realistic-truck-simulator/gamepasses/?cat=income#pass-table">Filter all income passes &rarr;</a>
           </div>
           <div class="rts-preview-card">
             <div class="rts-preview-top">
               {img_tag(root, m['rarest_badge_icon'], "", cls="rts-item-icon-sm")}
               <div>
-                <h3>Rarest Badge: {esc(m['rarest_badge_name'])}</h3>
+                <h3>Lowest Earner Badge: {esc(m['rarest_badge_name'])}</h3>
                 <span class="rts-tag rts-tag-role">{m['rarest_badge_awarded']} Total Earners</span>
               </div>
             </div>
-            <p>Over 368K players finish their first delivery, but fewer than 600 have discovered all {meta['map_areas_count']} map areas and only {m['top_rig_awarded']} own the Vanguard V9.</p>
+            <p>Over 368K players hold First Delivery, while fewer than 600 hold Explorer (all {meta['map_areas_count']} map areas) and {m['top_rig_awarded']} hold Top Rig (Vanguard V9).</p>
             <a class="rts-preview-link" href="/realistic-truck-simulator/badges-and-progression/?sort=rarest#badge-table">View rarest badges first &rarr;</a>
           </div>
         </div>
@@ -755,24 +879,24 @@ def build_hub(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hash
 
       <section class="rts-section" id="how-to-start">
         <h2>Core Gameplay Loop &amp; Confirmed Trucks</h2>
-        <p>Realistic Truck Simulator puts you in an {meta['max_players']}-player Roblox server where you pick cargo jobs, haul trailers across {meta['map_areas_count']} map areas, refuel diesel on route, and park trailers cleanly to earn 5-star payouts and driver levels. You can also organize multiplayer convoys with friends or switch to highway patrol if you own Police Access.</p>
+        <p>Realistic Truck Simulator puts you in an {meta['max_players']}-player Roblox server where you pick cargo jobs, haul trailers across {meta['map_areas_count']} map areas, refuel diesel on route, and park trailers cleanly to earn 5-star payouts and driver levels. You can also organize multiplayer convoys with friends or switch to highway patrol with Police Access.</p>
         <ol>
-          <li><strong>Pick an early contract and complete First Delivery:</strong> Start with standard freight to learn braking distance and trailer swing before attempting oversize hauls.</li>
-          <li><strong>Aim for Perfect Park and Five-Star Driver:</strong> Line up straight before backing into the drop bay—clean parking and undamaged runs unlock both early milestones together.</li>
-          <li><strong>Monitor diesel on long routes:</strong> Trucks burn diesel over distance, so stop at fuel points before crossing into remote map areas unless you own Infinite Fuel.</li>
-          <li><strong>Reinvest into a new rig and customization:</strong> Buying your first upgrade unlocks New Wheels, and applying paint or visual changes triggers Custom Ride.</li>
-          <li><strong>Push driver levels for Heavy and Max Oversize contracts:</strong> Higher-tier hauls fund the $100,000 Money Maker milestone and the endgame Vanguard V9.</li>
+          <li><strong>Pick an early contract and complete First Delivery:</strong> Start with standard freight to get comfortable with trailer swing and stopping distance before hauling oversize cargo.</li>
+          <li><strong>Aim for Perfect Park and Five-Star Driver:</strong> Line up straight before entering the drop bay so your trailer lands cleanly inside the marked lines.</li>
+          <li><strong>Monitor diesel on long routes:</strong> Trucks consume diesel over distance, so refuel before long highway legs unless you own Infinite Fuel.</li>
+          <li><strong>Upgrade and customize your rig:</strong> Buying your first new truck triggers New Wheels, and customizing an owned truck triggers Custom Ride.</li>
+          <li><strong>Build driver levels for Heavy and Max Oversize contracts:</strong> Higher-tier hauls help build toward the $100,000 Money Maker milestone and the Vanguard V9.</li>
         </ol>
         <h3>Officially Named Trucks ({m['truck_count']} Confirmed in Public Store &amp; Badge Data)</h3>
         <div class="rts-card-grid">
 {chr(10).join(truck_cards)}
         </div>
-        <p>Join the official <a href="{esc(meta['group_url'])}" target="_blank" rel="noopener noreferrer">Driving Mania Roblox group</a> ({esc(m['group_members_fmt'])} members) for future vehicle announcements and milestone code drops.</p>
+        <p>Check the official <a href="{esc(meta['group_url'])}" target="_blank" rel="noopener noreferrer">Driving Mania Roblox group</a> ({esc(m['group_members_fmt'])} members) for future vehicle updates and community announcements.</p>
       </section>
 
       <section class="rts-section" id="disambiguation">
         <h2>Which Realistic Truck Simulator Is This?</h2>
-        <p>Search results mix several Roblox and PC trucking titles under nearly identical names. Check this quick table so you never enter codes or look up controls for the wrong game.</p>
+        <p>Search results mix several Roblox and PC trucking titles under nearly identical names. Check this quick table so you match Place ID {meta['place_id']} before looking up codes or passes.</p>
         <div class="rts-table-wrap">
           <table class="rts-table">
             <thead>
@@ -811,6 +935,7 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
     codes = game["codes"]
     faq_items = build_codes_faq(game, m)
     crumb_html, crumb_ld = render_breadcrumb(pages_cfg, page)
+    p_x2 = find_pass(game, "x2-cash")
 
     if codes["active"]:
         code_rows = []
@@ -827,8 +952,8 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
     else:
         code_rows = [
             "              <tr>\n"
-            '                <td><strong>No active codes yet</strong></td>\n'
-            '                <td>Driving Mania has not posted a redeemable promo code in the official description yet.</td>\n'
+            '                <td><strong>No verified active codes</strong></td>\n'
+            '                <td>No active promo code was found in Driving Mania&rsquo;s checked Roblox experience description or community page.</td>\n'
             f'                <td>{esc(codes["checked_date"])}</td>\n'
             f'                <td><span class="rts-tag rts-tag-warn">0 Active</span></td>\n'
             "              </tr>"
@@ -854,6 +979,12 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
     x2_icon = img_tag(root, "/assets/realistic-truck-simulator/passes/pass-x2-cash.webp", "", cls="rts-item-icon-sm")
     money_icon = img_tag(root, "/assets/realistic-truck-simulator/badges/badge-money-maker.webp", "", cls="rts-item-icon-sm")
 
+    x2_note = (
+        f"If you spend Robux, {p_x2['name']} ({pass_price_fmt(p_x2)}) permanently doubles delivery payouts and stacks with the in-game 2x Cash boost."
+        if p_x2
+        else "Check our Game Passes planner for current cash multiplier options."
+    )
+
     body_html = f"""  <main id="main-content" class="rts-main">
 {crumb_html}
     <div class="rts-page-head">
@@ -864,7 +995,7 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
         <span class="rts-meta-pill">Place ID {meta['place_id']}</span>
       </p>
       <div class="rts-answer-box">
-        <p><strong>Direct answer:</strong> There are <strong>{m['active_code_count']} active Realistic Truck Simulator codes</strong> as of {esc(codes['checked_date'])}. Driving Mania&rsquo;s official Roblox description confirms future codes are planned via their social channels, while older codes circulating online (<code>RTSBACK</code>, <code>MondayUpdate</code>, <code>Welcome</code>, <code>ElevenGames</code>) belong to a different Roblox game by Eleven Games.</p>
+        <p><strong>Direct answer:</strong> As of {esc(codes['checked_date'])}, <strong>{m['active_code_count']} active Realistic Truck Simulator codes</strong> were found in checked official sources (the Roblox experience description and Driving Mania community page). Driving Mania&rsquo;s description tells players to stay tuned for new codes via their social networks, while older codes circulating online (<code>RTSBACK</code>, <code>MondayUpdate</code>, <code>Welcome</code>, <code>ElevenGames</code>) belong to Eleven Games&rsquo; separate Roblox Truck Simulator.</p>
       </div>
       <div class="rts-table-wrap" style="margin-top:0.9rem;">
         <table class="rts-table">
@@ -884,15 +1015,15 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
     </div>
 
     <nav class="rts-toc" aria-label="On this page">
-      <a href="#wrong-game-codes">Why RTSBACK Fails</a>
-      <a href="#official-channels">Where Codes Drop</a>
+      <a href="#wrong-game-codes">Wrong-Game Codes</a>
+      <a href="#official-channels">Official Channels</a>
       <a href="#free-cash-plan">Earn Cash Without Codes</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <section id="wrong-game-codes" class="rts-section">
-      <h2>Codes That Do NOT Work Here ({m['wrong_code_count']} Wrong-Game Mix-Ups)</h2>
-      <p>Because Driving Mania&rsquo;s Realistic Truck Simulator broke onto Roblox&rsquo;s Up-and-Coming chart on December 27, 2026, most search results still show legacy promo codes for <strong>Roblox Truck Simulator by Eleven Games</strong>. Skip every code in this table—none of them belong to Place ID {meta['place_id']}.</p>
+      <h2>Codes Listed for a Different Game ({m['wrong_code_count']} Common Mix-Ups)</h2>
+      <p>Because Driving Mania&rsquo;s Realistic Truck Simulator entered Roblox&rsquo;s Up-and-Coming chart on December 27, 2026, many search results still surface historical code lists for <strong>Roblox Truck Simulator by Eleven Games</strong>. Every entry below belongs to that separate experience rather than Place ID {meta['place_id']}.</p>
       <div class="rts-table-wrap">
         <table class="rts-table">
           <thead>
@@ -900,7 +1031,7 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
               <th>Code Seen Online</th>
               <th>Claimed Reward</th>
               <th>Actual Game</th>
-              <th>Why It Fails Here</th>
+              <th>Why It Does Not Match</th>
             </tr>
           </thead>
           <tbody>
@@ -911,17 +1042,17 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
     </section>
 
     <section id="official-channels" class="rts-section">
-      <h2>Where Driving Mania Posts New Codes</h2>
-      <p>Before trying any code from a video or list, verify that you are launching Driving Mania&rsquo;s experience rather than an older clone. Copy the exact Roblox Place ID below if you need to check your URL:</p>
+      <h2>Official Channels Mentioned by Driving Mania</h2>
+      <p>Before trying a code from a list or video, verify that you are opening Driving Mania&rsquo;s experience (Place ID {meta['place_id']}) rather than an older identically named title:</p>
       <p class="rts-copy-row">
         <span>Official Place ID:</span>
         <span id="rts-place-id" class="rts-code-chip">{meta['place_id']}</span>
         <button type="button" class="rts-btn rts-btn-secondary rts-btn-sm" data-copy-text="{meta['place_id']}" data-copy-target="rts-place-id">Copy Place ID</button>
       </p>
       <ol>
-        <li>Open the <a href="{esc(meta['canonical_roblox_url'])}" target="_blank" rel="noopener noreferrer">official Realistic Truck Simulator Roblox page</a> and inspect the About description for new code milestones.</li>
-        <li>Join the <a href="{esc(meta['group_url'])}" target="_blank" rel="noopener noreferrer">Driving Mania community group</a> ({esc(m['group_members_fmt'])} members, owned by {esc(meta['group_owner'])}) to catch update announcements and linked social channels.</li>
-        <li>Once Driving Mania publishes the first active code and redemption menu, this page will update the top table with copyable codes and exact steps.</li>
+        <li>Check the <a href="{esc(meta['canonical_roblox_url'])}" target="_blank" rel="noopener noreferrer">official Realistic Truck Simulator Roblox page</a> description, where Driving Mania notes that new codes, updates, and announcements are shared through their social networks.</li>
+        <li>Follow the <a href="{esc(meta['group_url'])}" target="_blank" rel="noopener noreferrer">Driving Mania community group</a> ({esc(m['group_members_fmt'])} members, owned by {esc(meta['group_owner'])}) for official social links and update posts.</li>
+        <li>When Driving Mania publishes verified codes in official channels, we will add them to the top copy table with their listed rewards.</li>
       </ol>
       <figure class="rts-figure">
         {store_img}
@@ -930,22 +1061,22 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
     </section>
 
     <section id="free-cash-plan" class="rts-section">
-      <h2>Fastest Way to Earn Cash Before Codes Release</h2>
-      <p>Without starter cash codes, your early income depends on clean delivery grades and moving into heavier contracts quickly.</p>
+      <h2>Earning Cash While No Promo Codes Are Listed</h2>
+      <p>Without starter promo codes, delivery earnings come from completing contracts cleanly and scaling up to heavier loads.</p>
       <div class="rts-card-grid">
         <article class="rts-card">
           <div class="rts-icon-cell" style="margin-bottom:0.5rem;">
             {money_icon}
             <h3>Free-to-Play Delivery Loop</h3>
           </div>
-          <p>Prioritize undamaged runs and centered trailer drops to lock in 5-star payouts, then step up into oversize loads as soon as your driver level allows. Track your $100,000 Money Maker progress on our <a href="/realistic-truck-simulator/badges-and-progression/">Badges &amp; Progression tracker</a>.</p>
+          <p>Prioritize undamaged runs and centered trailer drops to lock in 5-star payouts and build toward oversize contracts. Track your $100,000 Money Maker milestone on our <a href="/realistic-truck-simulator/badges-and-progression/">Badges &amp; Progression tracker</a>.</p>
         </article>
         <article class="rts-card">
           <div class="rts-icon-cell" style="margin-bottom:0.5rem;">
             {x2_icon}
             <h3>Paid Multipliers That Stack</h3>
           </div>
-          <p>If you spend Robux, X2 Cash (99 R$) permanently doubles delivery payouts and stacks with the in-game 2x Cash boost. Pairing it with the Kestrel K200 (+10% job pay) is detailed in our <a href="/realistic-truck-simulator/gamepasses/">Game Passes planner</a>.</p>
+          <p>{esc(x2_note)} Compare every pass in our <a href="/realistic-truck-simulator/gamepasses/">Game Passes planner</a>.</p>
         </article>
       </div>
     </section>
@@ -961,31 +1092,36 @@ def build_codes(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
 def build_gamepasses(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, hashes: dict) -> str:
     meta = game["meta"]
     passes = game["gamepasses"]
+    presets = resolve_presets(game)
     faq_items = build_passes_faq(game, m)
     crumb_html, crumb_ld = render_breadcrumb(pages_cfg, page)
 
+    p_x2 = find_pass(game, "x2-cash")
+    p_inf = find_pass(game, "infinite-fuel")
+    p_over = find_pass(game, "max-oversize")
+    p_k200 = find_pass(game, "k200-truck")
+    p_pol = find_pass(game, "police-access")
+    p_rad = find_pass(game, "truck-radio")
+    p_horn = find_pass(game, "custom-horns")
+
     preset_buttons = []
-    for idx, pr in enumerate(game["budget_presets"]):
-        # Compute dynamic preset label for "all-passes"
-        lbl = pr["label"]
-        slugs = [s for s in pr["slugs"] if any(p["slug"] == s and p["for_sale"] for p in passes)]
-        if pr["id"] == "all-passes":
-            lbl = f"Full Store Bundle ({m['total_robux_fmt']} R$)"
+    for pr in presets:
         preset_buttons.append(
             f'          <button type="button" class="rts-preset-btn" aria-pressed="false" '
-            f'data-preset-slugs="{esc(",".join(slugs))}" data-preset-note="{esc(pr["note"])}">{esc(lbl)}</button>'
+            f'data-preset-slugs="{esc(",".join(pr["slugs"]))}" data-preset-note="{esc(pr["note"])}">{esc(pr["label"])}</button>'
         )
 
     pass_rows = []
     for order_idx, gp in enumerate(passes):
         p_icon = img_tag(root, gp["icon"], "", cls="rts-item-icon-sm")
-        price_disp = f"{int(gp['price_robux']):,} R$" if gp["for_sale"] else "Off-Sale"
-        cb_disabled = "" if gp["for_sale"] else " disabled"
+        price_disp = pass_price_fmt(gp)
+        price_num = pass_price(gp)
+        cb_disabled = "" if (gp.get("for_sale") and gp.get("price_robux") is not None) else " disabled"
         cb_label = f"Select {gp['name']} ({price_disp})"
         pass_rows.append(
             f'              <tr id="pass-{esc(gp["slug"])}" data-slug="{esc(gp["slug"])}" '
             f'data-name="{esc(gp["name"])}" data-category="{esc(gp["category"])}" '
-            f'data-price="{int(gp["price_robux"])}" data-for-sale="{"true" if gp["for_sale"] else "false"}" '
+            f'data-price="{price_num}" data-for-sale="{"true" if gp.get("for_sale") else "false"}" '
             f'data-order="{order_idx}">\n'
             f'                <td><input type="checkbox" class="rts-check-input" aria-label="{esc(cb_label)}"{cb_disabled}></td>\n'
             "                <td>\n"
@@ -1001,6 +1137,66 @@ def build_gamepasses(root: Path, page: dict, pages_cfg: dict, game: dict, m: dic
             "              </tr>"
         )
 
+    # Dynamic answer summary & buying tier items (zero hardcoded prices or dangling anchors)
+    ans_parts = []
+    if p_x2:
+        ans_parts.append(
+            f"Start with <strong>{esc(p_x2['name'])} ({esc(pass_price_fmt(p_x2))})</strong> for permanent doubled delivery cash that stacks with the in-game 2x Cash boost"
+        )
+    if p_k200:
+        ans_parts.append(
+            f"add <strong>{esc(p_k200['name'])} ({esc(pass_price_fmt(p_k200))})</strong> if you want instant Heavy loads and +10% job pay at any level"
+        )
+    ans_lead = ", then ".join(ans_parts) + "." if ans_parts else f"Compare all {m['for_sale_pass_count']} currently on-sale passes ({m['total_robux_fmt']} R$ total) below."
+    if p_pol:
+        ans_lead += f" Buy <strong>{esc(p_pol['name'])} ({esc(pass_price_fmt(p_pol))})</strong> strictly for highway-patrol roleplay—its official description lists patrol tools rather than freight payout bonuses."
+
+    tier_li = []
+    if p_x2:
+        tier_li.append(
+            f'        <li><strong>Cash Multiplier — <a href="#pass-{esc(p_x2["slug"])}">{esc(p_x2["name"])} ({esc(pass_price_fmt(p_x2))})</a>:</strong> Permanently doubles delivery cash and stacks with the in-game 2x Cash boost, accelerating earnings toward $100,000 Money Maker and truck upgrades.</li>'
+        )
+    if p_x2 and p_k200:
+        combo_cost = pass_price(p_x2) + pass_price(p_k200)
+        tier_li.append(
+            f'        <li><strong>Income + Heavy Rig ({combo_cost:,} R$) — {esc(p_x2["name"])} + <a href="#pass-{esc(p_k200["slug"])}">{esc(p_k200["name"])} ({esc(pass_price_fmt(p_k200))})</a>:</strong> Grants the Kestrel K200 long-nose flagship at any level with zero in-game cash cost, Heavy-load capability, and a +10% job payout bonus.</li>'
+        )
+    elif p_k200:
+        tier_li.append(
+            f'        <li><strong>Heavy Rig — <a href="#pass-{esc(p_k200["slug"])}">{esc(p_k200["name"])} ({esc(pass_price_fmt(p_k200))})</a>:</strong> Grants the Kestrel K200 long-nose flagship at any level with Heavy-load capability and +10% job pay.</li>'
+        )
+    if p_inf:
+        tier_li.append(
+            f'        <li><strong>Long-Haul Comfort — <a href="#pass-{esc(p_inf["slug"])}">{esc(p_inf["name"])} ({esc(pass_price_fmt(p_inf))})</a>:</strong> Keeps every truck at a full diesel tank forever—convenient while touring all {meta["map_areas_count"]} map areas on our <a href="/realistic-truck-simulator/badges-and-progression/">Badges &amp; Progression page</a>.</li>'
+        )
+    audio_links = []
+    if p_rad:
+        audio_links.append(f'<a href="#pass-{esc(p_rad["slug"])}">{esc(p_rad["name"])} ({esc(pass_price_fmt(p_rad))})</a>')
+    if p_horn:
+        audio_links.append(f'<a href="#pass-{esc(p_horn["slug"])}">{esc(p_horn["name"])} ({esc(pass_price_fmt(p_horn))})</a>')
+    if audio_links:
+        tier_li.append(
+            f'        <li><strong>Audio Cosmetics — {" &amp; ".join(audio_links)}:</strong> Cosmetic sound passes supporting custom Roblox audio IDs; save these for after progression passes.</li>'
+        )
+
+    role_cards = []
+    if p_over:
+        role_cards.append(
+            '        <article class="rts-card">\n'
+            f'          <h3><a href="#pass-{esc(p_over["slug"])}">{esc(p_over["name"])} ({esc(pass_price_fmt(p_over))})</a></h3>\n'
+            '          <p>Unlocks Max Oversize contracts at any driver level: <strong>whole houses, space rockets, cranes, and jets</strong>. Best if you want oversize spectacles without leveling first.</p>\n'
+            "        </article>"
+        )
+    if p_pol:
+        role_cards.append(
+            '        <article class="rts-card">\n'
+            f'          <h3><a href="#pass-{esc(p_pol["slug"])}">{esc(p_pol["name"])} ({esc(pass_price_fmt(p_pol))})</a></h3>\n'
+            '          <p>Lets you spawn a highway patrol car with flashing lights, pull other truckers over, and carry a taser that stops drivers in their tracks. Buy this strictly for multiplayer roleplay with friends.</p>\n'
+            "        </article>"
+        )
+
+    empty_note = f"No Robux passes selected; none of the {m['badge_count']} official badge descriptions require Robux passes."
+
     body_html = f"""  <main id="main-content" class="rts-main">
 {crumb_html}
     <div class="rts-page-head">
@@ -1011,7 +1207,7 @@ def build_gamepasses(root: Path, page: dict, pages_cfg: dict, game: dict, m: dic
         <span class="rts-meta-pill">{m['off_sale_pass_count']} Off-Sale Bundle</span>
       </p>
       <div class="rts-answer-box">
-        <p><strong>Best buy order:</strong> Start with <strong>X2 Cash (99 R$)</strong> for permanent doubled delivery cash that stacks with the 2x Cash boost, then add <strong>K200 Truck (349 R$)</strong> if you want instant Heavy loads and +10% job pay. Buy <strong>Police Access (499 R$)</strong> only for highway-patrol roleplay—it does not speed up trucking income.</p>
+        <p><strong>Best buy order:</strong> {ans_lead}</p>
       </div>
     </div>
 
@@ -1033,7 +1229,7 @@ def build_gamepasses(root: Path, page: dict, pages_cfg: dict, game: dict, m: dic
       <div class="rts-summary-strip" aria-live="polite">
         <div>
           <span>Selected Passes: <strong id="rts-budget-count">0</strong> · Total Cost: <strong id="rts-budget-robux">0 R$</strong></span>
-          <div id="rts-budget-note" style="font-size:0.86rem;color:#d6e4f3;margin-top:0.2rem;">No Robux passes selected. You can complete all {m['badge_count']} badges free-to-play.</div>
+          <div id="rts-budget-note" data-empty-note="{esc(empty_note)}" style="font-size:0.86rem;color:#d6e4f3;margin-top:0.2rem;">{esc(empty_note)}</div>
         </div>
         <button type="button" id="rts-budget-clear" class="rts-btn rts-btn-outline rts-btn-sm">Clear Selection</button>
       </div>
@@ -1093,26 +1289,16 @@ def build_gamepasses(root: Path, page: dict, pages_cfg: dict, game: dict, m: dic
     </section>
 
     <section id="buying-tiers" class="rts-section">
-      <h2>Which Game Passes Pay Back Fastest?</h2>
+      <h2>Game Pass Value Breakdown</h2>
       <ul>
-        <li><strong>Under 100 R$ — <a href="#pass-x2-cash">X2 Cash (99 R$)</a>:</strong> Doubles every delivery payout permanently and stacks with the in-game 2x Cash boost. It cuts the grind for Money Maker ($100,000) and the Vanguard V9 in half.</li>
-        <li><strong>Mid Budget (448 R$) — X2 Cash + <a href="#pass-k200-truck">K200 Truck (349 R$)</a>:</strong> Gives you the Kestrel K200 long-nose flagship at level 1 with zero cash cost, immediate Heavy-load eligibility, and a permanent +10% job bonus.</li>
-        <li><strong>Long-Haul Comfort (+199 R$) — <a href="#pass-infinite-fuel">Infinite Fuel (199 R$)</a>:</strong> Removes diesel refueling across every truck you drive—especially handy while running the {meta['map_areas_count']}-area Explorer circuit on our <a href="/realistic-truck-simulator/badges-and-progression/">Badges &amp; Progression page</a>.</li>
-        <li><strong>Audio Cosmetics — <a href="#pass-truck-radio">Truck Radio (149 R$)</a> &amp; <a href="#pass-custom-horns">Custom Horns (49 R$)</a>:</strong> Both accept custom Roblox audio IDs (Radio adds 5 stations heard around your rig; Custom Horns adds train, ship, fire engine, La Cucaracha, and goat presets up to 8 seconds). Save these for after income passes.</li>
+{chr(10).join(tier_li)}
       </ul>
     </section>
 
     <section id="police-and-oversize" class="rts-section">
       <h2>Police Access vs Max Oversize: Roleplay vs Cargo</h2>
       <div class="rts-card-grid">
-        <article class="rts-card">
-          <h3><a href="#pass-max-oversize">Max Oversize (299 R$)</a></h3>
-          <p>Unlocks the heaviest spectacle loads at any driver level: <strong>whole houses, space rockets, cranes, and jets</strong>. Best if you want high-stakes hauling and the Heavy Hauler badge right away without leveling first.</p>
-        </article>
-        <article class="rts-card">
-          <h3><a href="#pass-police-access">Police Access (499 R$)</a></h3>
-          <p>The most expensive pass in the store. Lets you spawn a highway patrol car with flashing lights, pull other truckers over, and carry a taser that stops drivers in their tracks. Buy this strictly for multiplayer roleplay with friends.</p>
-        </article>
+{chr(10).join(role_cards)}
       </div>
     </section>
 
@@ -1180,20 +1366,20 @@ def build_badges(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
         <span class="rts-meta-pill">Baseline: {m['welcome_awarded']:,} Welcome! Earners</span>
       </p>
       <div class="rts-answer-box">
-        <p><strong>Progression snapshot:</strong> All <strong>{m['badge_count']} badges</strong> are unlockable free-to-play. Five early badges pass 50% completion within your first session, then completion drops sharply at <strong>Custom Ride</strong>, <strong>Heavy Hauler</strong>, <strong>Explorer ({meta['map_areas_count']} map areas)</strong>, <strong>Top Rig (Vanguard V9)</strong>, and <strong>{esc(m['rarest_badge_name'])}</strong> ({m['rarest_badge_awarded']} earners).</p>
+        <p><strong>Progression snapshot:</strong> None of the <strong>{m['badge_count']} official badge descriptions</strong> list a Robux pass requirement. Five early badges exceed a 50% cumulative ratio (<code>Awarded &divide; Welcome! awarded</code>), then earner counts drop sharply at <strong>Custom Ride</strong>, <strong>Heavy Hauler</strong>, <strong>Explorer ({meta['map_areas_count']} map areas)</strong>, <strong>Top Rig (Vanguard V9)</strong>, and <strong>{esc(m['rarest_badge_name'])}</strong> ({m['rarest_badge_awarded']} earners).</p>
       </div>
     </div>
 
     <nav class="rts-toc" aria-label="On this page">
       <a href="#badge-table">All {m['badge_count']} Badges Tracker</a>
       <a href="#confirmed-trucks">Confirmed Trucks</a>
-      <a href="#hardest-milestones">Beating the Drop-Offs</a>
+      <a href="#hardest-milestones">Key Milestone Tips</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <section id="badge-table" class="rts-section" data-rts-badge-tool>
       <h2>Interactive {m['badge_count']}-Badge Funnel &amp; Personal Checklist</h2>
-      <p>Check off badges as you earn them—your checklist saves locally in your browser. Funnel rates compare each badge&rsquo;s total earners against the {m['welcome_awarded']:,} players who received Welcome! (Roblox API snapshot {esc(meta['snapshot_utc'])}).</p>
+      <p>Check off badges as you earn them—your checklist saves locally in your browser. Ratio column equals each badge&rsquo;s cumulative earners divided by the {m['welcome_awarded']:,} cumulative Welcome! earners (Roblox API snapshot {esc(meta['snapshot_utc'])}; cumulative ratio, not single-session cohort retention).</p>
 
       <div class="rts-summary-strip" aria-live="polite">
         <div style="flex:1;min-width:220px;">
@@ -1232,9 +1418,9 @@ def build_badges(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
         <div class="rts-field">
           <label for="rts-badge-sort">Sort order</label>
           <select id="rts-badge-sort">
-            <option value="easiest">Easiest first (most earners)</option>
-            <option value="rarest">Rarest first (fewest earners)</option>
-            <option value="momentum">24h momentum (highest daily gain)</option>
+            <option value="easiest">Most earners first</option>
+            <option value="rarest">Fewest earners first</option>
+            <option value="momentum">24h gain (highest first)</option>
           </select>
         </div>
         <div class="rts-field" style="justify-content:flex-end;">
@@ -1252,8 +1438,8 @@ def build_badges(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
               <th>Badge</th>
               <th>Official Requirement</th>
               <th>Earners (24h)</th>
-              <th>Funnel %</th>
-              <th>How to Unlock Faster</th>
+              <th>Awarded / Welcome!</th>
+              <th>How to Unlock</th>
             </tr>
           </thead>
           <tbody id="rts-badge-tbody">
@@ -1268,7 +1454,7 @@ def build_badges(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
 
     <section id="confirmed-trucks" class="rts-section">
       <h2>Officially Confirmed Trucks ({m['truck_count']} Verified Models)</h2>
-      <p>Driving Mania&rsquo;s public Roblox store and badge catalog confirm three specific truck models by name. Full in-game dealership pricing for every intermediate rig will be added here once verified.</p>
+      <p>Driving Mania&rsquo;s public Roblox store and badge catalog confirm three specific truck models by name. Full in-game dealership pricing for every intermediate rig will be added once verified.</p>
       <div class="rts-table-wrap">
         <table class="rts-table">
           <thead>
@@ -1287,12 +1473,12 @@ def build_badges(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, h
     </section>
 
     <section id="hardest-milestones" class="rts-section">
-      <h2>Clearing the Four Biggest Progression Drop-Offs</h2>
+      <h2>Practical Tips for the Rarest Milestones</h2>
       <ol>
-        <li><strong><a href="#badge-custom-ride">Custom Ride</a> &amp; <a href="#badge-perfect-park">Perfect Park</a>:</strong> Do not leave the garage without painting or tweaking your first upgraded rig—only 3.4% of players trigger Custom Ride. For Perfect Park, pull slightly past the striped bay so your tractor and trailer straighten out before reversing slowly inside the lines.</li>
-        <li><strong><a href="#badge-heavy-hauler">Heavy Hauler</a> &amp; <a href="#badge-money-maker">Money Maker ($100,000)</a>:</strong> Oversize hauls are the main bridge into six-figure earnings. If you prefer skipping early level gates, compare <a href="/realistic-truck-simulator/gamepasses/?pass=max-oversize#pass-table">Max Oversize</a> and <a href="/realistic-truck-simulator/gamepasses/?pass=x2-cash#pass-table">X2 Cash</a> in our pass planner.</li>
-        <li><strong><a href="#badge-explorer">Explorer ({meta['map_areas_count']} Map Areas)</a>:</strong> Repeating one lucrative corridor stalls Explorer. Pick jobs heading into unvisited regions and top up diesel before entering outer highways.</li>
-        <li><strong><a href="#badge-top-rig">Top Rig (Vanguard V9)</a> &amp; High-Count Delivery Milestones:</strong> Split your grind by goal—chain shorter routes when pushing 25 and 100 delivery counts, and run heavy long-distance loads when saving cash for the Vanguard V9.</li>
+        <li><strong><a href="#badge-custom-ride">Custom Ride</a> &amp; <a href="#badge-perfect-park">Perfect Park</a>:</strong> Apply a customization change to an owned truck early so you do not miss Custom Ride. For Perfect Park, straighten your cab and trailer before backing slowly inside the bay lines.</li>
+        <li><strong><a href="#badge-heavy-hauler">Heavy Hauler</a> &amp; <a href="#badge-money-maker">Money Maker ($100,000)</a>:</strong> Step into oversize hauls once unlocked through progression, or compare optional passes like <a href="/realistic-truck-simulator/gamepasses/?pass=max-oversize#pass-table">Max Oversize</a> and <a href="/realistic-truck-simulator/gamepasses/?pass=x2-cash#pass-table">X2 Cash</a> in our planner.</li>
+        <li><strong><a href="#badge-explorer">Explorer ({meta['map_areas_count']} Map Areas)</a>:</strong> Repeating one highway corridor leaves outer zones undiscovered—pick deliveries heading into unvisited regions and top up diesel along the way.</li>
+        <li><strong><a href="#badge-top-rig">Top Rig (Vanguard V9)</a> &amp; High-Count Delivery Milestones:</strong> Keep your focus aligned to your goal—repeat shorter jobs when counting toward 25 or 100 deliveries, and prioritize higher-paying hauls when saving cash for the Vanguard V9.</li>
       </ol>
       <p>Check the official <a href="{esc(meta['canonical_roblox_url'])}" target="_blank" rel="noopener noreferrer">Realistic Truck Simulator Roblox page</a> for live badge counts as the community grows.</p>
     </section>
@@ -1335,9 +1521,9 @@ def build_about(root: Path, page: dict, pages_cfg: dict, game: dict, m: dict, ha
       <h2>Covered Sections</h2>
       <ul>
         <li><a href="/realistic-truck-simulator/">Overview Hub</a> — Live status snapshot, gameplay loop, confirmed trucks, and game disambiguation.</li>
-        <li><a href="/realistic-truck-simulator/codes/">Codes Tracker</a> — Active code status and Eleven Games mix-up warnings.</li>
+        <li><a href="/realistic-truck-simulator/codes/">Codes Tracker</a> — Checked code status and Eleven Games mix-up warnings.</li>
         <li><a href="/realistic-truck-simulator/gamepasses/">Game Passes &amp; Robux Planner</a> — Interactive budget calculator for all {m['for_sale_pass_count']} on-sale passes and the off-sale Starter Pack.</li>
-        <li><a href="/realistic-truck-simulator/badges-and-progression/">Badges &amp; Progression</a> — {m['badge_count']}-badge completion funnel and local checklist.</li>
+        <li><a href="/realistic-truck-simulator/badges-and-progression/">Badges &amp; Progression</a> — {m['badge_count']}-badge cumulative ratio table and local checklist.</li>
       </ul>
       <p>Spot a new code, balance change, or correction? Reach us via the <a href="/realistic-truck-simulator/contact/">section contact page</a>.</p>
     </section>
@@ -1414,7 +1600,7 @@ def update_home_more_games(root: Path, m: dict) -> None:
         "alt": "Red American semi hauling a white blue-striped trailer along a sunset coastal highway in Realistic Truck Simulator",
         "title": "Realistic Truck Simulator Guide Hub",
         "summary": (
-            f"Roblox Driving Mania hub: live codes check ({m['active_code_count']} active + Eleven Games mix-up warning), "
+            f"Roblox Driving Mania hub: checked codes status ({m['active_code_count']} active + Eleven Games mix-up warning), "
             f"all {m['for_sale_pass_count']} game passes ({m['total_robux_fmt']} R$) planner, and {m['badge_count']}-badge Vanguard V9 tracker."
         ),
         "cta": "Open Realistic Truck Simulator Hub",
@@ -1591,6 +1777,8 @@ def verify_outputs(root: Path, pages_cfg: dict, game: dict, m: dict) -> None:
         raise RuntimeError("Gamepasses H2 count mismatch")
     if f"{m['for_sale_pass_count']} On-Sale ({m['total_robux_fmt']} R$ Total)" not in passes_html:
         raise RuntimeError("Gamepasses pill Robux total mismatch")
+    if f"Full On-Sale Store ({m['total_robux_fmt']} R$)" not in passes_html:
+        raise RuntimeError("Full On-Sale Store preset label mismatch")
 
     badges_html = (root / "realistic-truck-simulator" / "badges-and-progression" / "index.html").read_text(encoding="utf-8")
     if f"Interactive {m['badge_count']}-Badge Funnel &amp; Personal Checklist" not in badges_html:
@@ -1649,20 +1837,55 @@ def run_self_test() -> None:
     pages_cfg = json.loads(DATA_PAGES.read_text(encoding="utf-8"))
     game = json.loads(DATA_GAME.read_text(encoding="utf-8"))
 
-    # 3-axis mutation test: drop 1 on-sale pass (Custom Horns 49 R$), drop 1 badge (King of Deliveries), inject 1 active code
+    # 4-axis mutation test:
+    # 1) remove Custom Horns (49 R$)
+    # 2) add a brand-new 10 R$ on-sale pass (verify Full On-Sale Store preset label & slugs stay 100% synced)
+    # 3) reprice X2 Cash from 99 R$ -> 120 R$ (verify zero stale '99 R$' anywhere in generated outputs)
+    # 4) remove King of Deliveries badge & inject 1 active promo code
     mut_game = copy.deepcopy(game)
     mut_game["gamepasses"] = [p for p in mut_game["gamepasses"] if p["slug"] != "custom-horns"]
+    for p in mut_game["gamepasses"]:
+        if p["slug"] == "x2-cash":
+            p["price_robux"] = 120
+    mut_game["gamepasses"].append(
+        {
+            "slug": "test-decal-pack",
+            "id": 9999999991,
+            "name": "Test Decal Pack",
+            "for_sale": True,
+            "price_robux": 10,
+            "category": "cosmetic",
+            "category_label": "Audio & Cosmetic",
+            "priority_tier": "Optional",
+            "created": "2026-12-28",
+            "updated": "2026-12-28",
+            "icon": "/assets/realistic-truck-simulator/passes/pass-truck-radio.webp",
+            "official_summary": "Synthetic test pass for mutation checks.",
+            "who_should_buy": "Synthetic test pass.",
+            "stacks_note": "Test only.",
+        }
+    )
     mut_game["badges"] = [b for b in mut_game["badges"] if b["slug"] != "king-of-deliveries"]
     mut_game["codes"]["active"] = [
         {"code": "TESTHAUL2026", "reward": "$2,500 Cash", "added": "2026-12-28"}
     ]
+
+    # Expected on-sale total: 1643 - 49 + (120 - 99) + 10 = 1625 R$, 7 on-sale passes
     mut_m = compute_metrics(mut_game)
-    if mut_m["for_sale_pass_count"] != 6 or mut_m["total_robux"] != 1594:
+    if mut_m["for_sale_pass_count"] != 7 or mut_m["total_robux"] != 1625:
         raise RuntimeError(f"Mutation pass total mismatch: {mut_m}")
     if mut_m["badge_count"] != 11 or mut_m["rarest_badge_name"] != "Top Rig":
         raise RuntimeError(f"Mutation badge metrics mismatch: {mut_m}")
     if mut_m["active_code_count"] != 1:
         raise RuntimeError(f"Mutation active code count mismatch: {mut_m}")
+
+    mut_presets = resolve_presets(mut_game)
+    full_preset = next(p for p in mut_presets if p["id"] == "all-passes")
+    if "test-decal-pack" not in full_preset["slugs"] or "custom-horns" in full_preset["slugs"] or full_preset["cost"] != 1625:
+        raise RuntimeError(f"Full store preset did not dynamically track added/removed pass: {full_preset}")
+    x2_preset = next(p for p in mut_presets if p["id"] == "budget-x2")
+    if x2_preset["cost"] != 120 or "(120 R$)" not in x2_preset["label"]:
+        raise RuntimeError(f"Budget preset did not dynamically reflect X2 Cash reprice: {x2_preset}")
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -1681,25 +1904,24 @@ def run_self_test() -> None:
 
         build_all(tmp, pages_cfg, mut_game, sync_shared=False)
 
-        hub_html = (tmp / "realistic-truck-simulator" / "index.html").read_text(encoding="utf-8")
-        if "6 Passes" not in hub_html or "1,594 R$" not in hub_html or "11 Badges" not in hub_html or "1 Active" not in hub_html:
-            raise RuntimeError("Mutation test failed: Hub metrics did not reflect mutated counts")
-        if "King of Deliveries" in hub_html:
-            raise RuntimeError("Mutation test failed: removed badge leaked into Hub")
+        for pg in pages_cfg["pages"]:
+            txt = (tmp / pg["file"]).read_text(encoding="utf-8")
+            if re.search(r"(?<!\d)99 R\$", txt) or "1,643" in txt or "Custom Horns" in txt or "#pass-custom-horns" in txt:
+                raise RuntimeError(f"Mutation test failed: stale pass price/name/anchor leaked into {pg['file']}")
+            if "King of Deliveries" in txt or "12-badge" in txt or "12 badges" in txt:
+                raise RuntimeError(f"Mutation test failed: stale badge name/count leaked into {pg['file']}")
+
+        passes_html = (tmp / "realistic-truck-simulator" / "gamepasses" / "index.html").read_text(encoding="utf-8")
+        if "Full On-Sale Store (1,625 R$)" not in passes_html or "test-decal-pack" not in passes_html:
+            raise RuntimeError("Mutation test failed: Full On-Sale Store preset button did not include new 10 R$ pass")
+        if "Cash Multiplier Only (120 R$)" not in passes_html or "Income + Heavy Rig (469 R$)" not in passes_html:
+            raise RuntimeError("Mutation test failed: dynamic preset totals did not reflect X2 Cash 120 R$ reprice")
 
         codes_html = (tmp / "realistic-truck-simulator" / "codes" / "index.html").read_text(encoding="utf-8")
         if "TESTHAUL2026" not in codes_html or 'data-copy-text="TESTHAUL2026"' not in codes_html:
             raise RuntimeError("Mutation test failed: active code row or copy button missing")
 
-        passes_html = (tmp / "realistic-truck-simulator" / "gamepasses" / "index.html").read_text(encoding="utf-8")
-        if "1,594 R$ Total" not in passes_html or "1,643" in passes_html:
-            raise RuntimeError("Mutation test failed: Gamepasses did not update total Robux")
-
-        badges_html = (tmp / "realistic-truck-simulator" / "badges-and-progression" / "index.html").read_text(encoding="utf-8")
-        if "11-Badge Funnel" not in badges_html or "King of Deliveries" in badges_html:
-            raise RuntimeError("Mutation test failed: Badges page leaked removed badge or stale count")
-
-    print("build_realistic_truck_simulator.py --self-test PASS (3-axis pass/badge/code mutation assertions verified)")
+    print("build_realistic_truck_simulator.py --self-test PASS (4-axis add/remove/reprice pass + badge + code mutation assertions verified)")
 
 
 def main() -> int:

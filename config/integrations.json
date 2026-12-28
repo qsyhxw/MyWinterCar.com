@@ -566,12 +566,12 @@
           "location": "body",
           "count": 1,
           "attrs": {
-            "src": "/assets/realistic-truck-simulator/rts.js?v=22ea904d04"
+            "src": "/assets/realistic-truck-simulator/rts.js?v=f5a5204305"
           },
           "boolean_attrs": [
             "defer"
           ],
-          "file_sha256": "22ea904d0448c3acd5d984c6160d2c309e4f1bee7daf32c9e9986949355c61df"
+          "file_sha256": "f5a5204305dcf97047a7e65371faf466e62d59eead6ffd49653b056514ca0ef1"
         }
       ]
     }
