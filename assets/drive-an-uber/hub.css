@@ -1,0 +1,448 @@
+/* Drive An Uber Hub-specific full-bleed Art Deco Miami layout (02 §2.1 & 08 F9)
+ * Loaded ONLY on /drive-an-uber/ alongside theme.css.
+ */
+
+.dau-hub-main {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Edge-to-edge Miami Art Deco Night Hero */
+.dau-hero {
+  position: relative;
+  width: 100%;
+  background:
+    linear-gradient(100deg, rgba(7, 12, 24, 0.94) 0%, rgba(10, 16, 32, 0.84) 48%, rgba(17, 27, 51, 0.72) 100%),
+    url("/assets/drive-an-uber/promo/dau-miami-night-hero.webp") center / cover no-repeat;
+  border-bottom: 2px solid var(--dau-border-strong);
+  padding: 36px 20px 64px;
+}
+
+.dau-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.dau-hero-copy {
+  min-width: 0;
+}
+
+.dau-hero-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dau-hero-copy h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  color: var(--dau-ink);
+  text-shadow: 0 4px 18px rgba(4, 8, 20, 0.7);
+}
+
+.dau-hero-lead {
+  margin: 0 0 16px;
+  max-width: 58ch;
+  font-size: 1.03rem;
+  color: #dde7fb;
+}
+
+.dau-hero-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--dau-muted);
+}
+
+.dau-hero-status span {
+  white-space: nowrap;
+}
+
+/* Right-side Dec 28 Drop Dispatch Board (breaks boxed hero formula) */
+.dau-dispatch-board {
+  background: rgba(7, 12, 24, 0.9);
+  border: 1px solid var(--dau-border-strong);
+  border-top: 3px solid var(--dau-magenta);
+  border-radius: var(--dau-radius);
+  padding: 18px 20px;
+  box-shadow: 0 16px 36px rgba(2, 6, 18, 0.65);
+  min-width: 0;
+}
+
+.dau-dispatch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dau-dispatch-title {
+  font-family: var(--dau-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--dau-ink);
+}
+
+.dau-dispatch-list {
+  display: grid;
+  gap: 10px;
+}
+
+.dau-dispatch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 9px;
+  background: var(--dau-surface);
+  border: 1px solid var(--dau-border);
+  text-decoration: none;
+  color: var(--dau-ink);
+}
+
+.dau-dispatch-row:hover {
+  border-color: var(--dau-cyan);
+  background: var(--dau-surface-alt);
+}
+
+.dau-dispatch-row img {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  border: 1px solid var(--dau-border-strong);
+  background: var(--dau-surface-deep);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.dau-dispatch-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.dau-dispatch-info strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--dau-ink);
+}
+
+.dau-dispatch-info span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--dau-muted);
+}
+
+.dau-dispatch-price {
+  font-family: var(--dau-display);
+  font-weight: 700;
+  color: var(--dau-gold);
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+
+/* Straddling Telemetry Strip */
+.dau-telemetry-wrap {
+  max-width: 1200px;
+  margin: -34px auto 24px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.dau-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dau-metric-tile {
+  background: var(--dau-surface);
+  border: 1px solid var(--dau-border-strong);
+  border-radius: var(--dau-radius-sm);
+  padding: 14px 16px;
+  box-shadow: var(--dau-shadow);
+  min-width: 0;
+}
+
+.dau-metric-label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dau-muted);
+}
+
+.dau-metric-val {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--dau-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--dau-ink);
+}
+
+.dau-metric-note {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--dau-cyan);
+  margin-top: 2px;
+}
+
+/* Hub Content Shell */
+.dau-hub-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 44px;
+}
+
+/* Quick Jump Grid (even 2x3 on mobile, 6-col on desktop) */
+.dau-quick-jump {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.dau-quick-jump a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-align: center;
+  border-radius: var(--dau-radius-sm);
+  background: var(--dau-surface);
+  border: 1px solid var(--dau-border);
+  color: var(--dau-ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.dau-quick-jump a:hover {
+  border-color: var(--dau-cyan);
+  color: var(--dau-cyan);
+  background: var(--dau-surface-alt);
+}
+
+/* Asymmetric 2 Featured + 4 Compact Task Deck */
+.dau-deck-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dau-deck-compact {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dau-task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: var(--dau-surface-deep);
+  border: 1px solid var(--dau-border);
+  border-radius: var(--dau-radius);
+  text-decoration: none;
+  color: var(--dau-ink);
+  min-width: 0;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+.dau-task-card:hover {
+  border-color: var(--dau-cyan);
+  background: var(--dau-surface-alt);
+  transform: translateY(-2px);
+}
+
+.dau-task-card.is-featured {
+  border-top: 3px solid var(--dau-cyan-btn);
+  padding: 20px;
+}
+
+.dau-task-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dau-task-top img {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid var(--dau-border-strong);
+  background: var(--dau-bg);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.dau-task-title {
+  font-family: var(--dau-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dau-ink);
+  line-height: 1.2;
+}
+
+.dau-task-desc {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--dau-muted);
+}
+
+.dau-task-cta {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dau-cyan);
+}
+
+/* Visual preview split */
+.dau-visual-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dau-visual-card {
+  background: var(--dau-surface-deep);
+  border: 1px solid var(--dau-border);
+  border-radius: var(--dau-radius-sm);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.dau-visual-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.dau-visual-body {
+  padding: 14px 16px;
+}
+
+.dau-visual-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.04rem;
+  color: var(--dau-ink);
+}
+
+.dau-visual-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--dau-muted);
+}
+
+/* Updates list */
+.dau-updates-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dau-update-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--dau-surface-deep);
+  border: 1px solid var(--dau-border);
+  border-left: 3px solid var(--dau-magenta);
+  border-radius: var(--dau-radius-sm);
+  text-decoration: none;
+  color: var(--dau-ink);
+}
+
+.dau-update-item:hover {
+  border-color: var(--dau-cyan);
+  background: var(--dau-surface-alt);
+}
+
+.dau-update-date {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--dau-lime);
+}
+
+.dau-update-item strong {
+  font-family: var(--dau-display);
+  font-size: 1rem;
+  color: var(--dau-ink);
+}
+
+.dau-update-item span {
+  font-size: 0.88rem;
+  color: var(--dau-muted);
+}
+
+@media (max-width: 1040px) {
+  .dau-hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .dau-telemetry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dau-deck-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dau-quick-jump {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .dau-hero {
+    padding: 20px 14px 44px;
+  }
+
+  .dau-hero-copy h1 {
+    font-size: 1.85rem;
+  }
+
+  .dau-telemetry-wrap {
+    margin: -26px auto 18px;
+    padding: 0 14px;
+  }
+
+  .dau-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dau-hub-shell {
+    padding: 0 14px 36px;
+  }
+
+  .dau-quick-jump {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dau-deck-featured,
+  .dau-deck-compact,
+  .dau-visual-split,
+  .dau-updates-list {
+    grid-template-columns: 1fr;
+  }
+}

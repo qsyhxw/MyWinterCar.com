@@ -1,0 +1,4 @@
+Outfit Font Family (weight 700, Latin subset woff2)
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+Self-hosted locally for mywintercar.com/drive-an-uber/.

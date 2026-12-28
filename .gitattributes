@@ -9,4 +9,5 @@ drift-boss/**/*.html text eol=lf
 xtreme-city-drifting/**/*.html text eol=lf
 hardpack-rally/**/*.html text eol=lf
 realistic-truck-simulator/**/*.html text eol=lf
+drive-an-uber/**/*.html text eol=lf
 .github/workflows/*.yml text eol=lf

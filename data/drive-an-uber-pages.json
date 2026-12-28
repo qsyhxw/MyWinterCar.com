@@ -1,0 +1,160 @@
+{
+  "game": "drive-an-uber",
+  "game_name": "Drive An Uber",
+  "site_origin": "https://mywintercar.com",
+  "hub_url": "/drive-an-uber/",
+  "contact_email": "contact@megabonk.org",
+  "version_label": "Dec 28, 2026 Update",
+  "updated": "2026-12-28",
+  "pages": [
+    {
+      "id": "hub",
+      "slug": "",
+      "url": "/drive-an-uber/",
+      "file": "drive-an-uber/index.html",
+      "nav_label": "Overview",
+      "in_nav": true,
+      "plain": false,
+      "format": "hub",
+      "updated": "2026-12-28",
+      "title": "Drive An Uber Guide & Wiki: Codes, 18 Passes & Cars",
+      "description": "Unofficial Drive An Uber Roblox guide: checked codes status, all 18 game passes with bundle overlap planner, 5-star tips, and Miami car progression.",
+      "h1": "Drive An Uber Guide & Wiki",
+      "og_image": "/assets/drive-an-uber/promo/dau-miami-night-hero.webp"
+    },
+    {
+      "id": "codes",
+      "slug": "codes",
+      "url": "/drive-an-uber/codes/",
+      "file": "drive-an-uber/codes/index.html",
+      "nav_label": "Codes",
+      "in_nav": true,
+      "plain": false,
+      "format": "codes",
+      "updated": "2026-12-28",
+      "title": "Drive An Uber Codes (Dec 2026): Active List & Gift Check",
+      "description": "Are there working Drive An Uber codes in Roblox? Verified code status, in-game phone app check, what the gift icon means, and fake cross-game code warnings.",
+      "h1": "Drive An Uber Codes (December 2026)",
+      "og_image": "/assets/drive-an-uber/frames/phone-apps-night.webp"
+    },
+    {
+      "id": "gamepasses",
+      "slug": "gamepasses",
+      "url": "/drive-an-uber/gamepasses/",
+      "file": "drive-an-uber/gamepasses/index.html",
+      "nav_label": "Game Passes",
+      "in_nav": true,
+      "plain": false,
+      "format": "database",
+      "updated": "2026-12-28",
+      "title": "Drive An Uber Game Passes: All 18 Passes & Bundle Planner",
+      "description": "Compare all 18 Drive An Uber game passes and Dec 28 bundles in Roblox. Avoid non-stacking overlap traps, check cash bonuses, and plan your Robux budget.",
+      "h1": "Drive An Uber Game Passes & Robux Bundle Planner",
+      "og_image": "/assets/drive-an-uber/icons/pass-miami-ultimate.webp"
+    },
+    {
+      "id": "beginner",
+      "slug": "cars-and-5-star-guide",
+      "url": "/drive-an-uber/cars-and-5-star-guide/",
+      "file": "drive-an-uber/cars-and-5-star-guide/index.html",
+      "nav_label": "Cars & 5-Star",
+      "in_nav": true,
+      "plain": false,
+      "format": "beginner",
+      "updated": "2026-12-28",
+      "title": "Drive An Uber Beginner Guide: Best Cars, Money & 5 Stars",
+      "description": "Start fast in Drive An Uber on Roblox: first-30-minute loop, in-game phone apps, 5-star rating rules, confirmed Miami cars, and fast-money priorities.",
+      "h1": "Drive An Uber Cars, 5-Star Rating & Fast Money Guide",
+      "og_image": "/assets/drive-an-uber/frames/cockpit-flagler-destination.webp"
+    },
+    {
+      "id": "about",
+      "slug": "about",
+      "url": "/drive-an-uber/about/",
+      "file": "drive-an-uber/about/index.html",
+      "nav_label": "About",
+      "in_nav": false,
+      "plain": true,
+      "format": "other",
+      "updated": "2026-12-28",
+      "title": "About This Drive An Uber Guide Hub | mywintercar.com",
+      "description": "Scope, official Roblox data verification standards, and editorial independence for the Drive An Uber guide section hosted on mywintercar.com.",
+      "h1": "About This Drive An Uber Guide Hub",
+      "og_image": "/assets/drive-an-uber/promo/dau-miami-night-hero.webp"
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "url": "/drive-an-uber/contact/",
+      "file": "drive-an-uber/contact/index.html",
+      "nav_label": "Contact",
+      "in_nav": false,
+      "plain": true,
+      "format": "other",
+      "updated": "2026-12-28",
+      "title": "Contact the Drive An Uber Guide Hub | mywintercar.com",
+      "description": "Report new Drive An Uber Roblox promo codes, game pass price updates, vehicle additions, or factual corrections to mywintercar.com.",
+      "h1": "Contact the Drive An Uber Guide Hub",
+      "og_image": "/assets/drive-an-uber/promo/dau-miami-night-hero.webp"
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-28",
+      "label": "3 New Bundles & Bundle Overlap Calculator",
+      "url": "/drive-an-uber/gamepasses/?cat=bundle#pass-catalog",
+      "summary": "Logged Miami Ultimate (799 R$), Street King (299 R$), and First Ride Pack (49 R$) with non-stacking overlap alerts."
+    },
+    {
+      "date": "2026-12-28",
+      "label": "Codes & [Gift] Title Verification",
+      "url": "/drive-an-uber/codes/",
+      "summary": "Confirmed 0 active codes across official Roblox listings and all 12 in-game phone apps; separated real bundles from fake cross-game codes."
+    },
+    {
+      "date": "2026-12-28",
+      "label": "Miami Cars, Phone UI & 5-Star Rating Guide",
+      "url": "/drive-an-uber/cars-and-5-star-guide/",
+      "summary": "Mapped the 12-app phone screen, 7 confirmed vehicles, Uber Eats mode, LUMA stations, and 5-star driving rules."
+    }
+  ],
+  "footer": {
+    "tagline": "Independent Roblox guide hub for Drive An Uber — Miami fare progression, verified game pass database, and code tracking.",
+    "disclaimer": "Unofficial fan resource hosted on mywintercar.com. Not affiliated with Drive An Uber (Roblox Group 206145492 / pyrokidd), Roblox Corporation, or Uber Technologies.",
+    "columns": [
+      {
+        "title": "Core Guides",
+        "links": [
+          { "label": "Hub Overview", "href": "/drive-an-uber/" },
+          { "label": "Codes & Gift Status", "href": "/drive-an-uber/codes/" },
+          { "label": "Game Passes & Bundles", "href": "/drive-an-uber/gamepasses/" },
+          { "label": "Cars & 5-Star Guide", "href": "/drive-an-uber/cars-and-5-star-guide/" }
+        ]
+      },
+      {
+        "title": "Tools & Shortcuts",
+        "links": [
+          { "label": "Bundle Overlap Planner", "href": "/drive-an-uber/gamepasses/#bundle-planner" },
+          { "label": "New Dec 28 Bundles", "href": "/drive-an-uber/gamepasses/?cat=bundle#pass-catalog" },
+          { "label": "Cash & Utility Passes", "href": "/drive-an-uber/gamepasses/?cat=economy#pass-catalog" },
+          { "label": "In-Game 12-App Phone", "href": "/drive-an-uber/cars-and-5-star-guide/#phone-apps" }
+        ]
+      },
+      {
+        "title": "Official & Info",
+        "links": [
+          { "label": "Play on Roblox", "href": "https://www.roblox.com/games/84695591591923/Drive-An-Uber", "external": true },
+          { "label": "Official Roblox Group", "href": "https://www.roblox.com/communities/206145492/Drive-An-Uber", "external": true },
+          { "label": "About This Hub", "href": "/drive-an-uber/about/" },
+          { "label": "Contact & Corrections", "href": "/drive-an-uber/contact/" }
+        ]
+      }
+    ],
+    "info": [
+      { "label": "About", "href": "/drive-an-uber/about/" },
+      { "label": "Contact", "href": "/drive-an-uber/contact/" },
+      { "label": "Privacy", "href": "/privacy#drive-an-uber" },
+      { "label": "More games", "href": "/#more-games" }
+    ]
+  }
+}
