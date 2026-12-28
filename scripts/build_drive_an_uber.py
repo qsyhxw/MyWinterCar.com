@@ -516,7 +516,7 @@ def build_hub(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asset_
             "/drive-an-uber/codes/",
             "/assets/drive-an-uber/icons/pass-aurora-gt-christmas.webp",
             f"Codes Check ({m['code_status_short']})",
-            "Verified 0-code status, 12-app phone check, gift icon breakdown, and fake code alerts.",
+            "0 listed in checked Roblox sources, 12-app phone home-screen check, gift-tag timeline, and cross-game code alerts.",
             "Check Codes Status",
         ),
         (
@@ -948,12 +948,12 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
       <p>Core player utilities in Drive An Uber live on the cockpit smartphone. Across all {m['phone_app_count']} captured home-screen apps plus the bottom dock (Phone, Messages, Browser, and Settings), no dedicated Codes, Twitter, or Gift Code app appears on the home screen.</p>
       <div class="dau-frame-grid">
         <figure class="dau-figure">
-          {img_tag(root, '/assets/drive-an-uber/frames/phone-apps-night.webp', 'In-game smartphone home screen at night inside Drive An Uber showing 12 apps including Uber, Uber Eats, Garage, My Home, Maps, SpeedCam, Music, and Notes with no Codes app', eager=True)}
-          <figcaption>Night shift phone screen showing all 12 installed apps and bottom dock Settings — no promo code redemption app appears in the current build.</figcaption>
+          {img_tag(root, '/assets/drive-an-uber/frames/phone-apps-night.webp', 'In-game smartphone home screen at night inside Drive An Uber showing 12 apps including Uber, Uber Eats, Garage, My Home, Maps, SpeedCam, Music, and Notes with no dedicated Codes app visible', eager=True)}
+          <figcaption>Night shift phone screen showing all 12 installed home-screen apps and bottom dock Settings — no dedicated Codes app appears on the captured home screen.</figcaption>
         </figure>
         <figure class="dau-figure">
           {img_tag(root, '/assets/drive-an-uber/frames/phone-apps-rain-day.webp', 'Daytime rainy cabin view in Drive An Uber with the open smartphone home screen, balance pill, and center navigation display')}
-          <figcaption>Daytime rain view confirming the same 12-app layout alongside the balance bar and dashboard navigation display.</figcaption>
+          <figcaption>Daytime rain view confirming the same 12-app home-screen layout alongside the balance bar and dashboard navigation display.</figcaption>
         </figure>
       </div>
       <p>Verified apps on the smartphone grid:</p>
@@ -963,7 +963,7 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
     </section>
 
     <section id="gift-tag" class="dau-section">
-      <h2>What the Gift Icon in the Roblox Title Actually Means</h2>
+      <h2>Possible Meaning of the Gift Icon in the Roblox Title</h2>
       <p>{esc(codes_data['gift_tag_note'])}</p>
       <p>If you want extra starting cash or faster fare earnings today without waiting for promo codes, compare <a href="/drive-an-uber/gamepasses/?cat=bundle#pass-catalog">the {m['bundle_count']} December 28 bundles</a> (First Ride Pack at {m['fr_price']} R$, Street King at {m['sk_price']} R$, and Miami Ultimate at 799 R$) or follow our free <a href="/drive-an-uber/cars-and-5-star-guide/">5-star fast-money loop</a>.</p>
     </section>
@@ -1200,7 +1200,7 @@ def build_gamepasses(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict,
         <span class="dau-pill dau-pill-muted">{m['off_sale_count']} Off-Sale Retired</span>
       </div>
       <div class="dau-answer-box">
-        <p><strong>Best buy order:</strong> Buy <strong>2x Base Pay</strong> + <strong>Dispatch Pro</strong> standalone, or grab <strong>Street King ({m['sk_price']:,} R$)</strong> only if you own none of its three unlocks (bundles do not stack).</p>
+        <p><strong>Best buy order:</strong> Buy <strong>2x Base Pay</strong> + <strong>Dispatch Pro</strong> standalone, or grab <strong>Street King ({m['sk_price']:,} R$)</strong> only if you own none of its three unlocks (items you already own do not stack).</p>
       </div>
       <div class="dau-btn-row">
         <a class="dau-btn dau-btn-primary" href="#bundle-planner">Bundle Overlap Planner</a>
@@ -1484,11 +1484,11 @@ def build_beginner(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, a
 
     <section id="core-loop" class="dau-section">
       <h2>First-Person Cockpit HUD, Boarding &amp; Mobile Controls</h2>
-      <p>Your cockpit displays live route banners at the top of the screen (for example, <code>PICKUP · Bahia · 2.4 mi</code> or <code>DESTINATION · Flagler Theatre · 1.5 mi</code>), street names on the center GPS, and gear, speed limit (<code>LIMIT 30</code>), and energy bars behind the wheel. On mobile devices, touch <code>BRAKE</code> and <code>GAS</code> buttons appear directly over the right screen.</p>
+      <p>Your cockpit displays live route banners at the top of the screen (for example, <code>PICKUP · Bahia · 2.6 km</code> or <code>DESTINATION · Flagler Theatre · 1.5 km</code>), street names on the center GPS, and gear, speed limit (<code>LIMIT 30</code>), and energy bars behind the wheel. On mobile devices, touch <code>BRAKE</code> and <code>GAS</code> buttons appear directly over the right screen.</p>
       <div class="dau-frame-grid">
         <figure class="dau-figure">
-          {img_tag(root, '/assets/drive-an-uber/frames/cockpit-flagler-destination.webp', 'First-person Coast steering wheel HUD showing DESTINATION Flagler Theatre 1.5 mi banner, Biscayne Park GPS map, and mounted Uber phone', eager=True)}
-          <figcaption>Active drop-off HUD heading toward Flagler Theatre (1.5 mi) with mounted phone GPS and Biscayne Park center navigation.</figcaption>
+          {img_tag(root, '/assets/drive-an-uber/frames/cockpit-flagler-destination.webp', 'First-person Coast steering wheel HUD showing DESTINATION Flagler Theatre 1.5 km banner, Biscayne Park GPS map, and mounted Uber phone', eager=True)}
+          <figcaption>Active drop-off HUD heading toward Flagler Theatre (1.5 km) with mounted phone GPS and Biscayne Park center navigation.</figcaption>
         </figure>
         <figure class="dau-figure">
           {img_tag(root, '/assets/drive-an-uber/frames/passenger-boarding-backseat.webp', 'First-person cabin view of a passenger opening the rear car door to board the sedan in Drive An Uber')}
@@ -1499,13 +1499,13 @@ def build_beginner(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, a
           <figcaption>Watch the center gauge for <code>LIMIT 30</code> speed zones and remaining fuel/charge; mobile drivers get dedicated touch GAS and BRAKE controls.</figcaption>
         </figure>
         <figure class="dau-figure">
-          {img_tag(root, '/assets/drive-an-uber/frames/miami-pickup-stop-sign.webp', 'Miami street approach in Drive An Uber showing PICKUP Bahia 2.4 mi banner, STOP sign intersection, and Flagler St center screen')}
-          <figcaption>Coast early before STOP intersections on Flagler St — hard stops immediately hurt passenger satisfaction.</figcaption>
+          {img_tag(root, '/assets/drive-an-uber/frames/miami-pickup-stop-sign.webp', 'Miami street approach in Drive An Uber showing PICKUP Bahia 2.6 km banner, STOP sign intersection, and Flagler St center screen')}
+          <figcaption>Coast early before STOP intersections on Flagler St (PICKUP Bahia 2.6 km) — hard stops immediately hurt passenger satisfaction.</figcaption>
         </figure>
       </div>
       <figure class="dau-figure">
-        {img_tag(root, '/assets/drive-an-uber/frames/miami-bridge-dolphin-expy.webp', 'Bridge approach along Dolphin Expy in Drive An Uber with PICKUP Bahia 1.2 mi route indicator')}
-        <figcaption>Cross-town bridge runs along Dolphin Expy link Pine Bend, Downtown Miami, and waterfront pickups.</figcaption>
+        {img_tag(root, '/assets/drive-an-uber/frames/miami-bridge-dolphin-expy.webp', 'Bridge approach along Dolphin Expy in Drive An Uber with PICKUP Bahia 1.2 km route indicator')}
+        <figcaption>Cross-town bridge runs along Dolphin Expy (PICKUP Bahia 1.2 km) link Pine Bend, Downtown Miami, and waterfront pickups.</figcaption>
       </figure>
     </section>
 
@@ -1822,20 +1822,28 @@ def update_sitemap(root: Path, pages_cfg: dict) -> None:
         )
     replacement_chunk = "\n".join(new_blocks)
 
-    url_block_re = re.compile(r"  <url>\s*<loc>([^<]+)</loc>.*?</url>", re.S)
-    matches = list(url_block_re.finditer(norm))
-    dau_matches = [m for m in matches if m.group(1).strip().startswith(prefix)]
+    # Remove ONLY individual /drive-an-uber/ <url> blocks (never deleting interleaved sibling blocks),
+    # then insert the fresh section blocks at the first prior occurrence or before </urlset>.
+    url_block_re = re.compile(r"  <url>\s*<loc>([^<]+)</loc>.*?</url>\n?", re.S)
+    inserted = False
 
-    if dau_matches:
-        start = dau_matches[0].start()
-        end = dau_matches[-1].end()
-        new_norm = norm[:start] + replacement_chunk + norm[end:]
-    else:
+    def _replace_match(m_obj: re.Match) -> str:
+        nonlocal inserted
+        loc = m_obj.group(1).strip()
+        if not loc.startswith(prefix):
+            return m_obj.group(0)
+        if not inserted:
+            inserted = True
+            return replacement_chunk + "\n"
+        return ""
+
+    new_norm = url_block_re.sub(_replace_match, norm)
+    if not inserted:
         close_tag = "</urlset>"
-        idx = norm.rfind(close_tag)
+        idx = new_norm.rfind(close_tag)
         if idx == -1:
             raise RuntimeError("Missing </urlset> in sitemap.xml")
-        before = norm[:idx].rstrip("\n")
+        before = new_norm[:idx].rstrip("\n")
         new_norm = before + "\n" + replacement_chunk + "\n\n</urlset>"
 
     # Validate well-formed XML before writing
@@ -2066,7 +2074,24 @@ def run_self_test() -> None:
     if any(p["id"] in ("grind-duo", "efficiency-trio") for p in off_presets):
         raise RuntimeError(f"Mutation test failed: presets survived after Dispatch Pro went off-sale: {off_presets}")
 
-    print("build_drive_an_uber.py --self-test PASS (5-axis add/remove/reprice/off-sale pass + bundle math + active code mutation verified)")
+    # 6th axis: interleaved non-DAU URL in sitemap.xml must survive update_sitemap untouched
+    with tempfile.TemporaryDirectory() as td_sm:
+        sm_root = Path(td_sm)
+        sample_sm = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n'
+            '  <url>\n    <loc>https://mywintercar.com/drive-an-uber/</loc>\n    <lastmod>2026-12-27</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n'
+            '  <url>\n    <loc>https://mywintercar.com/interleaved-sibling/</loc>\n    <lastmod>2026-12-20</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n    <xhtml:link/>\n  </url>\n'
+            '  <url>\n    <loc>https://mywintercar.com/drive-an-uber/codes/</loc>\n    <lastmod>2026-12-27</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n\n'
+            '</urlset>\n'
+        ).replace("<xhtml:link/>", "")
+        (sm_root / "sitemap.xml").write_text(sample_sm, encoding="utf-8")
+        update_sitemap(sm_root, pages_cfg)
+        sm_out = (sm_root / "sitemap.xml").read_text(encoding="utf-8")
+        if "https://mywintercar.com/interleaved-sibling/" not in sm_out or sm_out.count("https://mywintercar.com/drive-an-uber/") != 6:
+            raise RuntimeError(f"Mutation test failed: interleaved sibling lost or wrong DAU count in sitemap:\n{sm_out}")
+
+    print("build_drive_an_uber.py --self-test PASS (6-axis pass/bundle/code/interleaved-sitemap mutation verified)")
 
 
 def main() -> int:

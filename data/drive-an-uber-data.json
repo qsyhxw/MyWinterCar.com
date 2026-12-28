@@ -29,12 +29,12 @@
     "expired": [],
     "checked_scope": "Roblox official experience description, Drive An Uber group 206145492 page, and in-game 12-app phone UI",
     "status_summary": "No developer-listed promo codes appear in the checked official Roblox experience description, group overview, or captured 12-app phone home screens as of December 28, 2026.",
-    "gift_tag_note": "The developer has not published an explicit note defining the gift icon in the Roblox title; based on Roblox catalog timestamps, it coincides with the December 28 seasonal bundle drops (Miami Ultimate, Street King, First Ride Pack) and the limited Aurora GT Christmas Edition sold until January 6, 2027 rather than any listed promo code.",
+    "gift_tag_note": "The developer has not published an explicit note defining the gift icon in the Roblox title. Based on Roblox catalog timestamps, it coincides with the December 28 seasonal bundle drops (Miami Ultimate, Street King, First Ride Pack) and the limited Aurora GT Christmas Edition sold until January 6, 2027, while no developer promo codes appear in the checked official description or group overview.",
     "wrong_game_codes": [
       {
         "fake_code": "DRIVINGEMPIRE / CARCRUSHERS / SUMMER2026",
         "actual_game": "Driving Empire (Voldex)",
-        "why_invalid": "Unrelated Roblox open-world racing title; Drive An Uber has no code box and rejects other games' codes."
+        "why_invalid": "Unrelated Roblox open-world racing title; promo codes from another Roblox experience do not apply to Drive An Uber (Place ID 84695591591923)."
       },
       {
         "fake_code": "UD2026 / SPEED / CASH",
