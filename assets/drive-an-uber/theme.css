@@ -20,8 +20,8 @@
   --dau-surface: #111b33;
   --dau-surface-alt: #162342;
   --dau-surface-deep: #070c18;
-  --dau-border: #2a406e;
-  --dau-border-strong: #4364a8;
+  --dau-border: #3a548a;
+  --dau-border-strong: #5e85d6;
   --dau-ink: #f3f7ff;
   --dau-muted: #b8c7e6;
   --dau-cyan: #3cf0ff;
@@ -671,7 +671,7 @@ body.drive-an-uber-theme {
   min-height: 44px;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 2px solid #5f82c4;
+  border: 2px solid #6c92e0;
   background: var(--dau-surface-deep);
   color: var(--dau-ink);
   font-family: var(--dau-body);

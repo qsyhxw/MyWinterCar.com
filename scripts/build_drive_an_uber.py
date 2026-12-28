@@ -130,21 +130,29 @@ def compute_metrics(game: dict) -> dict:
     min_pass = min(for_sale, key=pass_price) if for_sale else None
     max_pass = max(for_sale, key=pass_price) if for_sale else None
 
-    # Dynamic Street King standalone component sum
+    # Dynamic Street King standalone component sum (only complete when all included passes are on-sale)
     sk = find_pass(game, "street-king")
     sk_parts_sum = 0
     sk_diff = 0
+    sk_parts_complete = False
+    sk_cash_grant = int(sk.get("cash_grant") or 0) if sk else 0
     if sk and sk.get("for_sale"):
-        for cslug in sk.get("includes_slugs", []):
-            cp = find_pass(game, cslug)
-            if cp and cp.get("for_sale"):
-                sk_parts_sum += pass_price(cp)
-        sk_diff = pass_price(sk) - sk_parts_sum
+        inc_slugs = sk.get("includes_slugs", [])
+        if inc_slugs:
+            found_parts = [find_pass(game, cslug) for cslug in inc_slugs]
+            if all(cp and cp.get("for_sale") and cp.get("price_robux") is not None for cp in found_parts):
+                sk_parts_sum = sum(pass_price(cp) for cp in found_parts)
+                sk_diff = pass_price(sk) - sk_parts_sum
+                sk_parts_complete = True
 
     # Dynamic First Ride vs Coast Starter diff
     fr = find_pass(game, "first-ride-pack")
     cs = find_pass(game, "coast-starter-pack")
-    fr_vs_cs_diff = (pass_price(fr) - pass_price(cs)) if (fr and cs and fr.get("for_sale") and cs.get("for_sale")) else 0
+    fr_cash_grant = int(fr.get("cash_grant") or 0) if fr else 0
+    fr_vs_cs_complete = bool(fr and cs and fr.get("for_sale") and cs.get("for_sale"))
+    fr_vs_cs_diff = (pass_price(fr) - pass_price(cs)) if fr_vs_cs_complete else 0
+    aurora = find_pass(game, "aurora-gt-christmas")
+    aurora_deadline = aurora.get("sale_deadline") if (aurora and aurora.get("for_sale")) else None
 
     up = int(meta["up_votes"])
     down = int(meta["down_votes"])
@@ -167,9 +175,14 @@ def compute_metrics(game: dict) -> dict:
         "sk_price": pass_price(sk) if (sk and sk.get("for_sale")) else 0,
         "sk_parts_sum": sk_parts_sum,
         "sk_diff": sk_diff,
+        "sk_parts_complete": sk_parts_complete,
+        "sk_cash_grant": sk_cash_grant,
         "fr_price": pass_price(fr) if (fr and fr.get("for_sale")) else 0,
+        "fr_cash_grant": fr_cash_grant,
         "cs_price": pass_price(cs) if (cs and cs.get("for_sale")) else 0,
+        "fr_vs_cs_complete": fr_vs_cs_complete,
         "fr_vs_cs_diff": fr_vs_cs_diff,
+        "aurora_deadline": aurora_deadline,
         "active_code_count": len(active_codes),
         "code_status_short": f"{len(active_codes)} Listed" if len(active_codes) == 0 else f"{len(active_codes)} Active",
         "wrong_code_count": len(wrong_codes),
@@ -427,13 +440,17 @@ def build_hub(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asset_
     hub_faqs = [
         {
             "q": "Are there any working Drive An Uber codes right now?",
-            "a": f"There are currently {m['active_code_count']} developer-listed active codes in Drive An Uber as of {meta['checked_date']}. Neither the official Roblox description nor the 12-app in-game phone includes a code redemption box.",
+            "a": (
+                f"There are currently {m['active_code_count']} developer-listed active codes found in the checked official Roblox experience description, group overview, and captured 12-app phone home screens as of {meta['checked_date']}."
+                if m["active_code_count"] == 0
+                else f"There are currently {m['active_code_count']} developer-listed active code(s) tracked on the Codes page as of {meta['checked_date']}."
+            ),
             "link_href": "/drive-an-uber/codes/",
             "link_label": "Open the Codes & Gift Check page",
         },
         {
             "q": "What does the gift icon in the Drive An Uber Roblox title mean?",
-            "a": "The gift tag highlights seasonal holiday bundles and limited cars — specifically the three December 28 bundles (Miami Ultimate, Street King, First Ride Pack) and the limited Aurora GT Christmas Edition sold until January 6, 2027 — rather than a free text-code prompt.",
+            "a": game["codes"]["gift_tag_note"],
             "link_href": "/drive-an-uber/codes/#gift-tag",
             "link_label": "Read the full gift-icon breakdown",
         },
@@ -444,8 +461,8 @@ def build_hub(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asset_
             "link_label": "Open all 18 passes in the Robux Planner",
         },
         {
-            "q": "Do Drive An Uber bundles refund or stack items you already own?",
-            "a": "No. The official Roblox bundle descriptions for Miami Ultimate, Street King, and First Ride Pack explicitly warn that items you already own do not stack. Check your owned passes in the Bundle Overlap Planner before buying.",
+            "q": "Do Drive An Uber bundles stack with items you already own?",
+            "a": "No. The official Roblox bundle descriptions for Miami Ultimate, Street King, and First Ride Pack explicitly state that items you already own do not stack. Check your owned passes in the Bundle Overlap Planner before buying.",
             "link_href": "/drive-an-uber/gamepasses/#bundle-planner",
             "link_label": "Run the Bundle Overlap Planner",
         },
@@ -506,7 +523,11 @@ def build_hub(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asset_
             "/drive-an-uber/gamepasses/?cat=bundle#pass-catalog",
             "/assets/drive-an-uber/icons/pass-street-king.webp",
             f"{m['bundle_count']} New Dec 28 Bundles",
-            f"Street King ({m['sk_price']} R$ vs {m['sk_parts_sum']} R$ parts), Miami Ultimate, and First Ride Pack math.",
+            (
+                f"Street King ({m['sk_price']:,} R$ vs {m['sk_parts_sum']:,} R$ parts), Miami Ultimate, and First Ride Pack math."
+                if m["sk_parts_complete"]
+                else "Compare Miami Ultimate, Street King, and First Ride Pack contents and overlap rules."
+            ),
             "Filter Dec 28 Bundles",
         ),
         (
@@ -604,6 +625,34 @@ def build_hub(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asset_
     header_html = render_header(root, pg, pages_cfg)
     footer_html = render_footer(pages_cfg)
 
+    sk_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>Street King ({m['sk_price']:,} R$) vs Standalone ({m['sk_parts_sum']:,} R$)</h3>
+          <p>Bundles <a href="#pass-apex-gt">Apex GT</a> + <a href="#pass-2x-base-pay">2x Base Pay</a> + <a href="#pass-radar-speed-cameras">Radar</a> plus ${m['sk_cash_grant']:,} cash. Paying {m['sk_diff']:,} R$ above standalone adds ${m['sk_cash_grant']:,} cash, but already-owned items do not stack.</p>
+        </div>"""
+        if m["sk_parts_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Street King Bundle Components</h3>
+          <p>Check current standalone availability in the table above before purchasing Street King — official bundle terms state items you already own do not stack.</p>
+        </div>"""
+    )
+    fr_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>First Ride Pack ({m['fr_price']:,} R$) vs Coast Starter ({m['cs_price']:,} R$)</h3>
+          <p>First Ride Pack adds {m['fr_vs_cs_diff']:,} R$ over <a href="#pass-coast-starter-pack">Coast Starter Pack</a> for ${m['fr_cash_grant']:,} cash, Sunrise Coral paint, and a Coral Sunset charm. Both unlock Coast (different extras) and owned items do not stack.</p>
+        </div>"""
+        if m["fr_vs_cs_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Coast Starter Options</h3>
+          <p>Compare current Coast pack availability in the catalog table above; already-owned Coast unlocks do not stack.</p>
+        </div>"""
+    )
+    aurora_clause = (
+        f' <a href="#pass-aurora-gt-christmas">Aurora GT Christmas</a> ends {esc(m["aurora_deadline"])} with locked customization.'
+        if m["aurora_deadline"]
+        else ""
+    )
+
     return f"""{head_html}
 <body class="drive-an-uber-theme drive-an-uber-hub" data-format="hub">
 {header_html}
@@ -656,7 +705,7 @@ def build_hub(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asset_
         <div class="dau-metric-tile">
           <span class="dau-metric-label">Active Codes</span>
           <span class="dau-metric-val">{esc(m['code_status_short'])}</span>
-          <span class="dau-metric-note">No code app on phone</span>
+          <span class="dau-metric-note">Checked official sources</span>
         </div>
         <div class="dau-metric-tile">
           <span class="dau-metric-label">On-Sale Passes</span>
@@ -772,8 +821,8 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
     else:
         code_rows = [
             f"""            <tr>
-              <td><code id="dau-no-code">None active ({esc(m['code_status_short'])})</code></td>
-              <td>No developer promo codes or redemption UI exist yet</td>
+              <td><code id="dau-no-code">None listed ({esc(m['code_status_short'])})</code></td>
+              <td>No developer promo codes found in checked official sources or captured phone home screens</td>
               <td>Checked {esc(meta['checked_date'])}</td>
               <td><button type="button" class="dau-copy-btn" data-copy-text="{esc(meta['place_id'])}" data-copy-target="dau-place-id-val">Copy Place ID</button></td>
             </tr>"""
@@ -796,7 +845,11 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
     faqs = [
         {
             "q": "Are there working Drive An Uber codes for free cash?",
-            "a": f"As of {meta['checked_date']}, there are {m['active_code_count']} developer-listed active codes in Drive An Uber. The game does not currently include an in-game code redemption box.",
+            "a": (
+                f"As of {meta['checked_date']}, there are {m['active_code_count']} developer-listed active codes found in the checked official Roblox experience description, group overview, and captured 12-app phone home screens."
+                if m["active_code_count"] == 0
+                else f"As of {meta['checked_date']}, {m['active_code_count']} active developer-listed code(s) appear in the table at the top of this page. Copy each code directly and redeem it in-game."
+            ),
         },
         {
             "q": "Why does the Roblox game title have a gift icon if there are no codes?",
@@ -808,7 +861,7 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
         },
         {
             "q": "Why do Driving Empire or Taxi Boss codes fail in Drive An Uber?",
-            "a": "Those codes belong to completely separate Roblox games. Always confirm you are playing Place ID 84695591591923 (Universe 10788705688) before trusting any code list.",
+            "a": f"Those codes belong to completely separate Roblox games. Always confirm you are playing Place ID {meta['place_id']} (Universe {meta['universe_id']}) before trusting any code list.",
         },
     ]
 
@@ -817,6 +870,34 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
     head_html = render_head(pg, pages_cfg, asset_hashes, [bc_schema, faq_schema])
     header_html = render_header(root, pg, pages_cfg)
     footer_html = render_footer(pages_cfg)
+
+    sk_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>Street King ({m['sk_price']:,} R$) vs Standalone ({m['sk_parts_sum']:,} R$)</h3>
+          <p>Bundles <a href="#pass-apex-gt">Apex GT</a> + <a href="#pass-2x-base-pay">2x Base Pay</a> + <a href="#pass-radar-speed-cameras">Radar</a> plus ${m['sk_cash_grant']:,} cash. Paying {m['sk_diff']:,} R$ above standalone adds ${m['sk_cash_grant']:,} cash, but already-owned items do not stack.</p>
+        </div>"""
+        if m["sk_parts_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Street King Bundle Components</h3>
+          <p>Check current standalone availability in the table above before purchasing Street King — official bundle terms state items you already own do not stack.</p>
+        </div>"""
+    )
+    fr_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>First Ride Pack ({m['fr_price']:,} R$) vs Coast Starter ({m['cs_price']:,} R$)</h3>
+          <p>First Ride Pack adds {m['fr_vs_cs_diff']:,} R$ over <a href="#pass-coast-starter-pack">Coast Starter Pack</a> for ${m['fr_cash_grant']:,} cash, Sunrise Coral paint, and a Coral Sunset charm. Both unlock Coast (different extras) and owned items do not stack.</p>
+        </div>"""
+        if m["fr_vs_cs_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Coast Starter Options</h3>
+          <p>Compare current Coast pack availability in the catalog table above; already-owned Coast unlocks do not stack.</p>
+        </div>"""
+    )
+    aurora_clause = (
+        f' <a href="#pass-aurora-gt-christmas">Aurora GT Christmas</a> ends {esc(m["aurora_deadline"])} with locked customization.'
+        if m["aurora_deadline"]
+        else ""
+    )
 
     return f"""{head_html}
 <body class="drive-an-uber-theme drive-an-uber-guide" data-format="codes">
@@ -863,8 +944,8 @@ def build_codes(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
     </nav>
 
     <section id="phone-check" class="dau-section">
-      <h2>In-Game Smartphone Check (No Codes App Present)</h2>
-      <p>Every player tool in Drive An Uber lives on the cockpit smartphone. Across all {m['phone_app_count']} home-screen apps plus the bottom dock (Phone, Messages, Browser, and Settings), there is currently no Codes, Twitter, or Gift Code button.</p>
+      <h2>In-Game Smartphone Check (No Dedicated Codes App on Home Screen)</h2>
+      <p>Core player utilities in Drive An Uber live on the cockpit smartphone. Across all {m['phone_app_count']} captured home-screen apps plus the bottom dock (Phone, Messages, Browser, and Settings), no dedicated Codes, Twitter, or Gift Code app appears on the home screen.</p>
       <div class="dau-frame-grid">
         <figure class="dau-figure">
           {img_tag(root, '/assets/drive-an-uber/frames/phone-apps-night.webp', 'In-game smartphone home screen at night inside Drive An Uber showing 12 apps including Uber, Uber Eats, Garage, My Home, Maps, SpeedCam, Music, and Notes with no Codes app', eager=True)}
@@ -1014,16 +1095,31 @@ def build_gamepasses(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict,
                 "price_robux": pass_price(p),
                 "cash_grant": int(p.get("cash_grant") or 0),
                 "includes_slugs": p.get("includes_slugs") or [],
+                "grants": p.get("grants") or [],
             }
             for p in on_sale
         ]
     }
 
-    street_king_diff_text = (
-        f"costs {m['sk_diff']:,} R$ more than buying its three standalone passes ({m['sk_parts_sum']:,} R$) in exchange for $1,500 one-time cash"
-        if m["sk_diff"] >= 0
-        else f"saves {abs(m['sk_diff']):,} R$ over standalone passes plus $1,500 one-time cash"
+    street_king_faq_q = (
+        f"Is the Street King bundle worth {m['sk_price']:,} R$?"
+        if m["sk_price"] > 0
+        else "How do Drive An Uber bundles handle already-owned passes?"
     )
+    if m["sk_parts_complete"]:
+        sk_diff_clause = (
+            f"costs {m['sk_diff']:,} R$ more than buying its standalone passes ({m['sk_parts_sum']:,} R$) in exchange for ${m['sk_cash_grant']:,} one-time cash"
+            if m["sk_diff"] >= 0
+            else f"saves {abs(m['sk_diff']):,} R$ over standalone passes plus ${m['sk_cash_grant']:,} one-time cash"
+        )
+        street_king_faq_a = (
+            f"Street King ({m['sk_price']:,} R$) {sk_diff_clause}. "
+            "It only makes sense if you do not already own Apex GT, 2x Base Pay, or Radar, because the official listing explicitly states that items you already own do not stack."
+        )
+    else:
+        street_king_faq_a = (
+            "Check each bundle's current component lineup in the Overlap Planner before buying, because official bundle terms explicitly state that items you already own do not stack."
+        )
 
     kage = find_pass(game, "kage-rs-shadow")
     hana = find_pass(game, "hana-gt-blossom")
@@ -1032,8 +1128,8 @@ def build_gamepasses(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict,
 
     faqs = [
         {
-            "q": "Is the Street King bundle worth 299 R$?",
-            "a": f"Street King ({m['sk_price']:,} R$) {street_king_diff_text}. It is only worth buying if you do not already own Apex GT, 2x Base Pay, or Radar, because already-owned items do not stack or refund.",
+            "q": street_king_faq_q,
+            "a": street_king_faq_a,
         },
         {
             "q": "Should I buy 2x Base Pay or Fleet Manager first?",
@@ -1062,6 +1158,34 @@ def build_gamepasses(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict,
     head_html = render_head(pg, pages_cfg, asset_hashes, [bc_schema, faq_schema, app_schema])
     header_html = render_header(root, pg, pages_cfg)
     footer_html = render_footer(pages_cfg)
+
+    sk_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>Street King ({m['sk_price']:,} R$) vs Standalone ({m['sk_parts_sum']:,} R$)</h3>
+          <p>Bundles <a href="#pass-apex-gt">Apex GT</a> + <a href="#pass-2x-base-pay">2x Base Pay</a> + <a href="#pass-radar-speed-cameras">Radar</a> plus ${m['sk_cash_grant']:,} cash. Paying {m['sk_diff']:,} R$ above standalone adds ${m['sk_cash_grant']:,} cash, but already-owned items do not stack.</p>
+        </div>"""
+        if m["sk_parts_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Street King Bundle Components</h3>
+          <p>Check current standalone availability in the table above before purchasing Street King — official bundle terms state items you already own do not stack.</p>
+        </div>"""
+    )
+    fr_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>First Ride Pack ({m['fr_price']:,} R$) vs Coast Starter ({m['cs_price']:,} R$)</h3>
+          <p>First Ride Pack adds {m['fr_vs_cs_diff']:,} R$ over <a href="#pass-coast-starter-pack">Coast Starter Pack</a> for ${m['fr_cash_grant']:,} cash, Sunrise Coral paint, and a Coral Sunset charm. Both unlock Coast (different extras) and owned items do not stack.</p>
+        </div>"""
+        if m["fr_vs_cs_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Coast Starter Options</h3>
+          <p>Compare current Coast pack availability in the catalog table above; already-owned Coast unlocks do not stack.</p>
+        </div>"""
+    )
+    aurora_clause = (
+        f' <a href="#pass-aurora-gt-christmas">Aurora GT Christmas</a> ends {esc(m["aurora_deadline"])} with locked customization.'
+        if m["aurora_deadline"]
+        else ""
+    )
 
     return f"""{head_html}
 <body class="drive-an-uber-theme drive-an-uber-guide" data-format="database">
@@ -1192,17 +1316,11 @@ def build_gamepasses(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict,
     <section id="bundle-math" class="dau-section">
       <h2>December 28 Bundle Breakdown &amp; Key Traps</h2>
       <div class="dau-card-grid">
-        <div class="dau-mini-card">
-          <h3>Street King ({m['sk_price']:,} R$) vs Standalone ({m['sk_parts_sum']:,} R$)</h3>
-          <p>Bundles <a href="#pass-apex-gt">Apex GT</a> + <a href="#pass-2x-base-pay">2x Base Pay</a> + <a href="#pass-radar-speed-cameras">Radar</a> plus $1,500 cash. Paying {m['sk_diff']:,} R$ above standalone adds $1,500 cash, but if you already own 2x Base Pay you lose value immediately.</p>
-        </div>
-        <div class="dau-mini-card">
-          <h3>First Ride Pack ({m['fr_price']:,} R$) vs Coast Starter ({m['cs_price']:,} R$)</h3>
-          <p>First Ride Pack adds {m['fr_vs_cs_diff']:,} R$ over <a href="#pass-coast-starter-pack">Coast Starter Pack</a> for $500 cash, Sunrise Coral paint, and a Coral Sunset charm. Buy one or the other — never both.</p>
-        </div>
+{sk_card_html}
+{fr_card_html}
         <div class="dau-mini-card">
           <h3>Kage RS Shadow (+15%) vs Hana GT Blossom (0%)</h3>
-          <p><a href="#pass-kage-rs-shadow">Kage RS Shadow Edition</a> boosts every fare by +15% permanently, whereas <a href="#pass-hana-gt-blossom">Hana GT Blossom Edition</a> explicitly gives zero cash bonus. <a href="#pass-aurora-gt-christmas">Aurora GT Christmas</a> ends January 6, 2027 with locked customization.</p>
+          <p><a href="#pass-kage-rs-shadow">Kage RS Shadow Edition</a> boosts every fare by +15% permanently, whereas <a href="#pass-hana-gt-blossom">Hana GT Blossom Edition</a> explicitly gives zero cash bonus.{aurora_clause}</p>
         </div>
       </div>
     </section>
@@ -1302,6 +1420,34 @@ def build_beginner(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, a
     head_html = render_head(pg, pages_cfg, asset_hashes, [bc_schema, faq_schema])
     header_html = render_header(root, pg, pages_cfg)
     footer_html = render_footer(pages_cfg)
+
+    sk_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>Street King ({m['sk_price']:,} R$) vs Standalone ({m['sk_parts_sum']:,} R$)</h3>
+          <p>Bundles <a href="#pass-apex-gt">Apex GT</a> + <a href="#pass-2x-base-pay">2x Base Pay</a> + <a href="#pass-radar-speed-cameras">Radar</a> plus ${m['sk_cash_grant']:,} cash. Paying {m['sk_diff']:,} R$ above standalone adds ${m['sk_cash_grant']:,} cash, but already-owned items do not stack.</p>
+        </div>"""
+        if m["sk_parts_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Street King Bundle Components</h3>
+          <p>Check current standalone availability in the table above before purchasing Street King — official bundle terms state items you already own do not stack.</p>
+        </div>"""
+    )
+    fr_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>First Ride Pack ({m['fr_price']:,} R$) vs Coast Starter ({m['cs_price']:,} R$)</h3>
+          <p>First Ride Pack adds {m['fr_vs_cs_diff']:,} R$ over <a href="#pass-coast-starter-pack">Coast Starter Pack</a> for ${m['fr_cash_grant']:,} cash, Sunrise Coral paint, and a Coral Sunset charm. Both unlock Coast (different extras) and owned items do not stack.</p>
+        </div>"""
+        if m["fr_vs_cs_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Coast Starter Options</h3>
+          <p>Compare current Coast pack availability in the catalog table above; already-owned Coast unlocks do not stack.</p>
+        </div>"""
+    )
+    aurora_clause = (
+        f' <a href="#pass-aurora-gt-christmas">Aurora GT Christmas</a> ends {esc(m["aurora_deadline"])} with locked customization.'
+        if m["aurora_deadline"]
+        else ""
+    )
 
     return f"""{head_html}
 <body class="drive-an-uber-theme drive-an-uber-guide" data-format="beginner">
@@ -1434,6 +1580,34 @@ def build_about(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, asse
     header_html = render_header(root, pg, pages_cfg)
     footer_html = render_footer(pages_cfg)
 
+    sk_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>Street King ({m['sk_price']:,} R$) vs Standalone ({m['sk_parts_sum']:,} R$)</h3>
+          <p>Bundles <a href="#pass-apex-gt">Apex GT</a> + <a href="#pass-2x-base-pay">2x Base Pay</a> + <a href="#pass-radar-speed-cameras">Radar</a> plus ${m['sk_cash_grant']:,} cash. Paying {m['sk_diff']:,} R$ above standalone adds ${m['sk_cash_grant']:,} cash, but already-owned items do not stack.</p>
+        </div>"""
+        if m["sk_parts_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Street King Bundle Components</h3>
+          <p>Check current standalone availability in the table above before purchasing Street King — official bundle terms state items you already own do not stack.</p>
+        </div>"""
+    )
+    fr_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>First Ride Pack ({m['fr_price']:,} R$) vs Coast Starter ({m['cs_price']:,} R$)</h3>
+          <p>First Ride Pack adds {m['fr_vs_cs_diff']:,} R$ over <a href="#pass-coast-starter-pack">Coast Starter Pack</a> for ${m['fr_cash_grant']:,} cash, Sunrise Coral paint, and a Coral Sunset charm. Both unlock Coast (different extras) and owned items do not stack.</p>
+        </div>"""
+        if m["fr_vs_cs_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Coast Starter Options</h3>
+          <p>Compare current Coast pack availability in the catalog table above; already-owned Coast unlocks do not stack.</p>
+        </div>"""
+    )
+    aurora_clause = (
+        f' <a href="#pass-aurora-gt-christmas">Aurora GT Christmas</a> ends {esc(m["aurora_deadline"])} with locked customization.'
+        if m["aurora_deadline"]
+        else ""
+    )
+
     return f"""{head_html}
 <body class="drive-an-uber-theme drive-an-uber-guide" data-format="other">
 {header_html}
@@ -1485,6 +1659,34 @@ def build_contact(root: Path, pg: dict, pages_cfg: dict, game: dict, m: dict, as
     head_html = render_head(pg, pages_cfg, asset_hashes, [bc_schema])
     header_html = render_header(root, pg, pages_cfg)
     footer_html = render_footer(pages_cfg)
+
+    sk_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>Street King ({m['sk_price']:,} R$) vs Standalone ({m['sk_parts_sum']:,} R$)</h3>
+          <p>Bundles <a href="#pass-apex-gt">Apex GT</a> + <a href="#pass-2x-base-pay">2x Base Pay</a> + <a href="#pass-radar-speed-cameras">Radar</a> plus ${m['sk_cash_grant']:,} cash. Paying {m['sk_diff']:,} R$ above standalone adds ${m['sk_cash_grant']:,} cash, but already-owned items do not stack.</p>
+        </div>"""
+        if m["sk_parts_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Street King Bundle Components</h3>
+          <p>Check current standalone availability in the table above before purchasing Street King — official bundle terms state items you already own do not stack.</p>
+        </div>"""
+    )
+    fr_card_html = (
+        f"""        <div class="dau-mini-card">
+          <h3>First Ride Pack ({m['fr_price']:,} R$) vs Coast Starter ({m['cs_price']:,} R$)</h3>
+          <p>First Ride Pack adds {m['fr_vs_cs_diff']:,} R$ over <a href="#pass-coast-starter-pack">Coast Starter Pack</a> for ${m['fr_cash_grant']:,} cash, Sunrise Coral paint, and a Coral Sunset charm. Both unlock Coast (different extras) and owned items do not stack.</p>
+        </div>"""
+        if m["fr_vs_cs_complete"]
+        else """        <div class="dau-mini-card">
+          <h3>Coast Starter Options</h3>
+          <p>Compare current Coast pack availability in the catalog table above; already-owned Coast unlocks do not stack.</p>
+        </div>"""
+    )
+    aurora_clause = (
+        f' <a href="#pass-aurora-gt-christmas">Aurora GT Christmas</a> ends {esc(m["aurora_deadline"])} with locked customization.'
+        if m["aurora_deadline"]
+        else ""
+    )
 
     return f"""{head_html}
 <body class="drive-an-uber-theme drive-an-uber-guide" data-format="other">
@@ -1601,46 +1803,45 @@ def update_generate_sitemap_script(root: Path) -> None:
 
 def update_sitemap(root: Path, pages_cfg: dict) -> None:
     p = root / "sitemap.xml"
-    tree = ET.parse(p)
-    root_el = tree.getroot()
+    raw = p.read_text(encoding="utf-8")
+    norm = raw.replace("\r\n", "\n")
     prefix = pages_cfg["site_origin"].rstrip("/") + "/drive-an-uber/"
-    existing = []
-    for item in root_el:
-        vals = {child.tag.rsplit("}", 1)[-1]: (child.text or "").strip() for child in item}
-        existing.append(vals)
 
-    kept = []
-    first_idx = None
-    for row in existing:
-        if row.get("loc", "").startswith(prefix):
-            if first_idx is None:
-                first_idx = len(kept)
-            continue
-        kept.append(row)
-
-    new_entries = []
+    new_blocks = []
     for pg in pages_cfg["pages"]:
         loc = pages_cfg["site_origin"].rstrip("/") + pg["url"]
         prio = "0.9" if pg["id"] == "hub" else ("0.5" if pg.get("plain") else "0.8")
         freq = "monthly" if prio == "0.5" else "weekly"
-        new_entries.append({"loc": loc, "lastmod": pg["updated"], "changefreq": freq, "priority": prio})
+        new_blocks.append(
+            "  <url>\n"
+            f"    <loc>{loc}</loc>\n"
+            f"    <lastmod>{pg['updated']}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{prio}</priority>\n"
+            "  </url>"
+        )
+    replacement_chunk = "\n".join(new_blocks)
 
-    if first_idx is None:
-        kept.extend(new_entries)
+    url_block_re = re.compile(r"  <url>\s*<loc>([^<]+)</loc>.*?</url>", re.S)
+    matches = list(url_block_re.finditer(norm))
+    dau_matches = [m for m in matches if m.group(1).strip().startswith(prefix)]
+
+    if dau_matches:
+        start = dau_matches[0].start()
+        end = dau_matches[-1].end()
+        new_norm = norm[:start] + replacement_chunk + norm[end:]
     else:
-        kept[first_idx:first_idx] = new_entries
+        close_tag = "</urlset>"
+        idx = norm.rfind(close_tag)
+        if idx == -1:
+            raise RuntimeError("Missing </urlset> in sitemap.xml")
+        before = norm[:idx].rstrip("\n")
+        new_norm = before + "\n" + replacement_chunk + "\n\n</urlset>"
 
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ""]
-    for u in kept:
-        lines.append("  <url>")
-        lines.append(f"    <loc>{u['loc']}</loc>")
-        lines.append(f"    <lastmod>{u['lastmod']}</lastmod>")
-        lines.append(f"    <changefreq>{u['changefreq']}</changefreq>")
-        lines.append(f"    <priority>{u['priority']}</priority>")
-        lines.append("  </url>")
-    lines.append("")
-    lines.append("</urlset>")
-    write_preserve_eol(p, "\n".join(lines))
+    # Validate well-formed XML before writing
+    ET.fromstring(new_norm)
+    if new_norm.rstrip("\n") != norm.rstrip("\n"):
+        write_preserve_eol(p, new_norm)
 
 
 def preserve_order_replace(lst: list[str], prefix: str, new_items: list[str]) -> list[str]:

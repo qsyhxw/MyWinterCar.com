@@ -606,12 +606,12 @@
           "location": "body",
           "count": 1,
           "attrs": {
-            "src": "/assets/drive-an-uber/dau.js?v=b6cd2d7847"
+            "src": "/assets/drive-an-uber/dau.js?v=5ba10bdd2e"
           },
           "boolean_attrs": [
             "defer"
           ],
-          "file_sha256": "b6cd2d7847497eda6528944aaf2350bd852f76f51a11cae1405fe836ea4c6fba"
+          "file_sha256": "5ba10bdd2ebee9a0a30a0a659bc491613c1c70e62ce1c5000c0d5dec328c15cf"
         }
       ]
     }

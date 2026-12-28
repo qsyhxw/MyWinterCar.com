@@ -28,8 +28,8 @@
     "active": [],
     "expired": [],
     "checked_scope": "Roblox official experience description, Drive An Uber group 206145492 page, and in-game 12-app phone UI",
-    "status_summary": "No developer-listed promo codes or in-game code redemption box exist in Drive An Uber as of December 28, 2026.",
-    "gift_tag_note": "The gift icon in the official Roblox title aligns with the December 2026 seasonal drops — three new cash-and-car bundles added on December 28 (Miami Ultimate, Street King, First Ride Pack) plus the limited Aurora GT Christmas Edition sold until January 6, 2027 — rather than a free text-code box.",
+    "status_summary": "No developer-listed promo codes appear in the checked official Roblox experience description, group overview, or captured 12-app phone home screens as of December 28, 2026.",
+    "gift_tag_note": "The developer has not published an explicit note defining the gift icon in the Roblox title; based on Roblox catalog timestamps, it coincides with the December 28 seasonal bundle drops (Miami Ultimate, Street King, First Ride Pack) and the limited Aurora GT Christmas Edition sold until January 6, 2027 rather than any listed promo code.",
     "wrong_game_codes": [
       {
         "fake_code": "DRIVINGEMPIRE / CARCRUSHERS / SUMMER2026",
@@ -60,7 +60,7 @@
     { "row": 3, "name": "Camera", "role": "Snap screenshots of your car builds and Miami Beach stops." },
     { "row": 3, "name": "Photos", "role": "Browse saved in-game snapshots." },
     { "row": 3, "name": "Music", "role": "Control cabin audio when passengers ask for music to protect your 5-star tips." },
-    { "row": 3, "name": "Notes", "role": "In-game notes utility; no code redemption field is placed here or in Settings." }
+    { "row": 3, "name": "Notes", "role": "In-game notes utility; no dedicated Codes app appears on the 12-app home screen." }
   ],
   "gamepasses": [
     {
@@ -81,7 +81,7 @@
       "icon": "/assets/drive-an-uber/icons/pass-2x-base-pay.webp",
       "official_summary": "Doubles the base pay for every completed ride permanently. Tips and fleet pay remain unchanged.",
       "buyer_verdict": "Best single Robux purchase for active drivers. Check Street King (299 R$) before buying separately if you also want Radar and Apex GT.",
-      "overlap_note": "Included inside Street King (299 R$). Do not buy both — already-owned items do not stack or refund."
+      "overlap_note": "Included inside Street King (299 R$). Official bundle terms state that already-owned items do not stack."
     },
     {
       "slug": "dispatch-pro",
@@ -221,7 +221,7 @@
       "icon": "/assets/drive-an-uber/icons/pass-street-king.webp",
       "official_summary": "Bundle: Apex GT with GT interior, 2x Base Pay on completed fares, SpeedCam radar, plus $1,500 in one-time game cash. Permanent unlocks; already-owned items do not stack.",
       "buyer_verdict": "Strong starter-to-midgame bundle ONLY if you own none of its three passes yet (277 R$ separate vs 299 R$ with $1,500 cash). Skip if you already bought 2x Base Pay.",
-      "overlap_note": "Contains Apex GT (79 R$) + 2x Base Pay (149 R$) + Radar (49 R$) = 277 R$ standalone. Zero refund for owned items."
+      "overlap_note": "Contains Apex GT (79 R$) + 2x Base Pay (149 R$) + Radar (49 R$) = 277 R$ standalone. Official listing states items you already own do not stack."
     },
     {
       "slug": "first-ride-pack",
@@ -236,7 +236,8 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "sale_deadline": null,
-      "includes_slugs": ["coast-starter-pack"],
+      "includes_slugs": [],
+      "grants": ["coast-car", "sunrise-coral-paint", "coral-sunset-charm"],
       "cash_grant": 500,
       "icon": "/assets/drive-an-uber/icons/pass-first-ride-pack.webp",
       "official_summary": "Bundle: Coast sedan with exclusive Sunrise Coral paint, Coral Sunset charm, and $500 one-time game cash. Permanent unlocks; already-owned items do not stack.",
@@ -357,6 +358,7 @@
       "updated": "2026-12-21",
       "sale_deadline": null,
       "includes_slugs": [],
+      "grants": ["coast-car", "coast-paint-voucher", "coast-rim-voucher", "ocean-cabin"],
       "cash_grant": 0,
       "icon": "/assets/drive-an-uber/icons/pass-coast-starter-pack.webp",
       "official_summary": "Own the Coast permanently, plus one paint voucher, one rim finish voucher, and the Ocean cabin. Redeem vouchers in Garage. Includes no game cash.",
@@ -432,7 +434,7 @@
       "unlock": "Free at start (included when you begin driving)",
       "robux_required": "No (Free)",
       "bonus": "Baseline earnings",
-      "icon": "/assets/drive-an-uber/icons/pass-first-ride-pack.webp",
+      "icon": "/assets/drive-an-uber/frames/passenger-boarding-backseat.webp",
       "notes": "Your initial workhorse in Pine Bend. Focus on clean 5-star rides and tips here rather than rushing early cosmetics."
     },
     {

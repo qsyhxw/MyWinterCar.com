@@ -220,9 +220,14 @@
       selectSafeOption(catSelect, urlCat);
     }
     if (urlPass) {
-      var found = rows.some(function (r) { return r.getAttribute("data-slug") === urlPass; });
-      if (found) {
+      var matchedRow = rows.find(function (r) { return r.getAttribute("data-slug") === urlPass; });
+      if (matchedRow) {
         exactSlug = urlPass;
+        // Resolve conflicting ?cat=...&pass=... URL parameter combinations gracefully
+        var targetCat = matchedRow.getAttribute("data-cat") || "";
+        if (catSelect && catSelect.value !== "all" && catSelect.value !== targetCat) {
+          catSelect.value = "all";
+        }
       } else if (searchInput) {
         searchInput.value = urlPass;
       }
@@ -279,11 +284,50 @@
     } catch (e) {
       return;
     }
+    if (!payload || !Array.isArray(payload.passes)) return;
 
     var passesBySlug = {};
-    (payload.passes || []).forEach(function (p) {
-      passesBySlug[p.slug] = p;
+    var grantLabels = {
+      "coast-car": "Coast vehicle ownership"
+    };
+    payload.passes.forEach(function (p) {
+      if (p && typeof p.slug === "string") {
+        passesBySlug[p.slug] = p;
+        grantLabels[p.slug] = p.name || p.slug;
+      }
     });
+
+    // Bounded cycle-safe entitlement expansion (handles nested bundles and shared atomic grants)
+    function expandGrants(slug, visited) {
+      var seen = visited || {};
+      if (!slug || seen[slug]) return [];
+      seen[slug] = true;
+      var p = passesBySlug[slug];
+      if (!p) return [slug];
+
+      var out = [];
+      var directGrants = Array.isArray(p.grants) ? p.grants : [];
+      var inc = Array.isArray(p.includes_slugs) ? p.includes_slugs : [];
+
+      if (directGrants.length === 0 && inc.length === 0) {
+        out.push(slug);
+      } else {
+        directGrants.forEach(function (g) {
+          if (typeof g === "string" && g && out.indexOf(g) === -1) out.push(g);
+        });
+        inc.forEach(function (childSlug) {
+          var sub = expandGrants(childSlug, seen);
+          sub.forEach(function (g) {
+            if (out.indexOf(g) === -1) out.push(g);
+          });
+        });
+      }
+      return out;
+    }
+
+    function formatGrantList(keys) {
+      return keys.map(function (k) { return grantLabels[k] || k; }).join(", ");
+    }
 
     var ownedBoxes = Array.prototype.slice.call(plannerEl.querySelectorAll('input[data-role="owned"]'));
     var planBoxes = Array.prototype.slice.call(plannerEl.querySelectorAll('input[data-role="plan"]'));
@@ -297,17 +341,27 @@
     var okBox = document.getElementById("dau-plan-ok");
 
     function updatePlanner() {
+      var ownedSlugs = [];
       var ownedSet = {};
+      var ownedGrantOwners = {};
       ownedBoxes.forEach(function (cb) {
-        if (cb.checked) ownedSet[cb.value] = true;
+        if (cb.checked) {
+          ownedSlugs.push(cb.value);
+          ownedSet[cb.value] = true;
+          var gList = expandGrants(cb.value, {});
+          gList.forEach(function (g) {
+            if (!ownedGrantOwners[g]) ownedGrantOwners[g] = [];
+            if (ownedGrantOwners[g].indexOf(cb.value) === -1) {
+              ownedGrantOwners[g].push(cb.value);
+            }
+          });
+        }
       });
 
       var planSlugs = [];
-      var planSet = {};
       planBoxes.forEach(function (cb) {
         if (cb.checked) {
           planSlugs.push(cb.value);
-          planSet[cb.value] = true;
         }
       });
 
@@ -315,6 +369,7 @@
       var totalCash = 0;
       var warnings = [];
 
+      // 1. Check each planned pass against ALL owned entitlements (bidirectional: owned standalone vs planned bundle, AND owned bundle vs planned standalone/pack)
       planSlugs.forEach(function (slug) {
         var p = passesBySlug[slug];
         if (!p) return;
@@ -322,25 +377,56 @@
         totalCash += Number(p.cash_grant || 0);
 
         if (ownedSet[slug]) {
-          warnings.push("You already marked " + p.name + " as owned — remove it from your shopping plan.");
+          warnings.push("Duplicate: you already marked " + p.name + " as owned.");
+          return;
         }
 
-        var inc = p.includes_slugs || [];
-        inc.forEach(function (childSlug) {
-          var child = passesBySlug[childSlug];
-          if (!child) return;
-          if (ownedSet[childSlug]) {
-            warnings.push(
-              p.name + " (" + p.price_robux + " R$) overlaps " + child.name + " (" + child.price_robux + " R$), which you already own — Drive An Uber bundles do not stack or refund owned items."
-            );
-          }
-          if (planSet[childSlug]) {
-            warnings.push(
-              "Do not buy both " + p.name + " and " + child.name + " together — " + p.name + " already includes that unlock and items do not stack."
-            );
+        var pGrants = expandGrants(slug, {});
+        var overlapGrants = [];
+        var sourceNames = [];
+        pGrants.forEach(function (g) {
+          if (ownedGrantOwners[g] && ownedGrantOwners[g].length > 0) {
+            overlapGrants.push(g);
+            ownedGrantOwners[g].forEach(function (oSlug) {
+              var oName = passesBySlug[oSlug] ? passesBySlug[oSlug].name : oSlug;
+              if (sourceNames.indexOf(oName) === -1) sourceNames.push(oName);
+            });
           }
         });
+
+        if (overlapGrants.length > 0) {
+          var isFull = overlapGrants.length === pGrants.length;
+          if (isFull) {
+            warnings.push(
+              "Full duplicate: " + p.name + " (" + p.price_robux + " R$) is already covered by your owned " + sourceNames.join(" / ") + " (official bundle terms state items you already own do not stack)."
+            );
+          } else {
+            warnings.push(
+              "Partial overlap: " + p.name + " (" + p.price_robux + " R$) shares " + formatGrantList(overlapGrants) + " with your owned " + sourceNames.join(" / ") + " (already-owned items do not stack)."
+            );
+          }
+        }
       });
+
+      // 2. Pairwise check among planned passes (handles bundle + component AND two packs sharing Coast vehicle ownership)
+      for (var i = 0; i < planSlugs.length; i += 1) {
+        var pA = passesBySlug[planSlugs[i]];
+        if (!pA) continue;
+        var gA = expandGrants(pA.slug, {});
+        for (var j = i + 1; j < planSlugs.length; j += 1) {
+          var pB = passesBySlug[planSlugs[j]];
+          if (!pB) continue;
+          var gB = expandGrants(pB.slug, {});
+          var shared = gA.filter(function (g) { return gB.indexOf(g) !== -1; });
+          if (shared.length > 0) {
+            var fullPair = shared.length === gA.length || shared.length === gB.length;
+            warnings.push(
+              (fullPair ? "Duplicate in plan: " : "Partial overlap in plan: ") +
+              pA.name + " and " + pB.name + " both include " + formatGrantList(shared) + " (official terms state already-owned items do not stack)."
+            );
+          }
+        }
+      }
 
       if (totalRobuxEl) totalRobuxEl.textContent = totalRobux.toLocaleString("en-US") + " R$";
       if (totalCashEl) totalCashEl.textContent = "$" + totalCash.toLocaleString("en-US");
@@ -359,7 +445,7 @@
           if (planSlugs.length === 0) {
             okBox.textContent = "Pick a preset above or check passes under Planned Purchases to calculate exact Robux cost and check for bundle overlap traps.";
           } else {
-            okBox.textContent = "Clean plan: 0 duplicate or non-stacking bundle overlaps detected across " + planSlugs.length + " selected pass(es).";
+            okBox.textContent = "Clean plan: 0 duplicate or overlapping entitlements detected across " + planSlugs.length + " selected pass(es).";
           }
         }
       }
