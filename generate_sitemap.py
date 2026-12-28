@@ -22,6 +22,7 @@ priorities = {
     '/drift-boss/': '0.9',
     '/hardpack-rally/': '0.9',
     '/realistic-truck-simulator/': '0.9',
+    '/drive-an-uber/': '0.9',
     '/about': '0.5',
     '/contact': '0.5',
     '/drift-boss/about/': '0.5',
@@ -30,6 +31,8 @@ priorities = {
     '/hardpack-rally/contact/': '0.5',
     '/realistic-truck-simulator/about/': '0.5',
     '/realistic-truck-simulator/contact/': '0.5',
+    '/drive-an-uber/about/': '0.5',
+    '/drive-an-uber/contact/': '0.5',
     '/faq': '0.6'
 }
 
@@ -53,7 +56,7 @@ for file in sorted(os.listdir(root_path)):
         })
 
 # Include directory-style hub subpages (e.g. drift-boss/**/index.html, xtreme-city-drifting/**/index.html)
-for sub_dir in ['drift-boss', 'xtreme-city-drifting', 'hardpack-rally', 'realistic-truck-simulator']:
+for sub_dir in ['drift-boss', 'xtreme-city-drifting', 'hardpack-rally', 'realistic-truck-simulator', 'drive-an-uber']:
     hub_root = root_path / sub_dir
     if hub_root.is_dir():
         for idx_file in sorted(hub_root.rglob('index.html')):

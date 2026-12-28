@@ -77,7 +77,13 @@
         "realistic-truck-simulator/gamepasses/index.html",
         "realistic-truck-simulator/badges-and-progression/index.html",
         "realistic-truck-simulator/about/index.html",
-        "realistic-truck-simulator/contact/index.html"
+        "realistic-truck-simulator/contact/index.html",
+        "drive-an-uber/index.html",
+        "drive-an-uber/codes/index.html",
+        "drive-an-uber/gamepasses/index.html",
+        "drive-an-uber/cars-and-5-star-guide/index.html",
+        "drive-an-uber/about/index.html",
+        "drive-an-uber/contact/index.html"
       ],
       "exclude": [],
       "authorization": "Existing same-site integration preserved under 2026-10-29 user instruction; initial inventory, not new installation.",
@@ -169,7 +175,11 @@
         "realistic-truck-simulator/index.html",
         "realistic-truck-simulator/codes/index.html",
         "realistic-truck-simulator/gamepasses/index.html",
-        "realistic-truck-simulator/badges-and-progression/index.html"
+        "realistic-truck-simulator/badges-and-progression/index.html",
+        "drive-an-uber/index.html",
+        "drive-an-uber/codes/index.html",
+        "drive-an-uber/gamepasses/index.html",
+        "drive-an-uber/cars-and-5-star-guide/index.html"
       ],
       "exclude": [
         "about.html",
@@ -181,7 +191,9 @@
         "hardpack-rally/about/index.html",
         "hardpack-rally/contact/index.html",
         "realistic-truck-simulator/about/index.html",
-        "realistic-truck-simulator/contact/index.html"
+        "realistic-truck-simulator/contact/index.html",
+        "drive-an-uber/about/index.html",
+        "drive-an-uber/contact/index.html"
       ],
       "authorization": "Retain existing publisher on content pages; trust/404 exclusion per 00 §2.1 and integration protection.",
       "checks": [
@@ -572,6 +584,34 @@
             "defer"
           ],
           "file_sha256": "f5a5204305dcf97047a7e65371faf466e62d59eead6ffd49653b056514ca0ef1"
+        }
+      ]
+    },
+    {
+      "id": "drive-an-uber-ui",
+      "enabled": true,
+      "include": [
+        "drive-an-uber/index.html",
+        "drive-an-uber/codes/index.html",
+        "drive-an-uber/gamepasses/index.html",
+        "drive-an-uber/cars-and-5-star-guide/index.html",
+        "drive-an-uber/about/index.html",
+        "drive-an-uber/contact/index.html"
+      ],
+      "exclude": [],
+      "authorization": "Authorized 2026-12-28 by user command '/yanjiu Drive an Uber 目标老站:mywintercar.com(mywintercar.com/drive-an-uber/)' (GAME_HUB); local UI script with verified 64-hex file_sha256.",
+      "checks": [
+        {
+          "tag": "script",
+          "location": "body",
+          "count": 1,
+          "attrs": {
+            "src": "/assets/drive-an-uber/dau.js?v=b6cd2d7847"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "file_sha256": "b6cd2d7847497eda6528944aaf2350bd852f76f51a11cae1405fe836ea4c6fba"
         }
       ]
     }
