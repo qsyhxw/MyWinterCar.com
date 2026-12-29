@@ -614,6 +614,31 @@
           "file_sha256": "5ba10bdd2ebee9a0a30a0a659bc491613c1c70e62ce1c5000c0d5dec328c15cf"
         }
       ]
+    },
+    {
+      "id": "umami-sitewide",
+      "kind": "analytics",
+      "enabled": true,
+      "authorization": "2026-12-29 user-authorized self-hosted Umami (stats.megabonk.org) tag on all public HTML pages.",
+      "include": [
+        "**/*.html",
+        "**/*.htm"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "https://stats.megabonk.org/script.js",
+            "data-website-id": "77074f7a-5a5f-40e4-aca9-578ef41bcf77"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
     }
   ],
   "review_notes": "Reviewed against pre-content script inventory; trust-page advertising and Live Server scripts are pre-existing defects, not approved integrations."
